@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<meta name="theme-color" content="#111319"><meta name="apple-mobile-web-app-title" content="LifePilot"><title>LifePilot</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<aside><a class="brand" href="#home"><span>◉</span> LifePilot</a><nav aria-label="Main navigation"></nav><div class="local-status" id="connection" role="status">Saved on this phone</div></aside>
+<main id="view" tabindex="-1"></main>
+<dialog id="player" aria-labelledby="player-title"><header><h2 id="player-title"></h2><form method="dialog"><button aria-label="Close player">✕</button></form></header><div class="watch-layout"><div class="watch-content"><div id="screen"></div><div class="player-actions" id="player-actions"></div></div><section id="video-notes" class="video-notes" aria-labelledby="notes-title" hidden><h2 id="notes-title">My notes</h2><p class="quiet">Words, phrases, and ideas from this video.</p><label for="notes-text">Video notes</label><textarea id="notes-text" placeholder="汉字 · pinyin · meaning&#10;&#10;Useful phrases…"></textarea><p id="notes-status" class="quiet" role="status"></p></section></div></dialog>
+<script type="module" src="./mobile.js"></script>
+<script defer src="./install.js"></script>
+</body>
+</html>
