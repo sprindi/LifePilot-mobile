@@ -1942,3 +1942,5 @@ main.ux-planner{max-width:1280px;padding-top:30px}
 /* Home-screen app and iPhone safe areas. */
 @media(display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}aside{padding-top:max(12px,env(safe-area-inset-top))}}
 .lp-install{position:fixed;z-index:10000;bottom:max(16px,env(safe-area-inset-bottom));left:16px;right:16px;max-width:580px;margin:auto;display:flex;align-items:center;gap:12px;padding:14px;background:#18251f;color:#f4fff8;border:1px solid #608575;border-radius:18px;box-shadow:0 12px 40px #0005}.lp-install img{border-radius:10px;flex-shrink:0}.lp-install p{font-size:14px;line-height:1.5;margin:0}.lp-install button{font-size:14px;min-height:44px;flex-shrink:0}@media(max-width:400px){.lp-install{flex-wrap:wrap}.lp-install p{flex:1}}
+
+@media(max-width:640px){input,select,textarea{font-size:16px!important}.phone-plan button{min-height:44px}.phone-plan input[type=file]{display:block;max-width:100%;margin:12px 0}.lp-install{bottom:max(16px,env(safe-area-inset-bottom))}}
