@@ -1,11 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import courses from '../community/courses.js';
-import {seeds,programFor,emptyDay,score,complete,validateVideo,validateBonusVideo,historyFor,ranking,shiftDate,currentDate} from '../community/learning-model.js';
+import {seeds,programFor,emptyDay,score,complete,recordPlaybackInterval,historyFor,ranking,shiftDate,currentDate} from '../community/learning-model.js';
 import {makeCredential,verifyPassword,changeCredential,loginKey,validUsername} from '../community/auth.js';
 const today='2026-12-05';
 const profile=(id='lina',startedOn=today)=>({...seeds.find(p=>p.id===id),startedOn});
 const answer='Je m’appelle Lina. J’habite en ville. Je parle un peu français et je pratique chaque jour.';
+function addInterval(day,video,p,start,end,duration=video.durationSeconds,date=today,nowDate=today){return recordPlaybackInterval(day,video.id,start,end,duration,p,date,nowDate);}
+function watch90(day,video,p,date=today,nowDate=today){const target=video.durationSeconds*.9;for(let start=0;start<target;start+=2.5)day=addInterval(day,video,p,start,Math.min(start+2.5,target),video.durationSeconds,date,nowDate);return day;}
+
 test('both adult A1 courses contain 30 distinct, attributed videos in ten daily sets',()=>{
  for(const [lang,course] of Object.entries(courses)){
   assert.equal(course.level,'A1');assert.equal(course.days.length,10);const videos=course.days.flatMap(d=>d.videos);assert.equal(videos.length,30);assert.equal(new Set(videos.map(v=>v.id)).size,30);
@@ -20,14 +23,15 @@ test('exactly three videos release per calendar day, independently from first si
 });
 test('future videos, another learner’s course and yesterday’s confirmations cannot earn points',()=>{
  const lina=profile(),lesson=programFor(lina,today).lesson,future=programFor(lina,'2026-12-06').lesson;
- assert.throws(()=>validateVideo(emptyDay(),future.videos[0].id,lina,today,today),/VIDEO_NOT_TODAY/);
- assert.throws(()=>validateVideo(emptyDay(),courses.en.days[0].videos[0].id,lina,today,today),/VIDEO_NOT_TODAY/);
- assert.throws(()=>validateVideo(emptyDay(),lesson.videos[0].id,lina,today,'2026-12-06'),/DAY_CLOSED/);
+ assert.throws(()=>recordPlaybackInterval(emptyDay(),future.videos[0].id,0,1,100,lina,today,today),/VIDEO_NOT_TODAY/);
+ assert.throws(()=>recordPlaybackInterval(emptyDay(),courses.en.days[0].videos[0].id,0,1,100,lina,today,today),/VIDEO_NOT_TODAY/);
+ assert.throws(()=>recordPlaybackInterval(emptyDay(),lesson.videos[0].id,0,1,100,lina,today,'2026-12-06'),/DAY_CLOSED/);
 });
-test('three core videos complete the day at 30; legacy task fields earn no points',()=>{
+test('three core videos earn points only after 90 percent of distinct playback time',()=>{
  const lina=profile(),lesson=programFor(lina,today).lesson;let day=emptyDay();
- day=validateVideo(day,lesson.videos[0].id,lina,today,today);day=validateVideo(day,lesson.videos[0].id,lina,today,today);assert.equal(score(day,lesson),10);assert.equal(complete(day,lesson),false);
- for(const v of lesson.videos)day=validateVideo(day,v.id,lina,today,today);
+ day=addInterval(day,lesson.videos[0],lina,0,2.5);day=addInterval(day,lesson.videos[0],lina,0,2.5);assert.equal(score(day,lesson),0);
+ day=watch90(day,lesson.videos[0],lina);assert.equal(score(day,lesson),10);assert.equal(complete(day,lesson),false);
+ for(const video of lesson.videos.slice(1))day=watch90(day,video,lina);
  assert.equal(score(day,lesson),30);assert.equal(complete(day,lesson),true);
  assert.equal(score({...day,answer,submitted:true},lesson),30);
  assert.equal(score({watched:[],answer,submitted:true},lesson),0);
@@ -81,20 +85,20 @@ test('each day adds one distinct long A2 bonus without replacing the three core 
 });
 test('bonus awards 20 once and core completion is independent',()=>{
  const p=profile(),lesson=programFor(p,today).lesson,id=lesson.bonusVideo.id;
- let record=validateBonusVideo(emptyDay(),id,p,today,today);
+ let record=watch90(emptyDay(),lesson.bonusVideo,p);
  assert.equal(score(record,lesson),20);assert.equal(complete(record,lesson),false);assert.equal(record.watched.length,0);
- record=validateBonusVideo(record,id,p,today,today);assert.equal(score(record,lesson),20);
- for(const v of lesson.videos)record=validateVideo(record,v.id,p,today,today);
+ record=watch90(record,lesson.bonusVideo,p);assert.equal(score(record,lesson),20);
+ for(const video of lesson.videos)record=watch90(record,video,p);
  assert.equal(score(record,lesson),50);assert.equal(complete(record,lesson),true);
- const noBonus={...record,bonusWatchedId:''};assert.equal(score(noBonus,lesson),30);assert.equal(complete(noBonus,lesson),true);
+ const progressWithoutBonus={...record,videoProgress:{...record.videoProgress}};delete progressWithoutBonus.videoProgress[id];const noBonus={...progressWithoutBonus,bonusWatchedId:''};assert.equal(score(noBonus,lesson),30);assert.equal(complete(noBonus,lesson),true);
  const state={profiles:{lina:p},days:{[today]:{lina:record}}};assert.equal(historyFor(state,p,today)[0].complete,true);assert.equal(historyFor(state,p,today)[0].bonusPoints,20);assert.equal(ranking(state,today)[0].points,50);
 });
 test('bonus accepts only today’s selected video and preserves existing core records',()=>{
  const p=profile(),lesson=programFor(p,today).lesson,old={watched:lesson.videos.map(v=>v.id),answer,submitted:true};
  assert.equal(score(old,lesson),30);assert.equal(complete(old,lesson),true);
- assert.throws(()=>validateBonusVideo(old,courses.fr.days[1].bonusVideo.id,p,today,today),/VIDEO_NOT_TODAY/);
- assert.throws(()=>validateBonusVideo(old,lesson.bonusVideo.id,p,today,'2026-12-06'),/DAY_CLOSED/);
- assert.throws(()=>validateVideo(old,lesson.bonusVideo.id,p,today,today),/VIDEO_NOT_TODAY/);
+ assert.throws(()=>recordPlaybackInterval(old,courses.fr.days[1].bonusVideo.id,0,1,100,p,today,today),/VIDEO_NOT_TODAY/);
+ assert.throws(()=>recordPlaybackInterval(old,lesson.bonusVideo.id,0,1,100,p,today,'2026-12-06'),/DAY_CLOSED/);
+ assert.throws(()=>recordPlaybackInterval(old,lesson.bonusVideo.id,0,3,100,p,today,today),/INVALID_PLAYBACK_INTERVAL/);
  assert.equal(score({...old,bonusWatchedId:'invented'},lesson),30);
- const updated=validateBonusVideo(old,lesson.bonusVideo.id,p,today,today);assert.deepEqual(updated.watched,old.watched);assert.equal(updated.answer,answer);assert.equal(updated.submitted,true);
+ const updated=recordPlaybackInterval(old,lesson.bonusVideo.id,0,2,lesson.bonusVideo.durationSeconds,p,today,today);assert.deepEqual(updated.watched,old.watched);assert.equal(updated.answer,answer);assert.equal(updated.bonusWatchedId,'');
 });

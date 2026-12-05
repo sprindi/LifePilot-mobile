@@ -18,7 +18,7 @@ All thirty replacement videos returned YouTube oEmbed metadata matching the appr
 
 When an existing browser updates from the VOA course, Leo’s previous progress is copied to a read-only archive in My progress. The replacement course starts at day 1, so confirmations of old videos do not count toward different videos. Profile information and credentials are retained. Lina’s course and progress are retained. Fresh profiles simply start at their first sign-in.
 
-The schedule is still three videos per day for ten days, with an optional A2 bonus directly below the three core videos. Each core video earns 10 points; the bonus adds 20. There are no written tasks.
+The schedule is still three videos per day for ten days, with an optional A2 bonus directly below the three core videos. Each core video earns 10 points after 90% tracked playback; the optional A2 bonus adds 20 after the same threshold. Progress is credited in one-second intervals, so seeking past a section does not count that section. There are no written tasks.
 
 ## Lina · day-by-day catalog
 

@@ -1,4 +1,4 @@
-import courses from './courses.js?v=videos-only-1';
+import courses from './courses.js?v=playback-tracking-1';
 import previousDays,{previousEnglishId} from './previous-english.js';
 
 // Preserve old work before assigning the replacement course. Credentials are untouched.
