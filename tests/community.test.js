@@ -1,23 +1,57 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {members,videos,emptyDay,normalizeDay,score,complete,submit,ranking} from '../community/model.js';
-test('unfinished work earns no task points and video confirmations cannot award twice',()=>{
- assert.equal(score(emptyDay()),0);
- const watched=[videos[0].id,videos[0].id,'unknown-video'];assert.equal(score({watched,answer:'A draft is not a submission'}),10);
- assert.equal(score({watched:[videos[0].id],submitted:true}),10);
- assert.equal(score({watched:videos.map(v=>v.id),answer:'A long draft'.repeat(20)}),30);
+import courses from '../community/courses.js';
+import {seeds,programFor,emptyDay,score,complete,validateVideo,submit,historyFor,ranking,shiftDate,currentDate} from '../community/learning-model.js';
+import {makeCredential,verifyPassword,changeCredential,loginKey,validUsername} from '../community/auth.js';
+const today='2026-12-05';
+const profile=(id='lina',startedOn=today)=>({...seeds.find(p=>p.id===id),startedOn});
+const answer='Je m’appelle Lina. J’habite en ville. Je parle un peu français et je pratique chaque jour.';
+test('both adult A1 courses contain 30 distinct, attributed videos in ten daily sets',()=>{
+ for(const [lang,course] of Object.entries(courses)){
+  assert.equal(course.level,'A1');assert.equal(course.days.length,10);const videos=course.days.flatMap(d=>d.videos);assert.equal(videos.length,30);assert.equal(new Set(videos.map(v=>v.id)).size,30);
+  for(const day of course.days){assert.equal(day.videos.length,3);assert.ok(day.prompt);for(const video of day.videos){assert.equal(video.language,lang);assert.ok(video.author);assert.ok(video.durationSeconds>0);assert.ok(video.source.startsWith('https://'));}}
+ }
 });
-test('the French response requires all videos and a developed answer; a completed day is capped at 100',()=>{
- assert.throws(()=>submit({watched:[videos[0].id],answer:'Une réponse détaillée. '.repeat(10)}),/trois vidéos/);
- assert.throws(()=>submit({watched:videos.map(v=>v.id),answer:'Trop court'}),/80 caractères/);
- const done=submit({watched:videos.map(v=>v.id),answer:'Le navigateur échange des informations avec un serveur. HTTPS chiffre les échanges afin de protéger les données.'});
- assert.equal(score(done),100);assert.equal(complete(done),true);assert.equal(score(submit(done)),100);
+test('exactly three videos release per calendar day, independently from first sign-in',()=>{
+ const lina=profile(),leo=profile('leo','2026-12-07');const first=programFor(lina,today);assert.equal(first.index,0);assert.equal(first.lesson.videos.length,3);
+ const next=programFor(lina,'2026-12-06');assert.equal(next.index,1);assert.equal(next.lesson.videos.some(v=>first.lesson.videos.some(x=>x.id===v.id)),false);
+ assert.equal(programFor(leo,today).lesson,null);assert.equal(programFor(leo,'2026-12-07').index,0);
+ assert.equal(programFor(lina,'2026-12-15').finished,true);assert.equal(programFor(lina,'2026-12-15').lesson,null);assert.equal(programFor({...lina,startedOn:null},today).lesson,null);
 });
-test('weekly scores equal the shown daily history and the leaderboard responds to completion',()=>{
- for(const m of members)assert.equal(m.base,m.history.reduce((a,b)=>a+b,0));
- const states=Object.fromEntries(members.map(m=>[m.id,emptyDay()]));const before=ranking(states).find(m=>m.id==='soufiane').points;
- states.soufiane=submit({watched:videos.map(v=>v.id),answer:'Un navigateur demande au serveur les fichiers de la page, puis les affiche. HTTPS protège cet échange grâce au chiffrement.'});
- assert.equal(ranking(states).find(m=>m.id==='soufiane').points,before+100);
- assert.equal(ranking(states,'day')[0].id,'soufiane');assert.equal(ranking(states,'day')[0].points,100);
- assert.equal(states.adam.submitted,false);
+test('future videos, another learner’s course and yesterday’s confirmations cannot earn points',()=>{
+ const lina=profile(),lesson=programFor(lina,today).lesson,future=programFor(lina,'2026-12-06').lesson;
+ assert.throws(()=>validateVideo(emptyDay(),future.videos[0].id,lina,today,today),/VIDEO_NOT_TODAY/);
+ assert.throws(()=>validateVideo(emptyDay(),courses.en.days[0].videos[0].id,lina,today,today),/VIDEO_NOT_TODAY/);
+ assert.throws(()=>validateVideo(emptyDay(),lesson.videos[0].id,lina,today,'2026-12-06'),/DAY_CLOSED/);
+});
+test('drafts earn no task points; repeated confirmations and submissions cannot award twice',()=>{
+ const lina=profile(),lesson=programFor(lina,today).lesson;let day=emptyDay();
+ day=validateVideo(day,lesson.videos[0].id,lina,today,today);day=validateVideo(day,lesson.videos[0].id,lina,today,today);assert.equal(score(day,lesson),10);
+ assert.throws(()=>submit({...day,answer},lina,today,today),/WATCH_THREE/);
+ for(const v of lesson.videos)day=validateVideo(day,v.id,lina,today,today);
+ assert.equal(score({...day,answer},lesson),30);assert.throws(()=>submit({...day,answer:'Hi'},lina,today,today),/ANSWER_LENGTH/);
+ day=submit({...day,answer},lina,today,today);assert.equal(score(day,lesson),100);assert.equal(complete(day,lesson),true);assert.equal(score(submit(day,lina,today,today),lesson),100);
+ assert.equal(score({watched:lesson.videos.map(v=>v.id),submitted:true,answer:''},lesson),30);
+});
+test('history begins at enrollment, records missed days and creates no fictional scores',()=>{
+ const lina=profile(),leo=profile('leo',null),state={profiles:{lina,leo},days:{}};
+ assert.equal(historyFor(state,lina,today).length,1);assert.equal(historyFor(state,leo,today).length,0);assert.ok(ranking(state,today).every(p=>p.points===0));
+ const lesson=programFor(lina,today).lesson;state.days[today]={lina:submit({watched:lesson.videos.map(v=>v.id),answer},lina,today,today)};
+ assert.equal(ranking(state,today)[0].id,'lina');assert.equal(ranking(state,today)[0].points,100);assert.equal(ranking(state,today)[1].points,0);
+ const history=historyFor(state,lina,'2026-12-07');assert.equal(history.length,3);assert.equal(history[1].closed,true);assert.equal(history[1].score,0);
+ assert.equal(historyFor(state,lina,'2027-01-01').length,10);assert.equal(ranking(state,'2026-12-07','week')[0].points,0);
+});
+test('schedule follows Shanghai midnight and crosses month boundaries',()=>{
+ assert.equal(currentDate(new Date('2026-12-05T15:59:00Z')),'2026-12-05');assert.equal(currentDate(new Date('2026-12-05T16:00:00Z')),'2026-12-06');assert.equal(shiftDate('2026-12-31',1),'2027-01-01');
+});
+test('passwords are salted hashes; a change requires the correct current password',async()=>{
+ const a=await makeCredential('123456'),b=await makeCredential('123456');assert.notEqual(a.salt,b.salt);assert.notEqual(a.hash,b.hash);assert.equal(JSON.stringify(a).includes('123456'),false);
+ assert.equal(await verifyPassword('123456',a),true);assert.equal(await verifyPassword('wrong-password',a),false);
+ await assert.rejects(()=>changeCredential('wrong-password','new-password','new-password',a),/CURRENT_PASSWORD/);
+ await assert.rejects(()=>changeCredential('123456','new-password','different',a),/PASSWORD_CONFIRMATION/);
+ await assert.rejects(()=>changeCredential('123456','short','short',a),/PASSWORD_LENGTH/);
+ const changed=await changeCredential('123456','new-password','new-password',a);assert.equal(changed.revision,2);assert.equal(await verifyPassword('123456',changed),false);assert.equal(await verifyPassword('new-password',changed),true);
+});
+test('login names ignore case and accents; profile usernames are constrained',()=>{
+ assert.equal(loginKey(' Léo '),loginKey('leo'));assert.equal(loginKey('LINA'),loginKey('Lina'));assert.equal(validUsername('Lina_2026'),true);assert.equal(validUsername('<script>'),false);assert.equal(validUsername('a'),false);
 });

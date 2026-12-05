@@ -1,15 +1,20 @@
-# LifePilot Club · design prototype
+# LifePilot Club · Lina and Leo
 
-A separate French community experience. The personal LifePilot at the repository root is preserved.
+A static GitHub Pages edition with two browser-local learner profiles:
 
-The prototype includes three real video embeds, a written French challenge, local draft saving, separate demo profiles, 10 points per video and 70 points for the submitted task, weekly/daily rankings, and a six-day illustrative history. Scores are derived from completion, so repeated confirmations do not award additional points. The missed-day consequence is intentionally undecided.
+- **Lina / 123456** — French A1, 30 videos across ten days.
+- **Leo / 123456** — English A1, 30 videos across ten days.
 
-**This is a design preview.** All other members, their history and scores are fixtures. The profile picker is not authentication. Progress is stored under `lifepilot-club-design:v1` on the current browser only. Video completion is self-declared; response submission checks length, not French proficiency or correctness. The catalog shows one example daily challenge. Nothing is synchronized between members. Real use will require private accounts, shared online storage, a daily content schedule, and an agreed validation/scoring policy.
+Each learner’s day 1 begins at first successful sign-in on that browser. The calendar advances at midnight in **Asia/Shanghai**. Exactly the current day’s three videos are shown; completing a day does not reveal tomorrow’s videos. History shows prior scores and answers, not a playable past/future catalog. The course stops after day 10 without repeating the same videos.
 
-Visual research completed before implementation:
+Each video confirmation earns 10 points. After all three, a short task in the target language earns 70 points on submission. Drafts earn no task points. Confirmation is self-reported and response submission checks minimum length, not language accuracy. No missed-day punishment has been defined.
 
-- [Thinkers, Niccolò Miranda / Awwwards](https://www.niccolomiranda.com/work/thinkers): approachable course navigation and clear video hierarchy.
-- [Framework, New Genre](https://www.behance.net/gallery/167766097/Framework-The-challenge-platform): a community built around learning through challenges.
-- [Stanley Huang’s Daily UI leaderboard exploration](https://www.behance.net/gallery/48350095/Daily-UI-Challenge): show the member and the relevant score without unnecessary statistics.
+The profile page edits display name, login name, native language, biography, interface language, and the password. Password changes require the current password and matching new entries. Passwords are salted PBKDF2-SHA256 hashes, not stored in plaintext. Successful changes invalidate older sessions in other tabs sharing the same browser storage.
 
-The resulting design uses original CSS illustrations, light surfaces, cobalt accents, compact score tables, and three functional destinations: daily challenge, ranking, and progress. Reference artwork was not copied.
+**This is a local profile lock, not secure server authentication.** GitHub Pages supplies public static files. Browser-local credentials, enrollment dates and scores do not synchronize across phones or browsers, and the leaderboard is only the scores on that browser. Static code and future video metadata remain publicly inspectable even though the interface shows only today’s videos. A shared backend is required for actual private accounts, shared password changes, trustworthy scoring and a cross-device community leaderboard.
+
+Data uses `lifepilot-club-learners:v2`, separate from the earlier mockup and the personal LifePilot. Sessions use sessionStorage. Clearing website data can remove profiles, changed passwords and progress. An installed iPhone web app may use different storage from Safari; use the installed copy consistently. No personal progress or credentials are included in this repository.
+
+The app shell can load offline after first online installation, but videos and original lesson pages require internet. Add the **community/** address to the iPhone Home Screen for its own LifePilot Club icon.
+
+See [CURATION.md](CURATION.md) for selection rationale and all sixty source links, and [catalog-audit.json](catalog-audit.json) for metadata/media checks. The personal planner at the repository root remains separate.
