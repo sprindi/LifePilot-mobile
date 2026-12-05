@@ -1,7 +1,7 @@
 {
   "checkedOn": "2026-12-05",
-  "selection": "30 distinct French videos and 30 distinct English videos; beginner-language lessons and adult everyday contexts.",
-  "verificationLimits": "Publisher-level and metadata checks, plus stream probing. No claim that every video was watched in full. Availability and regional playback may change.",
+  "selection": "30 French videos retained; English replaced with 20 Comprehensible English and 10 EnglishSponge videos approved by the user.",
+  "verificationLimits": "Publisher metadata and declared beginner-level checks. No claim that every selected video was watched in full. Availability and regional playback can change.",
   "french": [
     {
       "id": "c2SUQVjklVA",
@@ -216,244 +216,274 @@
   ],
   "english": [
     {
-      "id": "voa-5781394",
-      "title": "Let’s Learn English - Level 1 - Lesson 1: Welcome!",
-      "source": "https://learningenglish.voanews.com/a/5781394.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",
-      "durationSeconds": 300,
-      "mediaVerified": true
+      "id": "nxvUzJcAnhQ",
+      "source": "https://www.youtube.com/watch?v=nxvUzJcAnhQ",
+      "author": "EnglishSponge",
+      "channel": "EnglishSponge",
+      "verifiedTitle": "Learn English Absolute Beginners - Lesson 1 | Comprehensible input",
+      "durationSeconds": 167,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3178988",
-      "title": "Speaking Practice - Let's Learn English Lesson 1",
-      "source": "https://learningenglish.voanews.com/a/3178988.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",
-      "durationSeconds": 148,
-      "mediaVerified": true
+      "id": "xKH6q5Vp4_A",
+      "source": "https://www.youtube.com/watch?v=xKH6q5Vp4_A",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "TPR Actions with a Book | Super Easy English Lesson for Complete Beginners (Total Physical Response)",
+      "durationSeconds": 415,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3178989",
-      "title": "Let's Learn English Lesson 1 Pronunciation Practice",
-      "source": "https://learningenglish.voanews.com/a/3178989.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html",
-      "durationSeconds": 29,
-      "mediaVerified": true
+      "id": "h0sjO4vZRto",
+      "source": "https://www.youtube.com/watch?v=h0sjO4vZRto",
+      "author": "EnglishSponge",
+      "channel": "EnglishSponge",
+      "verifiedTitle": "Things I Like | English Comprehensible Input For Absolute Beginners A0",
+      "durationSeconds": 250,
+      "oembedVerified": true
     },
     {
-      "id": "voa-5781390",
-      "title": "Let’s Learn English - Level 1 - Lesson 2: Hello, I'm Anna!",
-      "source": "https://learningenglish.voanews.com/a/5781390.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html",
-      "durationSeconds": 300,
-      "mediaVerified": true
+      "id": "ykuJMPwIdGA",
+      "source": "https://www.youtube.com/watch?v=ykuJMPwIdGA",
+      "author": "EnglishSponge",
+      "channel": "EnglishSponge",
+      "verifiedTitle": "SUPER EASY ENGLISH - What's In The Box!? | Comprehensible Input A1",
+      "durationSeconds": 395,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3760323",
-      "title": "Let's Learn English Lesson 2 Speaking Practice",
-      "source": "https://learningenglish.voanews.com/a/3760323.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html",
-      "durationSeconds": 147,
-      "mediaVerified": true
+      "id": "MH4t4iSeLPc",
+      "source": "https://www.youtube.com/watch?v=MH4t4iSeLPc",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "Door 🚪🔑 Open and Close | English Basic Vocabulary | Easy English Comprehensible Input for Beginners",
+      "durationSeconds": 828,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3183926",
-      "title": "Pronunciation Practice Lesson 2",
-      "source": "https://learningenglish.voanews.com/a/3183926.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html",
-      "durationSeconds": 31,
-      "mediaVerified": true
+      "id": "Ir-hBvo1Z2A",
+      "source": "https://www.youtube.com/watch?v=Ir-hBvo1Z2A",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "Big and Small 🐟🏀🎾 Learn English Basic Vocabulary | Simple Easy Beginner English Comprehensible Input",
+      "durationSeconds": 378,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3345715",
-      "title": "Let's Learn English Lesson 3: I'm Here!",
-      "source": "https://learningenglish.voanews.com/a/3345715.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html",
-      "durationSeconds": 300,
-      "mediaVerified": true
+      "id": "TfAz4FgTVUk",
+      "source": "https://www.youtube.com/watch?v=TfAz4FgTVUk",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "Learn Easy English Verbs: COOK 👨‍🍳🍳 English Comprehensible Input Beginner Lesson | Natural Approach",
+      "durationSeconds": 217,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3196071",
-      "title": "Speaking Practice Lesson 3: I'm Here!",
-      "source": "https://learningenglish.voanews.com/a/3196071.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html",
-      "durationSeconds": 226,
-      "mediaVerified": true
+      "id": "SP2CiB9ru7c",
+      "source": "https://www.youtube.com/watch?v=SP2CiB9ru7c",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "EAT 🍴 Easy English Verbs | Beginner English Comprehensible Input Lesson | Learn English Naturally",
+      "durationSeconds": 352,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3196073",
-      "title": "Let's Learn English Lesson 3 Pronunciation Practice",
-      "source": "https://learningenglish.voanews.com/a/3196073.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html",
-      "durationSeconds": 30,
-      "mediaVerified": true
+      "id": "V1-vyghIugI",
+      "source": "https://www.youtube.com/watch?v=V1-vyghIugI",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "DRINK 🥛☕🥤 Learn English Verbs | English Comprehensible Input Easy Beginner Lesson",
+      "durationSeconds": 456,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3345722",
-      "title": "Let's Learn English Lesson 4: What Is It?",
-      "source": "https://learningenglish.voanews.com/a/3345722.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
-      "durationSeconds": 300,
-      "mediaVerified": true
+      "id": "jh3W6Y5jUhQ",
+      "source": "https://www.youtube.com/watch?v=jh3W6Y5jUhQ",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "WRITE ✍ Learn English Verbs | English Comprehensible Input Easy Beginner Lesson | Natural Approach",
+      "durationSeconds": 224,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3208327",
-      "title": "Speaking Practice - Let's Learn English Lesson 4",
-      "source": "https://learningenglish.voanews.com/a/3208327.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
-      "durationSeconds": 263,
-      "mediaVerified": true
+      "id": "y728AHE6QGo",
+      "source": "https://www.youtube.com/watch?v=y728AHE6QGo",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "READ 📚👀📖 Learn English Verbs | English Comprehensible Input Easy Beginner Lesson | Natural Approach",
+      "durationSeconds": 714,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3208318",
-      "title": "Pronunciation Practice - Let's Learn English Lesson 4",
-      "source": "https://learningenglish.voanews.com/a/3208318.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
-      "durationSeconds": 69,
-      "mediaVerified": true
+      "id": "jc1WyA4jyk0",
+      "source": "https://www.youtube.com/watch?v=jc1WyA4jyk0",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "Pen and Notepad 🖊📒✍ Learn Basic English Vocabulary | Easy English Comprehensible Input for Beginners",
+      "durationSeconds": 550,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3345738",
-      "title": "Let's Learn English Lesson 5: Where Are You?",
-      "source": "https://learningenglish.voanews.com/a/3345738.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html",
-      "durationSeconds": 300,
-      "mediaVerified": true
-    },
-    {
-      "id": "voa-3216935",
-      "title": "Speaking Practice - Let's Learn English Lesson 5",
-      "source": "https://learningenglish.voanews.com/a/3216935.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html",
-      "durationSeconds": 188,
-      "mediaVerified": true
-    },
-    {
-      "id": "voa-3216932",
-      "title": "Pronunciation Practice- Let's Learn English Lesson 5",
-      "source": "https://learningenglish.voanews.com/a/3216932.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html",
-      "durationSeconds": 47,
-      "mediaVerified": true
-    },
-    {
-      "id": "voa-3345741",
-      "title": "Let's Learn English Lesson 6: Where Is the Gym?",
-      "source": "https://learningenglish.voanews.com/a/3345741.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-6-where-is-the-gym/3225958.html",
-      "durationSeconds": 300,
-      "mediaVerified": true
-    },
-    {
-      "id": "voa-3230341",
-      "title": "Speaking Practice - Let's Learn English Lesson 6",
-      "source": "https://learningenglish.voanews.com/a/3230341.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-6-where-is-the-gym/3225958.html",
-      "mediaVerified": true,
-      "durationSeconds": 277
-    },
-    {
-      "id": "voa-3229313",
-      "title": "Pronunciation Practice - Let's Learn English Lesson 6",
-      "source": "https://learningenglish.voanews.com/a/3229313.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-6-where-is-the-gym/3225958.html",
-      "durationSeconds": 83,
-      "mediaVerified": true
-    },
-    {
-      "id": "voa-3345754",
-      "title": "Let's Learn English Lesson 7: What Are You Doing?",
-      "source": "https://learningenglish.voanews.com/a/3345754.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html",
-      "durationSeconds": 300,
-      "mediaVerified": true
-    },
-    {
-      "id": "voa-3242328",
-      "title": "Speaking Practice - Let's Learn English Lesson 7",
-      "source": "https://learningenglish.voanews.com/a/3242328.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html",
-      "durationSeconds": 266,
-      "mediaVerified": true
-    },
-    {
-      "id": "voa-3240201",
-      "title": "Pronunciation Practice - Let's Learn English Lesson 7",
-      "source": "https://learningenglish.voanews.com/a/3240201.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html",
-      "durationSeconds": 85,
-      "mediaVerified": true
-    },
-    {
-      "id": "voa-3345760",
-      "title": "Let's Learn English Lesson 8: Are You Busy?",
-      "source": "https://learningenglish.voanews.com/a/3345760.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-8-are-you-busy/3253185.html",
-      "durationSeconds": 300,
-      "mediaVerified": true
-    },
-    {
-      "id": "voa-3249349",
-      "title": "Let's Learn English Lesson 8 Speaking Practice",
-      "source": "https://learningenglish.voanews.com/a/3249349.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-8-are-you-busy/3253185.html",
+      "id": "fquTD9JNuUs",
+      "source": "https://www.youtube.com/watch?v=fquTD9JNuUs",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "SIT 🪑 Easy English Verbs | English Comprehensible Input Beginner Lesson | Learn English Naturally",
       "durationSeconds": 253,
-      "mediaVerified": true
+      "oembedVerified": true
     },
     {
-      "id": "voa-3249353",
-      "title": "Pronunciation Practice - Let's Learn English Lesson 8",
-      "source": "https://learningenglish.voanews.com/a/3249353.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-8-are-you-busy/3253185.html",
-      "durationSeconds": 109,
-      "mediaVerified": true
+      "id": "n50v95kAJCQ",
+      "source": "https://www.youtube.com/watch?v=n50v95kAJCQ",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "STAND 🧍‍♂️ Learn English Verbs | English Comprehensible Input Easy Beginner Lesson",
+      "durationSeconds": 242,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3345783",
-      "title": "Let's Learn English Lesson 9: Is It Cold?",
-      "source": "https://learningenglish.voanews.com/a/3345783.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-9-is-it-cold/3261789.html",
-      "durationSeconds": 300,
-      "mediaVerified": true
+      "id": "TD5wIidA2Hg",
+      "source": "https://www.youtube.com/watch?v=TD5wIidA2Hg",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "Learn English Verbs: WALK 🚶‍♀️ Easy English Comprehensible Input Beginner Lesson | Natural Approach",
+      "durationSeconds": 405,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3261643",
-      "title": "Speaking Practice - Let's Learn English Lesson 9",
-      "source": "https://learningenglish.voanews.com/a/3261643.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-9-is-it-cold/3261789.html",
-      "durationSeconds": 340,
-      "mediaVerified": true
+      "id": "6gmTyHK1wQo",
+      "source": "https://www.youtube.com/watch?v=6gmTyHK1wQo",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "Basic English Vocabulary 5a: Clothes 👕👖 Short and Long | Simple & Easy English Comprehensible Input",
+      "durationSeconds": 711,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3261646",
-      "title": "Pronunciation Practice - Let's Learn English Lesson 9",
-      "source": "https://learningenglish.voanews.com/a/3261646.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-9-is-it-cold/3261789.html",
-      "durationSeconds": 137,
-      "mediaVerified": true
+      "id": "O86hJ-enAHU",
+      "source": "https://www.youtube.com/watch?v=O86hJ-enAHU",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "QUESTIONS & ANSWERS: English Basic Vocabulary 5a: Clothes (Short & Long) | Easy Comprehensible Input",
+      "durationSeconds": 324,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3369337",
-      "title": "Let's Learn English Lesson 10: Come Over to My Place",
-      "source": "https://learningenglish.voanews.com/a/3369337.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-10/3285228.html",
-      "durationSeconds": 300,
-      "mediaVerified": true
+      "id": "rhmE-f27beg",
+      "source": "https://www.youtube.com/watch?v=rhmE-f27beg",
+      "author": "EnglishSponge",
+      "channel": "EnglishSponge",
+      "verifiedTitle": "Things That Are Red | English Comprehensible Input For Absolute Beginners A0",
+      "durationSeconds": 331,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3287620",
-      "title": "Speaking Practice Let's Learn English Lesson 10",
-      "source": "https://learningenglish.voanews.com/a/3287620.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-10/3285228.html",
-      "durationSeconds": 265,
-      "mediaVerified": true
+      "id": "oV7puZNfcMs",
+      "source": "https://www.youtube.com/watch?v=oV7puZNfcMs",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "Easy English Verbs: SLEEP 😴 Beginner English Comprehensible Input Lesson | Learn English Naturally",
+      "durationSeconds": 555,
+      "oembedVerified": true
     },
     {
-      "id": "voa-3286214",
-      "title": "Pronunciation Practice - Let's Learn English Lesson 10",
-      "source": "https://learningenglish.voanews.com/a/3286214.html",
-      "lessonSource": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-10/3285228.html",
-      "mediaVerified": true,
-      "durationSeconds": 54
+      "id": "lIE4HkxYj94",
+      "source": "https://www.youtube.com/watch?v=lIE4HkxYj94",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "Sleeping in a Bed 🛌😴💤 Learn Basic English Vocabulary | Easy Beginner English Comprehensible Input",
+      "durationSeconds": 550,
+      "oembedVerified": true
+    },
+    {
+      "id": "Z7p5dNEA8os",
+      "source": "https://www.youtube.com/watch?v=Z7p5dNEA8os",
+      "author": "EnglishSponge",
+      "channel": "EnglishSponge",
+      "verifiedTitle": "Learn English With Stories: Tom Cleans His Room | Comprehensible Input A1",
+      "durationSeconds": 444,
+      "oembedVerified": true
+    },
+    {
+      "id": "_4Q602_LKjE",
+      "source": "https://www.youtube.com/watch?v=_4Q602_LKjE",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "Remembering Phone, Wallet, and Keys 📱💵🔑 Easy English British + Canadian English Comprehensible Input",
+      "durationSeconds": 531,
+      "oembedVerified": true
+    },
+    {
+      "id": "N9Xz9y76C9s",
+      "source": "https://www.youtube.com/watch?v=N9Xz9y76C9s",
+      "author": "EnglishSponge",
+      "channel": "EnglishSponge",
+      "verifiedTitle": "VERY EASY ENGLISH STORY -  Tom Loses His Phone! | Comprehensible Input A1",
+      "durationSeconds": 430,
+      "oembedVerified": true
+    },
+    {
+      "id": "cVy8yen4fNg",
+      "source": "https://www.youtube.com/watch?v=cVy8yen4fNg",
+      "author": "EnglishSponge",
+      "channel": "EnglishSponge",
+      "verifiedTitle": "A1 BEGINNER ENGLISH: Tom Goes To See His Grandma | Comprehensible Input",
+      "durationSeconds": 446,
+      "oembedVerified": true
+    },
+    {
+      "id": "VqYVhlthOk8",
+      "source": "https://www.youtube.com/watch?v=VqYVhlthOk8",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "Days of the Week and Weather ☀🌧🌡Easy English Beginner Lesson | Simple English Comprehensible Input",
+      "durationSeconds": 469,
+      "oembedVerified": true
+    },
+    {
+      "id": "BLHligstzBs",
+      "source": "https://www.youtube.com/watch?v=BLHligstzBs",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "QUESTIONS & ANSWERS: Days of the Week & Weather | English Comprehensible Input/ Inglês Compreensível",
+      "durationSeconds": 643,
+      "oembedVerified": true
+    },
+    {
+      "id": "WMbq1j4OLkA",
+      "source": "https://www.youtube.com/watch?v=WMbq1j4OLkA",
+      "author": "EnglishSponge",
+      "channel": "EnglishSponge",
+      "verifiedTitle": "Talking About TIME In English | Comprehensible Input A1 Beginner",
+      "durationSeconds": 779,
+      "oembedVerified": true
+    },
+    {
+      "id": "oRScSJlH2tE",
+      "source": "https://www.youtube.com/watch?v=oRScSJlH2tE",
+      "author": "English Comprehensible Input for ESL Beginners",
+      "channel": "Comprehensible English",
+      "verifiedTitle": "How Much Coca-Cola Do I Drink? 🥤❓ Easy North American + British English Comprehensible Input",
+      "durationSeconds": 418,
+      "oembedVerified": true
+    },
+    {
+      "id": "oamrW3S7YSo",
+      "source": "https://www.youtube.com/watch?v=oamrW3S7YSo",
+      "author": "EnglishSponge",
+      "channel": "EnglishSponge",
+      "verifiedTitle": "BEGINNERS BRITISH ENGLISH - 5 Foods I Like | Comprehensible Input A1",
+      "durationSeconds": 385,
+      "oembedVerified": true
+    },
+    {
+      "id": "OA1Ujtg45F8",
+      "source": "https://www.youtube.com/watch?v=OA1Ujtg45F8",
+      "author": "EnglishSponge",
+      "channel": "EnglishSponge",
+      "verifiedTitle": "Absolute Beginners English - Can You Understand This Conversation?",
+      "durationSeconds": 206,
+      "oembedVerified": true
     }
   ]
 }

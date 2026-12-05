@@ -5,6 +5,8 @@ A static GitHub Pages edition with two browser-local learner profiles:
 - **Lina / 123456** — French A1, 30 videos across ten days.
 - **Leo / 123456** — English A1, 30 videos across ten days.
 
+Leo’s approved replacement course uses 20 Comprehensible English videos and 10 EnglishSponge videos. An existing browser archives any previous VOA work and restarts the replacement at day 1; the archive is readable in My progress. Profile information and passwords are retained.
+
 Each learner’s day 1 begins at first successful sign-in on that browser. The calendar advances at midnight in **Asia/Shanghai**. Exactly the current day’s three videos are shown; completing a day does not reveal tomorrow’s videos. History shows prior scores and answers, not a playable past/future catalog. The course stops after day 10 without repeating the same videos.
 
 Each video confirmation earns 10 points. After all three, a short task in the target language earns 70 points on submission. Drafts earn no task points. Confirmation is self-reported and response submission checks minimum length, not language accuracy. No missed-day punishment has been defined.

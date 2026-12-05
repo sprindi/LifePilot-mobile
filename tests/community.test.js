@@ -55,3 +55,22 @@ test('passwords are salted hashes; a change requires the correct current passwor
 test('login names ignore case and accents; profile usernames are constrained',()=>{
  assert.equal(loginKey(' Léo '),loginKey('leo'));assert.equal(loginKey('LINA'),loginKey('Lina'));assert.equal(validUsername('Lina_2026'),true);assert.equal(validUsername('<script>'),false);assert.equal(validUsername('a'),false);
 });
+
+test('English uses only the two approved channels, with no VOA videos',()=>{
+ const videos=courses.en.days.flatMap(day=>day.videos),counts={};
+ for(const video of videos){assert.equal(video.type,'youtube');assert.ok(['Comprehensible English','EnglishSponge'].includes(video.channel));assert.ok(!video.id.startsWith('voa-'));counts[video.channel]=(counts[video.channel]||0)+1;}
+ assert.deepEqual(counts,{'EnglishSponge':10,'Comprehensible English':20});
+});
+
+test('course replacement archives previous work and preserves credentials and French progress',async()=>{
+ const {upgradeEnglishCourse}=await import('../community/course-upgrade.js');const {default:previousDays}=await import('../community/previous-english.js');
+ const original={version:2,profiles:{lina:profile(),leo:{...profile('leo','2026-12-01'),courseId:undefined,username:'Leo_custom',bio:'My profile',credential:{revision:4,hash:'local-test-hash'}}},days:{'2026-12-01':{leo:{watched:previousDays[0].videoIds,submitted:true,answer:'Hello, my name is Leo. I live in a city and I am learning English.'}},'2026-12-05':{lina:{watched:[courses.fr.days[0].videos[0].id],submitted:false,answer:'Mon brouillon'}}}};
+ const snapshot=structuredClone(original),result=upgradeEnglishCourse(original,today),updated=result.state;
+ assert.equal(result.changed,true);assert.deepEqual(original,snapshot);assert.deepEqual(updated.profiles.lina,original.profiles.lina);assert.deepEqual(updated.profiles.leo.credential,original.profiles.leo.credential);assert.equal(updated.profiles.leo.username,'Leo_custom');assert.equal(updated.profiles.leo.bio,'My profile');assert.equal(updated.profiles.leo.startedOn,null);assert.equal(updated.profiles.leo.courseId,courses.en.id);
+ assert.deepEqual(updated.days[today].lina,original.days[today].lina);assert.equal(updated.days['2026-12-01'].leo,undefined);assert.equal(updated.courseArchives.leo[0].days[0].points,100);assert.deepEqual(updated.courseArchives.leo[0].days[0].record,original.days['2026-12-01'].leo);
+ assert.equal(upgradeEnglishCourse(updated,today).changed,false);assert.equal(ranking(updated,today).find(p=>p.id==='leo').points,0);
+});
+
+test('fresh learner profiles do not restart or create an archive',async()=>{
+ const {upgradeEnglishCourse}=await import('../community/course-upgrade.js');const state={profiles:{leo:profile('leo',null),lina:profile('lina',null)},days:{}};const result=upgradeEnglishCourse(state,today);assert.equal(result.changed,false);assert.equal(result.state.profiles.leo.startedOn,null);assert.equal(result.state.courseArchives,undefined);
+});

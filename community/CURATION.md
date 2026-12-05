@@ -1,20 +1,24 @@
 # Adult A1 video selection
 
-Checked 5 December 2026. Thirty videos per learner, released as three videos per day for ten days. Video links and metadata are stored in the app; media streams from its publisher.
+Thirty videos per learner, released as three videos per day for ten days. Video links and metadata are stored in the app; media streams from the publisher.
 
 ## Lina · French A1
 
-The complete 24-video numbered A1 sequence from [French Comprehensible Input](https://sites.google.com/view/frenchcomprehensibleinput/beginners), grouped by useful everyday goals, plus six short complete-beginner scenes from [French Happens](https://www.youtube.com/@FrenchHappens). The additional scenes cover introductions, coffee, a backpack, clothing, cinema and ordering in a café. These complement the course with adult everyday situations, rather than children’s songs or cartoons.
+The original thirty-video French selection is retained: all 24 numbered lessons from the [French Comprehensible Input A1 playlist](https://sites.google.com/view/frenchcomprehensibleinput/beginners), complemented by six short everyday beginner scenes from [French Happens](https://www.youtube.com/@FrenchHappens).
 
-## Leo · English A1
+## Leo · English A1 · approved replacement
 
-The first ten lessons of the official [VOA Let’s Learn English Level 1 course](https://learningenglish.voanews.com/p/5644.html). Each day combines its main adult-life dialogue, its guided speaking practice and its pronunciation practice. VOA describes this as a beginner course designed by certified American English teachers; the A1 fit of this introductory sequence is our editorial placement, not a CEFR certificate. The separate VOA course for children aged 8–12 was excluded.
+The user approved [Comprehensible English](https://comprehensibleenglish.com/) and [EnglishSponge](https://www.youtube.com/@EnglishSpongeCI) after reviewing sample videos. This ten-day replacement uses **20 Comprehensible English videos and 10 EnglishSponge videos**. The previous VOA selection is no longer in the active course.
 
-## Checks and limits
+The sequence begins with simple conversation and following visible actions, then moves through home objects, food/drinks, reading/writing, movement, clothes, home routines, preparing to go out, weather/time, and conversation. Everyday adult topics were prioritized; nursery songs, baby-themed lessons, paid-only videos and uploads labelled intermediate were excluded. Some early EnglishSponge videos are A0 and provide an accessible warm-up for an A1 learner. The rest are labelled A1 or beginner by their publisher; this is an editorial A1 placement, not a formal certification.
 
-All 30 French IDs returned YouTube oEmbed metadata matching the intended publisher. All 30 English media streams returned a readable duration with ffprobe, and one complete English lesson was also loaded in the browser player. Two older VOA media links were replaced with working alternate renditions published on the same official lesson pages.
+## Checks and progress preservation
 
-Selection used declared beginner level, a progressive syllabus, clear/repeated speech, contextual explanation, useful adult situations, and an A1-sized written task. This is not a claim that every selected video was watched in full or that playback is guaranteed in every region. YouTube videos have source links as a fallback. The source pages and audit are retained for review.
+All thirty replacement videos returned YouTube oEmbed metadata matching the approved publisher. Duration and original-title metadata came from the publishers’ public YouTube catalogs. No claim is made that every selected video was watched in full or that playback is guaranteed in every country. Original video links are provided below.
+
+When an existing browser updates from the VOA course, Leo’s previous progress is copied to a read-only archive in My progress. The replacement course starts at day 1, so confirmations of old videos do not count toward different videos. Profile information and credentials are retained. Lina’s course and progress are retained. Fresh profiles simply start at their first sign-in.
+
+The schedule is still three videos per day for ten days, with one English task after the three confirmations. Points remain 10 per video and 70 per submitted task.
 
 ## Lina · day-by-day catalog
 
@@ -100,82 +104,82 @@ Task: Écrivez quatre phrases pour votre prochain jour libre. Dites où vous all
 
 ## Leo · day-by-day catalog
 
-### Day 1 · Welcome!
+### Day 1 · First conversations
 
-- [Welcome!](https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html) · VOA Learning English · 5:00
-- [Speaking practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html) · VOA Learning English · 2:28
-- [Pronunciation practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-one/3111026.html) · VOA Learning English · 0:29
+- [First English conversation](https://www.youtube.com/watch?v=nxvUzJcAnhQ) · EnglishSponge · 2:47
+- [Follow simple instructions with a book](https://www.youtube.com/watch?v=xKH6q5Vp4_A) · Comprehensible English · 6:55
+- [Things I like](https://www.youtube.com/watch?v=h0sjO4vZRto) · EnglishSponge · 4:10
 
-Task: Write three short sentences to introduce yourself: your name, where you live, and one greeting.
+Task: Introduce yourself in three or four short sentences. Say your name, where you live and one thing you like.
 
-### Day 2 · Hello, I’m Anna!
+### Day 2 · Things around you
 
-- [Hello, I’m Anna!](https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html) · VOA Learning English · 5:00
-- [Speaking practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html) · VOA Learning English · 2:27
-- [Pronunciation practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-2-hello/3113733.html) · VOA Learning English · 0:31
+- [What is in the box?](https://www.youtube.com/watch?v=ykuJMPwIdGA) · EnglishSponge · 6:35
+- [Doors: open and close](https://www.youtube.com/watch?v=MH4t4iSeLPc) · Comprehensible English · 13:48
+- [Big and small](https://www.youtube.com/watch?v=Ir-hBvo1Z2A) · Comprehensible English · 6:18
 
-Task: Write a short conversation between two adults meeting for the first time. Use a greeting, names, and “Nice to meet you.”
+Task: Describe three things in your room. Use “There is…” and at least two simple describing words, such as “big” or “small”.
 
-### Day 3 · I’m here!
+### Day 3 · Food and drinks
 
-- [I’m here!](https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html) · VOA Learning English · 5:00
-- [Speaking practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html) · VOA Learning English · 3:46
-- [Pronunciation practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-3-i-am-here/3126527.html) · VOA Learning English · 0:30
+- [Cooking](https://www.youtube.com/watch?v=TfAz4FgTVUk) · Comprehensible English · 3:37
+- [Eating](https://www.youtube.com/watch?v=SP2CiB9ru7c) · Comprehensible English · 5:52
+- [Drinking](https://www.youtube.com/watch?v=V1-vyghIugI) · Comprehensible English · 7:36
 
-Task: Write three sentences saying where you are and where a friend is. Use “here”, “there”, and “in”.
+Task: Write three or four sentences about what you eat and drink. Say one thing you can cook.
 
-### Day 4 · What is it?
+### Day 4 · Reading and writing
 
-- [What is it?](https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html) · VOA Learning English · 5:00
-- [Speaking practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html) · VOA Learning English · 4:23
-- [Pronunciation practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html) · VOA Learning English · 1:09
+- [Writing](https://www.youtube.com/watch?v=jh3W6Y5jUhQ) · Comprehensible English · 3:44
+- [Reading](https://www.youtube.com/watch?v=y728AHE6QGo) · Comprehensible English · 11:54
+- [A pen and a notepad](https://www.youtube.com/watch?v=jc1WyA4jyk0) · Comprehensible English · 9:10
 
-Task: Choose three things in your room. Ask “What is it?” and answer with “It is a…” for each thing.
+Task: Describe how you study English in three simple sentences. Use “read”, “write” and one object you use.
 
-### Day 5 · Where are you?
+### Day 5 · Everyday actions
 
-- [Where are you?](https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html) · VOA Learning English · 5:00
-- [Speaking practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html) · VOA Learning English · 3:08
-- [Pronunciation practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-5-where-are-you/3168971.html) · VOA Learning English · 0:47
+- [Sitting](https://www.youtube.com/watch?v=fquTD9JNuUs) · Comprehensible English · 4:13
+- [Standing](https://www.youtube.com/watch?v=n50v95kAJCQ) · Comprehensible English · 4:02
+- [Walking](https://www.youtube.com/watch?v=TD5wIidA2Hg) · Comprehensible English · 6:45
 
-Task: Write a short phone conversation. Say where you are and ask where the other person is.
+Task: Write three short sentences about your day. Use “sit”, “stand” and “walk”.
 
-### Day 6 · Where is the gym?
+### Day 6 · Clothes and colours
 
-- [Where is the gym?](https://learningenglish.voanews.com/a/lets-learn-english-lesson-6-where-is-the-gym/3225958.html) · VOA Learning English · 5:00
-- [Speaking practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-6-where-is-the-gym/3225958.html) · VOA Learning English · 4:37
-- [Pronunciation practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-6-where-is-the-gym/3225958.html) · VOA Learning English · 1:23
+- [Clothes: short and long](https://www.youtube.com/watch?v=6gmTyHK1wQo) · Comprehensible English · 11:51
+- [Clothes: simple questions and answers](https://www.youtube.com/watch?v=O86hJ-enAHU) · Comprehensible English · 5:24
+- [Things that are red](https://www.youtube.com/watch?v=rhmE-f27beg) · EnglishSponge · 5:31
 
-Task: Write three simple directions to a place near you. Use words such as “left”, “right”, or “next to”.
+Task: Describe what you are wearing. Write three or four sentences using a colour and “long” or “short”.
 
-### Day 7 · What are you doing?
+### Day 7 · At home
 
-- [What are you doing?](https://learningenglish.voanews.com/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html) · VOA Learning English · 5:00
-- [Speaking practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html) · VOA Learning English · 4:26
-- [Pronunciation practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-7-what-are-you-doing/3240468.html) · VOA Learning English · 1:25
+- [Sleeping](https://www.youtube.com/watch?v=oV7puZNfcMs) · Comprehensible English · 9:15
+- [Sleeping in a bed](https://www.youtube.com/watch?v=lIE4HkxYj94) · Comprehensible English · 9:10
+- [Tom cleans his room](https://www.youtube.com/watch?v=Z7p5dNEA8os) · EnglishSponge · 7:24
 
-Task: Write three sentences about what you and two other people are doing now. Use “am/is/are” plus an -ing verb.
+Task: Write three simple sentences about your evening at home. Say what you clean and when you sleep.
 
-### Day 8 · Are you busy?
+### Day 8 · Getting ready to go out
 
-- [Are you busy?](https://learningenglish.voanews.com/a/lets-learn-english-lesson-8-are-you-busy/3253185.html) · VOA Learning English · 5:00
-- [Speaking practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-8-are-you-busy/3253185.html) · VOA Learning English · 4:13
-- [Pronunciation practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-8-are-you-busy/3253185.html) · VOA Learning English · 1:49
+- [Remembering a phone, wallet and keys](https://www.youtube.com/watch?v=_4Q602_LKjE) · Comprehensible English · 8:51
+- [Tom loses his phone](https://www.youtube.com/watch?v=N9Xz9y76C9s) · EnglishSponge · 7:10
+- [Tom visits his grandma](https://www.youtube.com/watch?v=cVy8yen4fNg) · EnglishSponge · 7:26
 
-Task: Write a short conversation asking a friend if they are busy. Say what you are doing now.
+Task: You are going to visit a friend. Write what you take with you, where you are going and a question asking for help finding something.
 
-### Day 9 · Is it cold?
+### Day 9 · Days, time and weather
 
-- [Is it cold?](https://learningenglish.voanews.com/a/lets-learn-english-lesson-9-is-it-cold/3261789.html) · VOA Learning English · 5:00
-- [Speaking practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-9-is-it-cold/3261789.html) · VOA Learning English · 5:40
-- [Pronunciation practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-9-is-it-cold/3261789.html) · VOA Learning English · 2:17
+- [Days of the week and weather](https://www.youtube.com/watch?v=VqYVhlthOk8) · Comprehensible English · 7:49
+- [Days and weather: questions and answers](https://www.youtube.com/watch?v=BLHligstzBs) · Comprehensible English · 10:43
+- [Talking about time](https://www.youtube.com/watch?v=WMbq1j4OLkA) · EnglishSponge · 12:59
 
-Task: Describe today’s weather and what you are wearing. Write three or four short sentences.
+Task: Write four short sentences about today and tomorrow. Include the day, the weather and a time.
 
-### Day 10 · Come over to my place
+### Day 10 · A simple conversation
 
-- [Come over to my place](https://learningenglish.voanews.com/a/lets-learn-english-lesson-10/3285228.html) · VOA Learning English · 5:00
-- [Speaking practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-10/3285228.html) · VOA Learning English · 4:25
-- [Pronunciation practice](https://learningenglish.voanews.com/a/lets-learn-english-lesson-10/3285228.html) · VOA Learning English · 0:54
+- [Talking about drinks](https://www.youtube.com/watch?v=oRScSJlH2tE) · Comprehensible English · 6:58
+- [Five foods I like](https://www.youtube.com/watch?v=oamrW3S7YSo) · EnglishSponge · 6:25
+- [A very simple conversation](https://www.youtube.com/watch?v=OA1Ujtg45F8) · EnglishSponge · 3:26
 
-Task: Invite a friend to your home. Write a greeting, a simple invitation, and two sentences about your home.
+Task: Write a short conversation with a friend. Say which food and drink you like, ask one question and end politely.

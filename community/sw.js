@@ -1,5 +1,5 @@
-const CACHE='lifepilot-club-learners-v2';
-const FILES=['./','./index.html','./style.css?v=learners-2','./app.js?v=learners-2','./auth.js','./learning-model.js','./courses.js','./InterVariable.ttf','./manifest.webmanifest','./icons/apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png'];
+const CACHE='lifepilot-club-learners-v3';
+const FILES=['./','./index.html','./style.css?v=approved-english-1','./app.js?v=approved-english-1','./auth.js','./learning-model.js?v=approved-english-1','./courses.js?v=approved-english-1','./course-upgrade.js','./previous-english.js','./InterVariable.ttf','./manifest.webmanifest','./icons/apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('lifepilot-club-learners-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

@@ -1,8 +1,8 @@
-import courses from './courses.js';
+import courses from './courses.js?v=approved-english-1';
 export const SCHEDULE_ZONE='Asia/Shanghai';
 export const seeds=[
  {id:'lina',displayName:'Lina',username:'Lina',uiLanguage:'fr',learningLanguage:'fr',level:'A1',nativeLanguage:'',bio:'',color:'#ffddd3',ink:'#a83d25'},
- {id:'leo',displayName:'Leo',username:'Leo',uiLanguage:'en',learningLanguage:'en',level:'A1',nativeLanguage:'',bio:'',color:'#dee5ff',ink:'#314bd1'}
+ {id:'leo',displayName:'Leo',username:'Leo',uiLanguage:'en',learningLanguage:'en',courseId:courses.en.id,level:'A1',nativeLanguage:'',bio:'',color:'#dee5ff',ink:'#314bd1'}
 ];
 export const currentDate=(now=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:SCHEDULE_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
 export const shiftDate=(date,n)=>{const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
