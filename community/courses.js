@@ -8,10 +8,6 @@ export default {
     "days": [
       {
         "title": "Se présenter",
-        "taskTitle": "À vous de parler.",
-        "prompt": "Présentez-vous en trois petites phrases : votre nom, votre ville et une langue que vous parlez.",
-        "placeholder": "Je m’appelle… J’habite… Je parle…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "c2SUQVjklVA",
@@ -72,10 +68,6 @@ export default {
       },
       {
         "title": "Dire ce qu’on aime",
-        "taskTitle": "À vous de parler.",
-        "prompt": "Écrivez trois phrases : une chose que vous aimez, une chose que vous n’aimez pas et une chose que vous préférez.",
-        "placeholder": "J’aime… Je n’aime pas… Je préfère…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "in8ORZKfSPk",
@@ -136,10 +128,6 @@ export default {
       },
       {
         "title": "La routine du matin",
-        "taskTitle": "À vous de parler.",
-        "prompt": "Décrivez votre matin en trois phrases simples. Utilisez trois verbes des vidéos.",
-        "placeholder": "Le matin, je… Ensuite, je…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "5MxUsevYKzA",
@@ -200,10 +188,6 @@ export default {
       },
       {
         "title": "Faire connaissance",
-        "taskTitle": "À vous de parler.",
-        "prompt": "Présentez un ami en trois phrases. Ajoutez deux questions simples pour faire connaissance.",
-        "placeholder": "Mon ami s’appelle… Il / Elle… Tu habites où ?",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "ailNI8RQ9bk",
@@ -264,10 +248,6 @@ export default {
       },
       {
         "title": "Décrire son quotidien",
-        "taskTitle": "À vous de parler.",
-        "prompt": "Décrivez trois objets dans votre sac ou chez vous. Utilisez au moins deux adjectifs.",
-        "placeholder": "Dans mon sac, il y a… Mon… est…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "2bzCXZqGgwU",
@@ -328,10 +308,6 @@ export default {
       },
       {
         "title": "Sortir et se déplacer",
-        "taskTitle": "À vous de parler.",
-        "prompt": "Écrivez trois phrases sur une sortie : où vous allez, avec qui et comment vous y allez.",
-        "placeholder": "Ce week-end, je vais… avec… Je prends…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "spllNzI4V6A",
@@ -392,10 +368,6 @@ export default {
       },
       {
         "title": "Les objets et les vêtements",
-        "taskTitle": "À vous de parler.",
-        "prompt": "Choisissez trois objets ou vêtements autour de vous. Écrivez une phrase simple sur chacun.",
-        "placeholder": "Voici… C’est… Je porte…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "dC5EH1UhL_Q",
@@ -456,10 +428,6 @@ export default {
       },
       {
         "title": "Les habitudes et le café",
-        "taskTitle": "À vous de parler.",
-        "prompt": "Écrivez un mini-dialogue au café en quatre répliques. Commandez une boisson et remerciez.",
-        "placeholder": "Bonjour ! Je voudrais… S’il vous plaît. Merci !",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "r25l9L1NKqU",
@@ -520,10 +488,6 @@ export default {
       },
       {
         "title": "Les couleurs et les projets",
-        "taskTitle": "À vous de parler.",
-        "prompt": "Décrivez deux choses avec leur couleur, puis dites ce que vous allez faire demain.",
-        "placeholder": "Mon… est bleu / rouge… Demain, je vais…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "qUmF3d61cuY",
@@ -584,10 +548,6 @@ export default {
       },
       {
         "title": "Parler de demain",
-        "taskTitle": "À vous de parler.",
-        "prompt": "Écrivez quatre phrases pour votre prochain jour libre. Dites où vous allez et ce que vous allez faire.",
-        "placeholder": "Demain, je vais… Ensuite…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "uAzzOXDLoIc",
@@ -657,10 +617,6 @@ export default {
     "days": [
       {
         "title": "First conversations",
-        "taskTitle": "Your turn.",
-        "prompt": "Introduce yourself in three or four short sentences. Say your name, where you live and one thing you like.",
-        "placeholder": "Hello! My name is… I live in… I like…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "nxvUzJcAnhQ",
@@ -724,10 +680,6 @@ export default {
       },
       {
         "title": "Things around you",
-        "taskTitle": "Your turn.",
-        "prompt": "Describe three things in your room. Use “There is…” and at least two simple describing words, such as “big” or “small”.",
-        "placeholder": "There is a… It is…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "ykuJMPwIdGA",
@@ -791,10 +743,6 @@ export default {
       },
       {
         "title": "Food and drinks",
-        "taskTitle": "Your turn.",
-        "prompt": "Write three or four sentences about what you eat and drink. Say one thing you can cook.",
-        "placeholder": "I eat… I drink… I can cook…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "TfAz4FgTVUk",
@@ -858,10 +806,6 @@ export default {
       },
       {
         "title": "Reading and writing",
-        "taskTitle": "Your turn.",
-        "prompt": "Describe how you study English in three simple sentences. Use “read”, “write” and one object you use.",
-        "placeholder": "I read… I write… I use a…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "jh3W6Y5jUhQ",
@@ -925,10 +869,6 @@ export default {
       },
       {
         "title": "Everyday actions",
-        "taskTitle": "Your turn.",
-        "prompt": "Write three short sentences about your day. Use “sit”, “stand” and “walk”.",
-        "placeholder": "I sit… I stand… I walk…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "fquTD9JNuUs",
@@ -992,10 +932,6 @@ export default {
       },
       {
         "title": "Clothes and colours",
-        "taskTitle": "Your turn.",
-        "prompt": "Describe what you are wearing. Write three or four sentences using a colour and “long” or “short”.",
-        "placeholder": "I am wearing… My… is…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "6gmTyHK1wQo",
@@ -1059,10 +995,6 @@ export default {
       },
       {
         "title": "At home",
-        "taskTitle": "Your turn.",
-        "prompt": "Write three simple sentences about your evening at home. Say what you clean and when you sleep.",
-        "placeholder": "In the evening, I… I clean… I sleep…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "oV7puZNfcMs",
@@ -1126,10 +1058,6 @@ export default {
       },
       {
         "title": "Getting ready to go out",
-        "taskTitle": "Your turn.",
-        "prompt": "You are going to visit a friend. Write what you take with you, where you are going and a question asking for help finding something.",
-        "placeholder": "I am going to… I take my… Where is my…?",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "_4Q602_LKjE",
@@ -1193,10 +1121,6 @@ export default {
       },
       {
         "title": "Days, time and weather",
-        "taskTitle": "Your turn.",
-        "prompt": "Write four short sentences about today and tomorrow. Include the day, the weather and a time.",
-        "placeholder": "Today is… It is… Tomorrow, at…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "VqYVhlthOk8",
@@ -1260,10 +1184,6 @@ export default {
       },
       {
         "title": "A simple conversation",
-        "taskTitle": "Your turn.",
-        "prompt": "Write a short conversation with a friend. Say which food and drink you like, ask one question and end politely.",
-        "placeholder": "A: Hello! Do you like…? B: I like…",
-        "minCharacters": 40,
         "videos": [
           {
             "id": "oRScSJlH2tE",

@@ -1,4 +1,4 @@
-import courses from './courses.js?v=a2-bonus-1';
+import courses from './courses.js?v=videos-only-1';
 export const SCHEDULE_ZONE='Asia/Shanghai';
 export const seeds=[
  {id:'lina',displayName:'Lina',username:'Lina',uiLanguage:'fr',learningLanguage:'fr',level:'A1',nativeLanguage:'',bio:'',color:'#ffddd3',ink:'#a83d25'},
@@ -15,10 +15,10 @@ export function programFor(profile,date){
 }
 export const emptyDay=()=>({watched:[],answer:'',submitted:false,bonusWatchedId:''});
 export function normalizeDay(input,lesson){const allowed=lesson?.videos||[],watched=[...new Set((Array.isArray(input?.watched)?input.watched:[]).filter(id=>allowed.some(v=>v.id===id)))],answer=typeof input?.answer==='string'?input.answer.slice(0,5000):'';return {watched,answer,bonusWatchedId:lesson?.bonusVideo&&input?.bonusWatchedId===lesson.bonusVideo.id?input.bonusWatchedId:'',submitted:input?.submitted===true&&watched.length===3&&answer.trim().length>=(lesson?.minCharacters||40)};}
-export function coreScore(input,lesson){const day=normalizeDay(input,lesson);return day.watched.length*10+(day.submitted&&day.watched.length===3?70:0);}
+export function coreScore(input,lesson){const day=normalizeDay(input,lesson);return day.watched.length*10;}
 export const bonusScore=(input,lesson)=>normalizeDay(input,lesson).bonusWatchedId?20:0;
 export const score=(input,lesson)=>coreScore(input,lesson)+bonusScore(input,lesson);
-export const complete=(input,lesson)=>coreScore(input,lesson)===100;
+export const complete=(input,lesson)=>coreScore(input,lesson)===30;
 export function validateBonusVideo(input,videoId,profile,date,nowDate){
  if(date!==nowDate)throw Error('DAY_CLOSED');const {lesson}=programFor(profile,date);
  if(!lesson?.bonusVideo||lesson.bonusVideo.id!==videoId)throw Error('VIDEO_NOT_TODAY');
@@ -28,12 +28,6 @@ export function validateVideo(input,videoId,profile,date,nowDate){
  if(date!==nowDate)throw Error('DAY_CLOSED');const {lesson}=programFor(profile,date);
  if(!lesson||!lesson.videos.some(v=>v.id===videoId))throw Error('VIDEO_NOT_TODAY');
  const day=normalizeDay(input,lesson);return {...day,watched:[...new Set([...day.watched,videoId])]};
-}
-export function submit(input,profile,date,nowDate){
- if(date!==nowDate)throw Error('DAY_CLOSED');const {lesson}=programFor(profile,date);if(!lesson)throw Error('NO_LESSON');
- const day=normalizeDay(input,lesson);if(day.watched.length!==3)throw Error('WATCH_THREE');
- if(day.answer.trim().length<lesson.minCharacters)throw Error('ANSWER_LENGTH');
- return {...day,submitted:true};
 }
 export function historyFor(state,profile,date){
  if(!profile.startedOn||distance(date,profile.startedOn)<0)return [];
@@ -46,6 +40,6 @@ export function ranking(state,date,period='week'){
  return Object.values(state.profiles).map(profile=>{
   const lesson=programFor(profile,date).lesson,record=normalizeDay(state.days[date]?.[profile.id],lesson);
   const points=period==='day'?score(record,lesson):historyFor(state,profile,date).filter(d=>d.date>=start).reduce((sum,d)=>sum+d.score,0);
-  return {...profile,points,actions:record.watched.length+(record.submitted&&record.watched.length===3?1:0)};
+  return {...profile,points,actions:record.watched.length};
  }).sort((a,b)=>b.points-a.points||a.displayName.localeCompare(b.displayName));
 }

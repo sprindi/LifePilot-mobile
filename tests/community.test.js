@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import courses from '../community/courses.js';
-import {seeds,programFor,emptyDay,score,complete,validateVideo,validateBonusVideo,submit,historyFor,ranking,shiftDate,currentDate} from '../community/learning-model.js';
+import {seeds,programFor,emptyDay,score,complete,validateVideo,validateBonusVideo,historyFor,ranking,shiftDate,currentDate} from '../community/learning-model.js';
 import {makeCredential,verifyPassword,changeCredential,loginKey,validUsername} from '../community/auth.js';
 const today='2026-12-05';
 const profile=(id='lina',startedOn=today)=>({...seeds.find(p=>p.id===id),startedOn});
@@ -9,7 +9,7 @@ const answer='Je m’appelle Lina. J’habite en ville. Je parle un peu françai
 test('both adult A1 courses contain 30 distinct, attributed videos in ten daily sets',()=>{
  for(const [lang,course] of Object.entries(courses)){
   assert.equal(course.level,'A1');assert.equal(course.days.length,10);const videos=course.days.flatMap(d=>d.videos);assert.equal(videos.length,30);assert.equal(new Set(videos.map(v=>v.id)).size,30);
-  for(const day of course.days){assert.equal(day.videos.length,3);assert.ok(day.prompt);for(const video of day.videos){assert.equal(video.language,lang);assert.ok(video.author);assert.ok(video.durationSeconds>0);assert.ok(video.source.startsWith('https://'));}}
+  for(const day of course.days){assert.equal(day.videos.length,3);assert.equal(day.prompt,undefined);assert.equal(day.taskTitle,undefined);for(const video of day.videos){assert.equal(video.language,lang);assert.ok(video.author);assert.ok(video.durationSeconds>0);assert.ok(video.source.startsWith('https://'));}}
  }
 });
 test('exactly three videos release per calendar day, independently from first sign-in',()=>{
@@ -24,20 +24,19 @@ test('future videos, another learner’s course and yesterday’s confirmations 
  assert.throws(()=>validateVideo(emptyDay(),courses.en.days[0].videos[0].id,lina,today,today),/VIDEO_NOT_TODAY/);
  assert.throws(()=>validateVideo(emptyDay(),lesson.videos[0].id,lina,today,'2026-12-06'),/DAY_CLOSED/);
 });
-test('drafts earn no task points; repeated confirmations and submissions cannot award twice',()=>{
+test('three core videos complete the day at 30; legacy task fields earn no points',()=>{
  const lina=profile(),lesson=programFor(lina,today).lesson;let day=emptyDay();
- day=validateVideo(day,lesson.videos[0].id,lina,today,today);day=validateVideo(day,lesson.videos[0].id,lina,today,today);assert.equal(score(day,lesson),10);
- assert.throws(()=>submit({...day,answer},lina,today,today),/WATCH_THREE/);
+ day=validateVideo(day,lesson.videos[0].id,lina,today,today);day=validateVideo(day,lesson.videos[0].id,lina,today,today);assert.equal(score(day,lesson),10);assert.equal(complete(day,lesson),false);
  for(const v of lesson.videos)day=validateVideo(day,v.id,lina,today,today);
- assert.equal(score({...day,answer},lesson),30);assert.throws(()=>submit({...day,answer:'Hi'},lina,today,today),/ANSWER_LENGTH/);
- day=submit({...day,answer},lina,today,today);assert.equal(score(day,lesson),100);assert.equal(complete(day,lesson),true);assert.equal(score(submit(day,lina,today,today),lesson),100);
- assert.equal(score({watched:lesson.videos.map(v=>v.id),submitted:true,answer:''},lesson),30);
+ assert.equal(score(day,lesson),30);assert.equal(complete(day,lesson),true);
+ assert.equal(score({...day,answer,submitted:true},lesson),30);
+ assert.equal(score({watched:[],answer,submitted:true},lesson),0);
 });
 test('history begins at enrollment, records missed days and creates no fictional scores',()=>{
  const lina=profile(),leo=profile('leo',null),state={profiles:{lina,leo},days:{}};
  assert.equal(historyFor(state,lina,today).length,1);assert.equal(historyFor(state,leo,today).length,0);assert.ok(ranking(state,today).every(p=>p.points===0));
- const lesson=programFor(lina,today).lesson;state.days[today]={lina:submit({watched:lesson.videos.map(v=>v.id),answer},lina,today,today)};
- assert.equal(ranking(state,today)[0].id,'lina');assert.equal(ranking(state,today)[0].points,100);assert.equal(ranking(state,today)[1].points,0);
+ const lesson=programFor(lina,today).lesson;state.days[today]={lina:{watched:lesson.videos.map(v=>v.id)}};
+ assert.equal(ranking(state,today)[0].id,'lina');assert.equal(ranking(state,today)[0].points,30);assert.equal(ranking(state,today)[1].points,0);
  const history=historyFor(state,lina,'2026-12-07');assert.equal(history.length,3);assert.equal(history[1].closed,true);assert.equal(history[1].score,0);
  assert.equal(historyFor(state,lina,'2027-01-01').length,10);assert.equal(ranking(state,'2026-12-07','week')[0].points,0);
 });
@@ -80,23 +79,22 @@ test('each day adds one distinct long A2 bonus without replacing the three core 
  assert.equal(all.length,80);assert.equal(new Set(all.map(v=>v.id)).size,80);
  for(const c of Object.values(courses))for(const d of c.days){assert.equal(d.videos.length,3);assert.equal(d.bonusVideo.level,'A2');assert.equal(d.bonusVideo.optional,true);assert.equal(d.bonusVideo.points,20);assert.ok(d.bonusVideo.durationSeconds>=600);assert.ok(d.bonusVideo.levelBasis);}
 });
-test('bonus awards 20 once, never unlocks the task, and core completion is independent',()=>{
+test('bonus awards 20 once and core completion is independent',()=>{
  const p=profile(),lesson=programFor(p,today).lesson,id=lesson.bonusVideo.id;
  let record=validateBonusVideo(emptyDay(),id,p,today,today);
  assert.equal(score(record,lesson),20);assert.equal(complete(record,lesson),false);assert.equal(record.watched.length,0);
- assert.throws(()=>submit({...record,answer},p,today,today),/WATCH_THREE/);
  record=validateBonusVideo(record,id,p,today,today);assert.equal(score(record,lesson),20);
  for(const v of lesson.videos)record=validateVideo(record,v.id,p,today,today);
- record=submit({...record,answer},p,today,today);assert.equal(score(record,lesson),120);assert.equal(complete(record,lesson),true);
- const noBonus={...record,bonusWatchedId:''};assert.equal(score(noBonus,lesson),100);assert.equal(complete(noBonus,lesson),true);
- const state={profiles:{lina:p},days:{[today]:{lina:record}}};assert.equal(historyFor(state,p,today)[0].complete,true);assert.equal(historyFor(state,p,today)[0].bonusPoints,20);assert.equal(ranking(state,today)[0].points,120);
+ assert.equal(score(record,lesson),50);assert.equal(complete(record,lesson),true);
+ const noBonus={...record,bonusWatchedId:''};assert.equal(score(noBonus,lesson),30);assert.equal(complete(noBonus,lesson),true);
+ const state={profiles:{lina:p},days:{[today]:{lina:record}}};assert.equal(historyFor(state,p,today)[0].complete,true);assert.equal(historyFor(state,p,today)[0].bonusPoints,20);assert.equal(ranking(state,today)[0].points,50);
 });
 test('bonus accepts only today’s selected video and preserves existing core records',()=>{
  const p=profile(),lesson=programFor(p,today).lesson,old={watched:lesson.videos.map(v=>v.id),answer,submitted:true};
- assert.equal(score(old,lesson),100);assert.equal(complete(old,lesson),true);
+ assert.equal(score(old,lesson),30);assert.equal(complete(old,lesson),true);
  assert.throws(()=>validateBonusVideo(old,courses.fr.days[1].bonusVideo.id,p,today,today),/VIDEO_NOT_TODAY/);
  assert.throws(()=>validateBonusVideo(old,lesson.bonusVideo.id,p,today,'2026-12-06'),/DAY_CLOSED/);
  assert.throws(()=>validateVideo(old,lesson.bonusVideo.id,p,today,today),/VIDEO_NOT_TODAY/);
- assert.equal(score({...old,bonusWatchedId:'invented'},lesson),100);
+ assert.equal(score({...old,bonusWatchedId:'invented'},lesson),30);
  const updated=validateBonusVideo(old,lesson.bonusVideo.id,p,today,today);assert.deepEqual(updated.watched,old.watched);assert.equal(updated.answer,answer);assert.equal(updated.submitted,true);
 });

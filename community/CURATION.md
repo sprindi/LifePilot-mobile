@@ -18,7 +18,7 @@ All thirty replacement videos returned YouTube oEmbed metadata matching the appr
 
 When an existing browser updates from the VOA course, Leo’s previous progress is copied to a read-only archive in My progress. The replacement course starts at day 1, so confirmations of old videos do not count toward different videos. Profile information and credentials are retained. Lina’s course and progress are retained. Fresh profiles simply start at their first sign-in.
 
-The schedule is still three videos per day for ten days, with one English task after the three confirmations. Points remain 10 per video and 70 per submitted task.
+The schedule is still three videos per day for ten days, with an optional A2 bonus directly below the three core videos. Each core video earns 10 points; the bonus adds 20. There are no written tasks.
 
 ## Lina · day-by-day catalog
 
@@ -28,7 +28,6 @@ The schedule is still three videos per day for ten days, with one English task a
 - [En Suisse](https://www.youtube.com/watch?v=3ulVBcPpydk) · French Comprehensible Input · 5:13
 - [Se présenter avec Clément](https://www.youtube.com/watch?v=ZfXonKtBcs8) · French Happens · 3:01
 
-Task: Présentez-vous en trois petites phrases : votre nom, votre ville et une langue que vous parlez.
 
 ### Day 2 · Dire ce qu’on aime
 
@@ -36,7 +35,6 @@ Task: Présentez-vous en trois petites phrases : votre nom, votre ville et une l
 - [Vous aimez ce sportif ?](https://www.youtube.com/watch?v=OezZ0xue_yI) · French Comprehensible Input · 5:01
 - [Vous préférez lire ou écouter?](https://www.youtube.com/watch?v=21nGI69WyCA) · French Comprehensible Input · 5:46
 
-Task: Écrivez trois phrases : une chose que vous aimez, une chose que vous n’aimez pas et une chose que vous préférez.
 
 ### Day 3 · La routine du matin
 
@@ -44,7 +42,6 @@ Task: Écrivez trois phrases : une chose que vous aimez, une chose que vous n’
 - [Préparer le café du matin](https://www.youtube.com/watch?v=Tq8mCB72vfY) · French Happens · 3:31
 - [Révision de 10 verbes](https://www.youtube.com/watch?v=QPgEzFucZHo) · French Comprehensible Input · 11:15
 
-Task: Décrivez votre matin en trois phrases simples. Utilisez trois verbes des vidéos.
 
 ### Day 4 · Faire connaissance
 
@@ -52,7 +49,6 @@ Task: Décrivez votre matin en trois phrases simples. Utilisez trois verbes des 
 - [Conversation informelle](https://www.youtube.com/watch?v=Yc3KB75SqIg) · French Comprehensible Input · 13:08
 - [Trois personnes célèbres](https://www.youtube.com/watch?v=vjtM9uTNF9U) · French Comprehensible Input · 12:16
 
-Task: Présentez un ami en trois phrases. Ajoutez deux questions simples pour faire connaissance.
 
 ### Day 5 · Décrire son quotidien
 
@@ -60,7 +56,6 @@ Task: Présentez un ami en trois phrases. Ajoutez deux questions simples pour fa
 - [Chiens ou chats?](https://www.youtube.com/watch?v=IB7eYfhP1BU) · French Comprehensible Input · 8:16
 - [Dans mon sac](https://www.youtube.com/watch?v=UMy1y7cMPz4) · French Happens · 5:52
 
-Task: Décrivez trois objets dans votre sac ou chez vous. Utilisez au moins deux adjectifs.
 
 ### Day 6 · Sortir et se déplacer
 
@@ -68,7 +63,6 @@ Task: Décrivez trois objets dans votre sac ou chez vous. Utilisez au moins deux
 - [Le weekend](https://www.youtube.com/watch?v=9B1BMElF38g) · French Comprehensible Input · 18:06
 - [Aller au cinéma](https://www.youtube.com/watch?v=4x9R2Jl-RjE) · French Happens · 4:17
 
-Task: Écrivez trois phrases sur une sortie : où vous allez, avec qui et comment vous y allez.
 
 ### Day 7 · Les objets et les vêtements
 
@@ -76,7 +70,6 @@ Task: Écrivez trois phrases sur une sortie : où vous allez, avec qui et commen
 - [Révision rapide de 9 noms](https://www.youtube.com/watch?v=6oxGJcm0Slg) · French Comprehensible Input · 7:04
 - [Changer de vêtements](https://www.youtube.com/watch?v=_fHiTsPsg9A) · French Happens · 6:41
 
-Task: Choisissez trois objets ou vêtements autour de vous. Écrivez une phrase simple sur chacun.
 
 ### Day 8 · Les habitudes et le café
 
@@ -84,7 +77,6 @@ Task: Choisissez trois objets ou vêtements autour de vous. Écrivez une phrase 
 - [Les habitudes](https://www.youtube.com/watch?v=90M5Q5tKh0E) · French Comprehensible Input · 6:39
 - [Commander au café](https://www.youtube.com/watch?v=1-JbLoPALNU) · French Happens · 3:07
 
-Task: Écrivez un mini-dialogue au café en quatre répliques. Commandez une boisson et remerciez.
 
 ### Day 9 · Les couleurs et les projets
 
@@ -92,7 +84,6 @@ Task: Écrivez un mini-dialogue au café en quatre répliques. Commandez une boi
 - [Les couleurs en français (suite)](https://www.youtube.com/watch?v=YLuNXImz7Og) · French Comprehensible Input · 7:33
 - [Je vais...](https://www.youtube.com/watch?v=1kI8j4jQf48) · French Comprehensible Input · 10:42
 
-Task: Décrivez deux choses avec leur couleur, puis dites ce que vous allez faire demain.
 
 ### Day 10 · Parler de demain
 
@@ -100,7 +91,6 @@ Task: Décrivez deux choses avec leur couleur, puis dites ce que vous allez fair
 - [French for Beginners  -  Qu'est-ce qui va se passer?](https://www.youtube.com/watch?v=9CE0F2UyvUw) · French Comprehensible Input · 12:00
 - [French for Beginners  -  Le piano électrique de mon fiston](https://www.youtube.com/watch?v=SuY0z_ikfv0) · French Comprehensible Input · 14:27
 
-Task: Écrivez quatre phrases pour votre prochain jour libre. Dites où vous allez et ce que vous allez faire.
 
 ## Leo · day-by-day catalog
 
@@ -110,7 +100,6 @@ Task: Écrivez quatre phrases pour votre prochain jour libre. Dites où vous all
 - [Follow simple instructions with a book](https://www.youtube.com/watch?v=xKH6q5Vp4_A) · Comprehensible English · 6:55
 - [Things I like](https://www.youtube.com/watch?v=h0sjO4vZRto) · EnglishSponge · 4:10
 
-Task: Introduce yourself in three or four short sentences. Say your name, where you live and one thing you like.
 
 ### Day 2 · Things around you
 
@@ -118,7 +107,6 @@ Task: Introduce yourself in three or four short sentences. Say your name, where 
 - [Doors: open and close](https://www.youtube.com/watch?v=MH4t4iSeLPc) · Comprehensible English · 13:48
 - [Big and small](https://www.youtube.com/watch?v=Ir-hBvo1Z2A) · Comprehensible English · 6:18
 
-Task: Describe three things in your room. Use “There is…” and at least two simple describing words, such as “big” or “small”.
 
 ### Day 3 · Food and drinks
 
@@ -126,7 +114,6 @@ Task: Describe three things in your room. Use “There is…” and at least two
 - [Eating](https://www.youtube.com/watch?v=SP2CiB9ru7c) · Comprehensible English · 5:52
 - [Drinking](https://www.youtube.com/watch?v=V1-vyghIugI) · Comprehensible English · 7:36
 
-Task: Write three or four sentences about what you eat and drink. Say one thing you can cook.
 
 ### Day 4 · Reading and writing
 
@@ -134,7 +121,6 @@ Task: Write three or four sentences about what you eat and drink. Say one thing 
 - [Reading](https://www.youtube.com/watch?v=y728AHE6QGo) · Comprehensible English · 11:54
 - [A pen and a notepad](https://www.youtube.com/watch?v=jc1WyA4jyk0) · Comprehensible English · 9:10
 
-Task: Describe how you study English in three simple sentences. Use “read”, “write” and one object you use.
 
 ### Day 5 · Everyday actions
 
@@ -142,7 +128,6 @@ Task: Describe how you study English in three simple sentences. Use “read”, 
 - [Standing](https://www.youtube.com/watch?v=n50v95kAJCQ) · Comprehensible English · 4:02
 - [Walking](https://www.youtube.com/watch?v=TD5wIidA2Hg) · Comprehensible English · 6:45
 
-Task: Write three short sentences about your day. Use “sit”, “stand” and “walk”.
 
 ### Day 6 · Clothes and colours
 
@@ -150,7 +135,6 @@ Task: Write three short sentences about your day. Use “sit”, “stand” and
 - [Clothes: simple questions and answers](https://www.youtube.com/watch?v=O86hJ-enAHU) · Comprehensible English · 5:24
 - [Things that are red](https://www.youtube.com/watch?v=rhmE-f27beg) · EnglishSponge · 5:31
 
-Task: Describe what you are wearing. Write three or four sentences using a colour and “long” or “short”.
 
 ### Day 7 · At home
 
@@ -158,7 +142,6 @@ Task: Describe what you are wearing. Write three or four sentences using a colou
 - [Sleeping in a bed](https://www.youtube.com/watch?v=lIE4HkxYj94) · Comprehensible English · 9:10
 - [Tom cleans his room](https://www.youtube.com/watch?v=Z7p5dNEA8os) · EnglishSponge · 7:24
 
-Task: Write three simple sentences about your evening at home. Say what you clean and when you sleep.
 
 ### Day 8 · Getting ready to go out
 
@@ -166,7 +149,6 @@ Task: Write three simple sentences about your evening at home. Say what you clea
 - [Tom loses his phone](https://www.youtube.com/watch?v=N9Xz9y76C9s) · EnglishSponge · 7:10
 - [Tom visits his grandma](https://www.youtube.com/watch?v=cVy8yen4fNg) · EnglishSponge · 7:26
 
-Task: You are going to visit a friend. Write what you take with you, where you are going and a question asking for help finding something.
 
 ### Day 9 · Days, time and weather
 
@@ -174,7 +156,6 @@ Task: You are going to visit a friend. Write what you take with you, where you a
 - [Days and weather: questions and answers](https://www.youtube.com/watch?v=BLHligstzBs) · Comprehensible English · 10:43
 - [Talking about time](https://www.youtube.com/watch?v=WMbq1j4OLkA) · EnglishSponge · 12:59
 
-Task: Write four short sentences about today and tomorrow. Include the day, the weather and a time.
 
 ### Day 10 · A simple conversation
 
@@ -182,11 +163,10 @@ Task: Write four short sentences about today and tomorrow. Include the day, the 
 - [Five foods I like](https://www.youtube.com/watch?v=oamrW3S7YSo) · EnglishSponge · 6:25
 - [A very simple conversation](https://www.youtube.com/watch?v=OA1Ujtg45F8) · EnglishSponge · 3:26
 
-Task: Write a short conversation with a friend. Say which food and drink you like, ask one question and end politely.
 
 ## Optional A2 listening challenges · added 2026-12-05
 
-One extra video per learner per day, worth +20 points, separately from the 100-point core day. These do not unlock the task or affect day completion. Follow the main ideas; full comprehension is not expected. All 60 core videos, tasks, course IDs, enrollment dates and saved records are retained. No restart is needed.
+One extra video per learner per day, worth +20 points, separately from the 30-point core day. These do not affect core day completion. Follow the main ideas; full comprehension is not expected. All 60 core videos, course IDs, enrollment dates and saved video confirmations are retained. No restart is needed.
 
 French In Motion uses adult everyday vlogs (about 16–25 minutes). Its publisher describes beginner/intermediate comprehensible input; **A2 is an editorial stretch placement**, not a publisher CEFR certification. EnglishSponge explicitly labels these videos A2 (10–15 minutes). Duration and original titles come from public channel metadata; all 20 links returned oEmbed metadata matching their publisher. These checks do not mean every video was watched in full or guarantee playback in every region.
 
