@@ -25,4 +25,4 @@ Each day also has one optional A2 listening video: +20 points, awarded once by s
 
 Written tasks were removed on 2026-12-05. Active-course scores now count videos only (30 core +20 optional). Existing profile data, enrollment dates and video confirmations are retained. Old answer fields remain in browser storage but are no longer displayed or scored; the earlier archived VOA course remains an unchanged historical archive.
 
-On iPhone, the embedded YouTube player remains subject to YouTube ads. The lesson dialog includes a link that opens the original video in the browser; setting Brave as the iPhone default browser may let Brave Shields block ads there. This is controlled by the browser and YouTube and cannot be guaranteed by this static web app.
+Videos stay embedded in LifePilot. To try Brave Shields while keeping playback inside LifePilot, open the LifePilot community URL in the Brave browser. An iPhone Home Screen web app installed from Safari runs as a separate Safari web app, so its embeds do not use Brave Shields. Ad blocking in embedded YouTube players can vary and is not guaranteed.
