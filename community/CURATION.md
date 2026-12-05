@@ -183,3 +183,35 @@ Task: Write four short sentences about today and tomorrow. Include the day, the 
 - [A very simple conversation](https://www.youtube.com/watch?v=OA1Ujtg45F8) · EnglishSponge · 3:26
 
 Task: Write a short conversation with a friend. Say which food and drink you like, ask one question and end politely.
+
+## Optional A2 listening challenges · added 2026-12-05
+
+One extra video per learner per day, worth +20 points, separately from the 100-point core day. These do not unlock the task or affect day completion. Follow the main ideas; full comprehension is not expected. All 60 core videos, tasks, course IDs, enrollment dates and saved records are retained. No restart is needed.
+
+French In Motion uses adult everyday vlogs (about 16–25 minutes). Its publisher describes beginner/intermediate comprehensible input; **A2 is an editorial stretch placement**, not a publisher CEFR certification. EnglishSponge explicitly labels these videos A2 (10–15 minutes). Duration and original titles come from public channel metadata; all 20 links returned oEmbed metadata matching their publisher. These checks do not mean every video was watched in full or guarantee playback in every region.
+
+### Lina · French
+
+- Day 1: [Rencontrer une famille](https://www.youtube.com/watch?v=7KzZ1oIRhng) · French In Motion · 18:15 · A2 · +20 pts
+- Day 2: [Chez ma grand-mère](https://www.youtube.com/watch?v=pwJt9XuUl9Y) · French In Motion · 20:47 · A2 · +20 pts
+- Day 3: [Les tâches du quotidien](https://www.youtube.com/watch?v=RS7d9uAhquk) · French In Motion · 17:12 · A2 · +20 pts
+- Day 4: [Le français en contexte](https://www.youtube.com/watch?v=ERU1mqafydA) · French In Motion · 16:17 · A2 · +20 pts
+- Day 5: [À la maison](https://www.youtube.com/watch?v=g4rSYYmzUzE) · French In Motion · 21:27 · A2 · +20 pts
+- Day 6: [Voyager léger](https://www.youtube.com/watch?v=jTo13OeDtOA) · French In Motion · 15:55 · A2 · +20 pts
+- Day 7: [Dans un centre commercial](https://www.youtube.com/watch?v=0tM8q9XslVY) · French In Motion · 24:30 · A2 · +20 pts
+- Day 8: [En cuisine](https://www.youtube.com/watch?v=mf9DcutZI6o) · French In Motion · 16:53 · A2 · +20 pts
+- Day 9: [Une sortie à la plage](https://www.youtube.com/watch?v=dGUtMmTeZbA) · French In Motion · 17:41 · A2 · +20 pts
+- Day 10: [Une promenade au bord des falaises](https://www.youtube.com/watch?v=DEFcjB0Kris) · French In Motion · 18:57 · A2 · +20 pts
+
+### Leo · English
+
+- Day 1: [My Morocco trip](https://www.youtube.com/watch?v=ZF0ILCqt2Rc) · EnglishSponge · 10:55 · A2 · +20 pts
+- Day 2: [This or that?](https://www.youtube.com/watch?v=9IEApLex8rI) · EnglishSponge · 14:10 · A2 · +20 pts
+- Day 3: [In the kitchen](https://www.youtube.com/watch?v=RfhJAi7XLYg) · EnglishSponge · 12:34 · A2 · +20 pts
+- Day 4: [My South East Asia trip](https://www.youtube.com/watch?v=lX01A3gIgyo) · EnglishSponge · 12:11 · A2 · +20 pts
+- Day 5: [Comparing things](https://www.youtube.com/watch?v=c3bBlePnCmA) · EnglishSponge · 13:30 · A2 · +20 pts
+- Day 6: [My favourite animals](https://www.youtube.com/watch?v=iHm__0qmSyM) · EnglishSponge · 10:33 · A2 · +20 pts
+- Day 7: [A story in the past tense](https://www.youtube.com/watch?v=vgpkSmgHUI8) · EnglishSponge · 10:03 · A2 · +20 pts
+- Day 8: [My America trip](https://www.youtube.com/watch?v=u2wzYR5cozg) · EnglishSponge · 12:49 · A2 · +20 pts
+- Day 9: [Countries I have visited](https://www.youtube.com/watch?v=Zctva_0dEu4) · EnglishSponge · 11:02 · A2 · +20 pts
+- Day 10: [The birthday surprise](https://www.youtube.com/watch?v=d-Q5ua6czFs) · EnglishSponge · 10:00 · A2 · +20 pts

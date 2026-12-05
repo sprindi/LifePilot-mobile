@@ -1,6 +1,6 @@
 {
   "checkedOn": "2026-12-05",
-  "selection": "30 French videos retained; English replaced with 20 Comprehensible English and 10 EnglishSponge videos approved by the user.",
+  "selection": "60 regular A1 videos retained, plus 20 optional A2 listening challenges (one per learner per day), worth 20 extra points each.",
   "verificationLimits": "Publisher metadata and declared beginner-level checks. No claim that every selected video was watched in full. Availability and regional playback can change.",
   "french": [
     {
@@ -484,6 +484,248 @@
       "verifiedTitle": "Absolute Beginners English - Can You Understand This Conversation?",
       "durationSeconds": 206,
       "oembedVerified": true
+    }
+  ],
+  "bonus": [
+    {
+      "id": "7KzZ1oIRhng",
+      "language": "fr",
+      "day": 1,
+      "source": "https://www.youtube.com/watch?v=7KzZ1oIRhng",
+      "author": "French In Motion",
+      "durationSeconds": 1095,
+      "level": "A2",
+      "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French.",
+      "oembedVerified": true,
+      "verifiedTitle": "Meet my family and learn French FAST 🇫🇷"
+    },
+    {
+      "id": "pwJt9XuUl9Y",
+      "language": "fr",
+      "day": 2,
+      "source": "https://www.youtube.com/watch?v=pwJt9XuUl9Y",
+      "author": "French In Motion",
+      "durationSeconds": 1247,
+      "level": "A2",
+      "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn French at my Grandma's"
+    },
+    {
+      "id": "RS7d9uAhquk",
+      "language": "fr",
+      "day": 3,
+      "source": "https://www.youtube.com/watch?v=RS7d9uAhquk",
+      "author": "French In Motion",
+      "durationSeconds": 1032,
+      "level": "A2",
+      "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn French While Doing Daily Chores | Comprehensible Input"
+    },
+    {
+      "id": "ERU1mqafydA",
+      "language": "fr",
+      "day": 4,
+      "source": "https://www.youtube.com/watch?v=ERU1mqafydA",
+      "author": "French In Motion",
+      "durationSeconds": 977,
+      "level": "A2",
+      "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn french the EASY way (Comprehensible input)"
+    },
+    {
+      "id": "g4rSYYmzUzE",
+      "language": "fr",
+      "day": 5,
+      "source": "https://www.youtube.com/watch?v=g4rSYYmzUzE",
+      "author": "French In Motion",
+      "durationSeconds": 1287,
+      "level": "A2",
+      "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn French at Home: Everyday Vocabulary & Phrases"
+    },
+    {
+      "id": "jTo13OeDtOA",
+      "language": "fr",
+      "day": 6,
+      "source": "https://www.youtube.com/watch?v=jTo13OeDtOA",
+      "author": "French In Motion",
+      "durationSeconds": 955,
+      "level": "A2",
+      "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French.",
+      "oembedVerified": true,
+      "verifiedTitle": "I Travel Light | Learn French"
+    },
+    {
+      "id": "0tM8q9XslVY",
+      "language": "fr",
+      "day": 7,
+      "source": "https://www.youtube.com/watch?v=0tM8q9XslVY",
+      "author": "French In Motion",
+      "durationSeconds": 1470,
+      "level": "A2",
+      "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn French Naturally in a Mall | Comprehensible Input"
+    },
+    {
+      "id": "mf9DcutZI6o",
+      "language": "fr",
+      "day": 8,
+      "source": "https://www.youtube.com/watch?v=mf9DcutZI6o",
+      "author": "French In Motion",
+      "durationSeconds": 1013,
+      "level": "A2",
+      "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn French Naturally While COOKING | Comprehensible Input"
+    },
+    {
+      "id": "dGUtMmTeZbA",
+      "language": "fr",
+      "day": 9,
+      "source": "https://www.youtube.com/watch?v=dGUtMmTeZbA",
+      "author": "French In Motion",
+      "durationSeconds": 1061,
+      "level": "A2",
+      "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn French at the Beach – Speak Naturally While Relaxing"
+    },
+    {
+      "id": "DEFcjB0Kris",
+      "language": "fr",
+      "day": 10,
+      "source": "https://www.youtube.com/watch?v=DEFcjB0Kris",
+      "author": "French In Motion",
+      "durationSeconds": 1137,
+      "level": "A2",
+      "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn French on the Edge of a Cliff | Comprehensible Input"
+    },
+    {
+      "id": "ZF0ILCqt2Rc",
+      "language": "en",
+      "day": 1,
+      "source": "https://www.youtube.com/watch?v=ZF0ILCqt2Rc",
+      "author": "EnglishSponge",
+      "durationSeconds": 655,
+      "level": "A2",
+      "levelBasis": "Publisher explicitly labels the video A2.",
+      "oembedVerified": true,
+      "verifiedTitle": "English Comprehensible Input | A2 Beginner | My Morocco Trip"
+    },
+    {
+      "id": "9IEApLex8rI",
+      "language": "en",
+      "day": 2,
+      "source": "https://www.youtube.com/watch?v=9IEApLex8rI",
+      "author": "EnglishSponge",
+      "durationSeconds": 850,
+      "level": "A2",
+      "levelBasis": "Publisher explicitly labels the video A2.",
+      "oembedVerified": true,
+      "verifiedTitle": "LEARN EASY ENGLISH - \"This Or That\" | Comprehensible Input A2"
+    },
+    {
+      "id": "RfhJAi7XLYg",
+      "language": "en",
+      "day": 3,
+      "source": "https://www.youtube.com/watch?v=RfhJAi7XLYg",
+      "author": "EnglishSponge",
+      "durationSeconds": 754,
+      "level": "A2",
+      "levelBasis": "Publisher explicitly labels the video A2.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn Real British English - Kitchen Vocabulary | Comprehensible Input A2"
+    },
+    {
+      "id": "lX01A3gIgyo",
+      "language": "en",
+      "day": 4,
+      "source": "https://www.youtube.com/watch?v=lX01A3gIgyo",
+      "author": "EnglishSponge",
+      "durationSeconds": 731,
+      "level": "A2",
+      "levelBasis": "Publisher explicitly labels the video A2.",
+      "oembedVerified": true,
+      "verifiedTitle": "English A2 Listening Practice - My South East Asia Trip - Past Simple (Comprehensible Input) 英语听力"
+    },
+    {
+      "id": "c3bBlePnCmA",
+      "language": "en",
+      "day": 5,
+      "source": "https://www.youtube.com/watch?v=c3bBlePnCmA",
+      "author": "EnglishSponge",
+      "durationSeconds": 810,
+      "level": "A2",
+      "levelBasis": "Publisher explicitly labels the video A2.",
+      "oembedVerified": true,
+      "verifiedTitle": "English For Beginners - Comparatives (Comprehensible Input) A2 初学者英语"
+    },
+    {
+      "id": "iHm__0qmSyM",
+      "language": "en",
+      "day": 6,
+      "source": "https://www.youtube.com/watch?v=iHm__0qmSyM",
+      "author": "EnglishSponge",
+      "durationSeconds": 633,
+      "level": "A2",
+      "levelBasis": "Publisher explicitly labels the video A2.",
+      "oembedVerified": true,
+      "verifiedTitle": "Ranking My Favourite Animals | English Comprehensible Input A2 Beginner"
+    },
+    {
+      "id": "vgpkSmgHUI8",
+      "language": "en",
+      "day": 7,
+      "source": "https://www.youtube.com/watch?v=vgpkSmgHUI8",
+      "author": "EnglishSponge",
+      "durationSeconds": 603,
+      "level": "A2",
+      "levelBasis": "Publisher explicitly labels the video A2.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn The Past Tense In English With This Easy Story | Comprehensible Input A2 Beginner"
+    },
+    {
+      "id": "u2wzYR5cozg",
+      "language": "en",
+      "day": 8,
+      "source": "https://www.youtube.com/watch?v=u2wzYR5cozg",
+      "author": "EnglishSponge",
+      "durationSeconds": 769,
+      "level": "A2",
+      "levelBasis": "Publisher explicitly labels the video A2.",
+      "oembedVerified": true,
+      "verifiedTitle": "ENGLISH A2 LISTENING - My CRAZY America Trip - Past Simple Tense (Comprehensible Input) 英语听力"
+    },
+    {
+      "id": "Zctva_0dEu4",
+      "language": "en",
+      "day": 9,
+      "source": "https://www.youtube.com/watch?v=Zctva_0dEu4",
+      "author": "EnglishSponge",
+      "durationSeconds": 662,
+      "level": "A2",
+      "levelBasis": "Publisher explicitly labels the video A2.",
+      "oembedVerified": true,
+      "verifiedTitle": "Learn English Vocabulary - Which Countries Have I Been to? (Comprehensible Input) A2"
+    },
+    {
+      "id": "d-Q5ua6czFs",
+      "language": "en",
+      "day": 10,
+      "source": "https://www.youtube.com/watch?v=d-Q5ua6czFs",
+      "author": "EnglishSponge",
+      "durationSeconds": 600,
+      "level": "A2",
+      "levelBasis": "Publisher explicitly labels the video A2.",
+      "oembedVerified": true,
+      "verifiedTitle": "EASY ENGLISH STORY: The Birthday Surprise - Storytime with Brian | Comprehensible Input English | A2"
     }
   ]
 }

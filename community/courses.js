@@ -52,7 +52,23 @@ export default {
             "kind": "network",
             "rationale": "Source explicitly targets A1 / complete beginners; slow contextual French and adult daily-life subjects."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "7KzZ1oIRhng",
+          "title": "Rencontrer une famille",
+          "originalTitle": "Meet my family and learn French FAST 🇫🇷",
+          "author": "French In Motion",
+          "channel": "French In Motion",
+          "durationSeconds": 1095,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=7KzZ1oIRhng",
+          "source": "https://www.youtube.com/watch?v=7KzZ1oIRhng",
+          "language": "fr",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French."
+        }
       },
       {
         "title": "Dire ce qu’on aime",
@@ -100,7 +116,23 @@ export default {
             "kind": "network",
             "rationale": "Source explicitly targets A1 / complete beginners; slow contextual French and adult daily-life subjects."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "pwJt9XuUl9Y",
+          "title": "Chez ma grand-mère",
+          "originalTitle": "Learn French at my Grandma's",
+          "author": "French In Motion",
+          "channel": "French In Motion",
+          "durationSeconds": 1247,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=pwJt9XuUl9Y",
+          "source": "https://www.youtube.com/watch?v=pwJt9XuUl9Y",
+          "language": "fr",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French."
+        }
       },
       {
         "title": "La routine du matin",
@@ -148,7 +180,23 @@ export default {
             "kind": "network",
             "rationale": "Source explicitly targets A1 / complete beginners; slow contextual French and adult daily-life subjects."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "RS7d9uAhquk",
+          "title": "Les tâches du quotidien",
+          "originalTitle": "Learn French While Doing Daily Chores | Comprehensible Input",
+          "author": "French In Motion",
+          "channel": "French In Motion",
+          "durationSeconds": 1032,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=RS7d9uAhquk",
+          "source": "https://www.youtube.com/watch?v=RS7d9uAhquk",
+          "language": "fr",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French."
+        }
       },
       {
         "title": "Faire connaissance",
@@ -196,7 +244,23 @@ export default {
             "kind": "network",
             "rationale": "Source explicitly targets A1 / complete beginners; slow contextual French and adult daily-life subjects."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "ERU1mqafydA",
+          "title": "Le français en contexte",
+          "originalTitle": "Learn french the EASY way (Comprehensible input)",
+          "author": "French In Motion",
+          "channel": "French In Motion",
+          "durationSeconds": 977,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=ERU1mqafydA",
+          "source": "https://www.youtube.com/watch?v=ERU1mqafydA",
+          "language": "fr",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French."
+        }
       },
       {
         "title": "Décrire son quotidien",
@@ -244,7 +308,23 @@ export default {
             "kind": "network",
             "rationale": "Source explicitly targets A1 / complete beginners; slow contextual French and adult daily-life subjects."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "g4rSYYmzUzE",
+          "title": "À la maison",
+          "originalTitle": "Learn French at Home: Everyday Vocabulary & Phrases",
+          "author": "French In Motion",
+          "channel": "French In Motion",
+          "durationSeconds": 1287,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=g4rSYYmzUzE",
+          "source": "https://www.youtube.com/watch?v=g4rSYYmzUzE",
+          "language": "fr",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French."
+        }
       },
       {
         "title": "Sortir et se déplacer",
@@ -292,7 +372,23 @@ export default {
             "kind": "network",
             "rationale": "Source explicitly targets A1 / complete beginners; slow contextual French and adult daily-life subjects."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "jTo13OeDtOA",
+          "title": "Voyager léger",
+          "originalTitle": "I Travel Light | Learn French",
+          "author": "French In Motion",
+          "channel": "French In Motion",
+          "durationSeconds": 955,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=jTo13OeDtOA",
+          "source": "https://www.youtube.com/watch?v=jTo13OeDtOA",
+          "language": "fr",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French."
+        }
       },
       {
         "title": "Les objets et les vêtements",
@@ -340,7 +436,23 @@ export default {
             "kind": "network",
             "rationale": "Source explicitly targets A1 / complete beginners; slow contextual French and adult daily-life subjects."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "0tM8q9XslVY",
+          "title": "Dans un centre commercial",
+          "originalTitle": "Learn French Naturally in a Mall | Comprehensible Input",
+          "author": "French In Motion",
+          "channel": "French In Motion",
+          "durationSeconds": 1470,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=0tM8q9XslVY",
+          "source": "https://www.youtube.com/watch?v=0tM8q9XslVY",
+          "language": "fr",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French."
+        }
       },
       {
         "title": "Les habitudes et le café",
@@ -388,7 +500,23 @@ export default {
             "kind": "network",
             "rationale": "Source explicitly targets A1 / complete beginners; slow contextual French and adult daily-life subjects."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "mf9DcutZI6o",
+          "title": "En cuisine",
+          "originalTitle": "Learn French Naturally While COOKING | Comprehensible Input",
+          "author": "French In Motion",
+          "channel": "French In Motion",
+          "durationSeconds": 1013,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=mf9DcutZI6o",
+          "source": "https://www.youtube.com/watch?v=mf9DcutZI6o",
+          "language": "fr",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French."
+        }
       },
       {
         "title": "Les couleurs et les projets",
@@ -436,7 +564,23 @@ export default {
             "kind": "network",
             "rationale": "Source explicitly targets A1 / complete beginners; slow contextual French and adult daily-life subjects."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "dGUtMmTeZbA",
+          "title": "Une sortie à la plage",
+          "originalTitle": "Learn French at the Beach – Speak Naturally While Relaxing",
+          "author": "French In Motion",
+          "channel": "French In Motion",
+          "durationSeconds": 1061,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=dGUtMmTeZbA",
+          "source": "https://www.youtube.com/watch?v=dGUtMmTeZbA",
+          "language": "fr",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French."
+        }
       },
       {
         "title": "Parler de demain",
@@ -484,7 +628,23 @@ export default {
             "kind": "network",
             "rationale": "Source explicitly targets A1 / complete beginners; slow contextual French and adult daily-life subjects."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "DEFcjB0Kris",
+          "title": "Une promenade au bord des falaises",
+          "originalTitle": "Learn French on the Edge of a Cliff | Comprehensible Input",
+          "author": "French In Motion",
+          "channel": "French In Motion",
+          "durationSeconds": 1137,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=DEFcjB0Kris",
+          "source": "https://www.youtube.com/watch?v=DEFcjB0Kris",
+          "language": "fr",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Editorial upper-beginner/A2 placement; publisher targets beginner/intermediate learners with contextual real-life French."
+        }
       }
     ]
   },
@@ -544,7 +704,23 @@ export default {
             "kind": "network",
             "rationale": "Approved comprehensible-input channel; free public A0/A1 or explicitly beginner lesson, selected for clear visual support and everyday adult vocabulary."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "ZF0ILCqt2Rc",
+          "title": "My Morocco trip",
+          "originalTitle": "English Comprehensible Input | A2 Beginner | My Morocco Trip",
+          "author": "EnglishSponge",
+          "channel": "EnglishSponge",
+          "durationSeconds": 655,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=ZF0ILCqt2Rc",
+          "source": "https://www.youtube.com/watch?v=ZF0ILCqt2Rc",
+          "language": "en",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Publisher explicitly labels the video A2."
+        }
       },
       {
         "title": "Things around you",
@@ -595,7 +771,23 @@ export default {
             "kind": "network",
             "rationale": "Approved comprehensible-input channel; free public A0/A1 or explicitly beginner lesson, selected for clear visual support and everyday adult vocabulary."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "9IEApLex8rI",
+          "title": "This or that?",
+          "originalTitle": "LEARN EASY ENGLISH - \"This Or That\" | Comprehensible Input A2",
+          "author": "EnglishSponge",
+          "channel": "EnglishSponge",
+          "durationSeconds": 850,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=9IEApLex8rI",
+          "source": "https://www.youtube.com/watch?v=9IEApLex8rI",
+          "language": "en",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Publisher explicitly labels the video A2."
+        }
       },
       {
         "title": "Food and drinks",
@@ -646,7 +838,23 @@ export default {
             "kind": "network",
             "rationale": "Approved comprehensible-input channel; free public A0/A1 or explicitly beginner lesson, selected for clear visual support and everyday adult vocabulary."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "RfhJAi7XLYg",
+          "title": "In the kitchen",
+          "originalTitle": "Learn Real British English - Kitchen Vocabulary | Comprehensible Input A2",
+          "author": "EnglishSponge",
+          "channel": "EnglishSponge",
+          "durationSeconds": 754,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=RfhJAi7XLYg",
+          "source": "https://www.youtube.com/watch?v=RfhJAi7XLYg",
+          "language": "en",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Publisher explicitly labels the video A2."
+        }
       },
       {
         "title": "Reading and writing",
@@ -697,7 +905,23 @@ export default {
             "kind": "network",
             "rationale": "Approved comprehensible-input channel; free public A0/A1 or explicitly beginner lesson, selected for clear visual support and everyday adult vocabulary."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "lX01A3gIgyo",
+          "title": "My South East Asia trip",
+          "originalTitle": "English A2 Listening Practice - My South East Asia Trip - Past Simple (Comprehensible Input) 英语听力",
+          "author": "EnglishSponge",
+          "channel": "EnglishSponge",
+          "durationSeconds": 731,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=lX01A3gIgyo",
+          "source": "https://www.youtube.com/watch?v=lX01A3gIgyo",
+          "language": "en",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Publisher explicitly labels the video A2."
+        }
       },
       {
         "title": "Everyday actions",
@@ -748,7 +972,23 @@ export default {
             "kind": "network",
             "rationale": "Approved comprehensible-input channel; free public A0/A1 or explicitly beginner lesson, selected for clear visual support and everyday adult vocabulary."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "c3bBlePnCmA",
+          "title": "Comparing things",
+          "originalTitle": "English For Beginners - Comparatives (Comprehensible Input) A2 初学者英语",
+          "author": "EnglishSponge",
+          "channel": "EnglishSponge",
+          "durationSeconds": 810,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=c3bBlePnCmA",
+          "source": "https://www.youtube.com/watch?v=c3bBlePnCmA",
+          "language": "en",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Publisher explicitly labels the video A2."
+        }
       },
       {
         "title": "Clothes and colours",
@@ -799,7 +1039,23 @@ export default {
             "kind": "network",
             "rationale": "Approved comprehensible-input channel; free public A0/A1 or explicitly beginner lesson, selected for clear visual support and everyday adult vocabulary."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "iHm__0qmSyM",
+          "title": "My favourite animals",
+          "originalTitle": "Ranking My Favourite Animals | English Comprehensible Input A2 Beginner",
+          "author": "EnglishSponge",
+          "channel": "EnglishSponge",
+          "durationSeconds": 633,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=iHm__0qmSyM",
+          "source": "https://www.youtube.com/watch?v=iHm__0qmSyM",
+          "language": "en",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Publisher explicitly labels the video A2."
+        }
       },
       {
         "title": "At home",
@@ -850,7 +1106,23 @@ export default {
             "kind": "network",
             "rationale": "Approved comprehensible-input channel; free public A0/A1 or explicitly beginner lesson, selected for clear visual support and everyday adult vocabulary."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "vgpkSmgHUI8",
+          "title": "A story in the past tense",
+          "originalTitle": "Learn The Past Tense In English With This Easy Story | Comprehensible Input A2 Beginner",
+          "author": "EnglishSponge",
+          "channel": "EnglishSponge",
+          "durationSeconds": 603,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=vgpkSmgHUI8",
+          "source": "https://www.youtube.com/watch?v=vgpkSmgHUI8",
+          "language": "en",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Publisher explicitly labels the video A2."
+        }
       },
       {
         "title": "Getting ready to go out",
@@ -901,7 +1173,23 @@ export default {
             "kind": "network",
             "rationale": "Approved comprehensible-input channel; free public A0/A1 or explicitly beginner lesson, selected for clear visual support and everyday adult vocabulary."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "u2wzYR5cozg",
+          "title": "My America trip",
+          "originalTitle": "ENGLISH A2 LISTENING - My CRAZY America Trip - Past Simple Tense (Comprehensible Input) 英语听力",
+          "author": "EnglishSponge",
+          "channel": "EnglishSponge",
+          "durationSeconds": 769,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=u2wzYR5cozg",
+          "source": "https://www.youtube.com/watch?v=u2wzYR5cozg",
+          "language": "en",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Publisher explicitly labels the video A2."
+        }
       },
       {
         "title": "Days, time and weather",
@@ -952,7 +1240,23 @@ export default {
             "kind": "network",
             "rationale": "Approved comprehensible-input channel; free public A0/A1 or explicitly beginner lesson, selected for clear visual support and everyday adult vocabulary."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "Zctva_0dEu4",
+          "title": "Countries I have visited",
+          "originalTitle": "Learn English Vocabulary - Which Countries Have I Been to? (Comprehensible Input) A2",
+          "author": "EnglishSponge",
+          "channel": "EnglishSponge",
+          "durationSeconds": 662,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=Zctva_0dEu4",
+          "source": "https://www.youtube.com/watch?v=Zctva_0dEu4",
+          "language": "en",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Publisher explicitly labels the video A2."
+        }
       },
       {
         "title": "A simple conversation",
@@ -1003,7 +1307,23 @@ export default {
             "kind": "network",
             "rationale": "Approved comprehensible-input channel; free public A0/A1 or explicitly beginner lesson, selected for clear visual support and everyday adult vocabulary."
           }
-        ]
+        ],
+        "bonusVideo": {
+          "id": "d-Q5ua6czFs",
+          "title": "The birthday surprise",
+          "originalTitle": "EASY ENGLISH STORY: The Birthday Surprise - Storytime with Brian | Comprehensible Input English | A2",
+          "author": "EnglishSponge",
+          "channel": "EnglishSponge",
+          "durationSeconds": 600,
+          "type": "youtube",
+          "url": "https://www.youtube.com/watch?v=d-Q5ua6czFs",
+          "source": "https://www.youtube.com/watch?v=d-Q5ua6czFs",
+          "language": "en",
+          "level": "A2",
+          "optional": true,
+          "points": 20,
+          "levelBasis": "Publisher explicitly labels the video A2."
+        }
       }
     ]
   }
