@@ -280,7 +280,7 @@ main[data-page="chinese"] {
 
 @font-face {
   font-family: 'Inter';
-  src: url('/InterVariable.ttf') format('truetype');
+  src: url('./InterVariable.ttf') format('truetype');
   font-weight: 100 900;
   font-display: swap;
 }
