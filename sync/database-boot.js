@@ -5,9 +5,9 @@ export async function startDatabaseApp({storage=localStorage,config,phone=false,
  const auth=createCloudTransport({config,storage,fetcher:nativeFetch});
  const badge=document.createElement('button');badge.className='database-sync-status';badge.type='button';badge.textContent='Connect devices';badge.setAttribute('aria-live','polite');document.body.append(badge);
  let state={online:false,pending:0,conflicts:0};
- const personal=createPersonalSync({storage,fetcher:(path,init)=>auth.request('/personal',init),changed:()=>window.dispatchEvent(new Event('lifepilot-synced')),status:next=>{state=next;badge.textContent=!auth.session?'Connect devices':next.conflicts?'Sync · review edits':next.online?(next.pending?'Saving changes…':'PC + phone synced'):'Saved here · waiting to sync'}});
- window.lifePilotSync=personal;
- async function connect(){
+ const personal=createPersonalSync({storage,fetcher:(path,init)=>auth.request('/personal',init),changed:()=>window.dispatchEvent(new Event('lifepilot-synced')),status:next=>{state=next;window.phoneSync={...next,signed:!!auth.session};window.refreshPhoneStatus?.();if(window.refreshPhoneStatus)return;badge.textContent=!auth.session?'Connect devices':next.conflicts?'Sync · review edits':next.online?(next.pending?'Saving changes…':'PC + phone synced'):'Saved here · waiting to sync'}});
+ window.lifePilotSync=personal;window.phoneAuth=auth;
+ async function connect(){window.planChecked=0;window.refreshPhoneStatus?.();
   const id=auth.session?.user?.id,owner=storage.getItem('lifepilot-database-owner');if(!id)throw Error('Sign in to LifePilot first.');if(owner&&owner!==id)throw Error('Use the same LifePilot account already linked to this device.');
   if(phone){
    const pending=JSON.parse(storage.getItem('studio-planner-pending')||'[]');if(pending.length)throw Error('This phone has unfinished task saves. Open the previous phone app and let it save before connecting.');
@@ -27,10 +27,10 @@ export async function startDatabaseApp({storage=localStorage,config,phone=false,
   }else{
    message.textContent=state.conflicts?'The same note or saved item changed on both devices. Your edits are kept here until you choose.':auth.session.user?.email||'Signed into LifePilot';
    if(state.conflicts){button('Keep this device’s edits',async()=>{await personal.resolve('mine');d.close()});button('Use synced edits',async()=>{await personal.resolve('remote');d.close()})}
-   button('Sync now',async()=>{try{await connect();message.textContent=personal.pending.length?'Changes are saved here and waiting to sync.':'Your devices are synced.'}catch(e){message.textContent=e.message}});
-   button('Sign out on this device',async()=>{try{if(!phone){const r=await nativeFetch('/api/sync/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({disconnect:true})});if(!r.ok)throw Error('Could not disconnect the PC.')}await auth.signOut();badge.textContent='Connect devices';d.close()}catch(e){message.textContent=e.message}});
+   button('Sync now',async()=>{try{await connect();await window.retryPhonePlan?.();message.textContent=badge.textContent}catch(e){message.textContent=e.message}});
+   button('Sign out on this device',async()=>{try{if(!phone){const r=await nativeFetch('/api/sync/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({disconnect:true})});if(!r.ok)throw Error('Could not disconnect the PC.')}await auth.signOut();window.planChecked=0;window.refreshPhoneStatus?.();d.close();location.reload()}catch(e){message.textContent=e.message}});
   }
-  button('Close',()=>d.close());d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();
+  window.phoneDetails?.(d);button('Close',()=>d.close());d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();
  }
  badge.onclick=open;
  await personal.start();

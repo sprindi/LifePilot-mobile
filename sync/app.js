@@ -1,4 +1,6 @@
 const localStorage=window.lifePilot.storage;
+import {extras as studioExtras} from "./studio-extras.js";
+function openStudio(key){return studioExtras({model,read,write,plannerDialog,add,button,phone:!!window.LifePilotPhone})[key]()}
 const chineseSyllables={"听一听，想一想，说一说。": ["tīng", "yī", "tīng", "，", "xiǎng", "yī", "xiǎng", "，", "shuō", "yī", "shuō", "。"], "中文 · HSK 3 · 晚间听力室": ["zhōng", "wén", " · HSK 3 · ", "wǎn", "jiān", "tīng", "lì", "shì"], "日常生活": ["rì", "cháng", "shēng", "huó"], "饮食": ["yǐn", "shí"], "购物与金钱": ["gòu", "wù", "yǔ", "jīn", "qián"], "学习与目标": ["xué", "xí", "yǔ", "mù", "biāo"], "习惯与健康": ["xí", "guàn", "yǔ", "jiàn", "kāng"], "人际关系": ["rén", "jì", "guān", "xì"], "出门探索": ["chū", "mén", "tàn", "suǒ"], "我昨天做了什么？": ["wǒ", "zuó", "tiān", "zuò", "le", "shén", "me", "？"], "聊聊日常生活": ["liáo", "liáo", "rì", "cháng", "shēng", "huó"], "我的周末": ["wǒ", "de", "zhōu", "mò"], "我喜欢和不喜欢的东西": ["wǒ", "xǐ", "huān", "hé", "bù", "xǐ", "huān", "de", "dōng", "xī"], "用中文聊咖啡": ["yòng", "zhōng", "wén", "liáo", "kā", "fēi"], "中餐馆点菜指南": ["zhōng", "cān", "guǎn", "diǎn", "cài", "zhǐ", "nán"], "你小气吗？": ["nǐ", "xiǎo", "qì", "ma", "？"], "网上购物还是去商店？": ["wǎng", "shàng", "gòu", "wù", "hái", "shì", "qù", "shāng", "diàn", "？"], "一起买菜做饭": ["yì", "qǐ", "mǎi", "cài", "zuò", "fàn"], "那些傻傻的遗憾": ["nà", "xiē", "shǎ", "shǎ", "de", "yí", "hàn"], "我听得懂中文，却说不出来": ["wǒ", "tīng", "de", "dǒng", "zhōng", "wén", "，", "què", "shuō", "bù", "chū", "lái"], "我理想的工作": ["wǒ", "lǐ", "xiǎng", "de", "gōng", "zuò"], "午睡是坏习惯吗？": ["wǔ", "shuì", "shì", "huài", "xí", "guàn", "ma", "？"], "健康的习惯": ["jiàn", "kāng", "de", "xí", "guàn"], "聊聊天气": ["liáo", "liáo", "tiān", "qì"], "在中国的尴尬经历": ["zài", "zhōng", "guó", "de", "gān", "gà", "jīng", "lì"], "我们讨厌彼此吗？": ["wǒ", "men", "tǎo", "yàn", "bǐ", "cǐ", "ma", "？"], "她的生日": ["tā", "de", "shēng", "rì"], "小白菜的故事": ["xiǎo", "bái", "cài", "de", "gù", "shì"], "去西安旅行": ["qù", "xī", "ān", "lǚ", "xíng"], "你喜欢什么动物？": ["nǐ", "xǐ", "huān", "shén", "me", "dòng", "wù", "？"], "正在听": ["zhèng", "zài", "tīng"], "接下来": ["jiē", "xià", "lái"], "选择下一个视频": ["xuǎn", "zé", "xià", "yí", "gè", "shì", "pín"], "▶ 播放": ["▶ ", "bō", "fàng"], "↖ 接着听": ["↖ ", "jiē", "zhe", "tīng"], "继续听": ["jì", "xù", "tīng"], "再听一次": ["zài", "tīng", "yī", "cì"], "收藏": ["shōu", "cáng"], "取消收藏": ["qǔ", "xiāo", "shōu", "cáng"], "标记为已看": ["biāo", "jì", "wèi", "yǐ", "kàn"], "★ 已看完": ["★ ", "yǐ", "kàn", "wán"], "✓ 已看完": ["✓ ", "yǐ", "kàn", "wán"], "观看进度": ["guān", "kàn", "jìn", "dù"], "准备好就开始": ["zhǔn", "bèi", "hǎo", "jiù", "kāi", "shǐ"], "已完成": ["yǐ", "wán", "chéng"], "开始听吧": ["kāi", "shǐ", "tīng", "ba"], "真棒": ["zhēn", "bàng"], "晚间听力": ["wǎn", "jiān", "tīng", "lì"], "每天 · 中国时间": ["měi", "tiān", " · ", "zhōng", "guó", "shí", "jiān"], "听力难度说明": ["tīng", "lì", "nán", "dù", "shuō", "míng"], "中级入门": ["zhōng", "jí", "rù", "mén"], "HSK 3–4 · 挑战": ["HSK 3–4 · ", "tiǎo", "zhàn"], "初级 · 复习": ["chū", "jí", " · ", "fù", "xí"], "初级": ["chū", "jí"], "懒人中文": ["lǎn", "rén", "zhōng", "wén"], "中文学习播客": ["zhōng", "wén", "xué", "xí", "bō", "kè"], "每日中文播客": ["měi", "rì", "zhōng", "wén", "bō", "kè"], "安迪和莎拉中文": ["ān", "dí", "hé", "shā", "lā", "zhōng", "wén"], "慢速中文": ["màn", "sù", "zhōng", "wén"], "克洛伊中文课": ["kè", "luò", "yī", "zhōng", "wén", "kè"], "⚙ 听力设置": ["⚙ ", "tīng", "lì", "shè", "zhì"], "你的听力习惯": ["nǐ", "de", "tīng", "lì", "xí", "guàn"], "关闭设置": ["guān", "bì", "shè", "zhì"], "每天的视频数量": ["měi", "tiān", "de", "shì", "pín", "shuò", "liàng"], "从上次的位置继续": ["cóng", "shàng", "cì", "de", "wèi", "zhì", "jì", "xù"], "应用内学习提醒": ["yìng", "yòng", "nèi", "xué", "xí", "tí", "xǐng"], "开始 · 中国时间": ["kāi", "shǐ", " · ", "zhōng", "guó", "shí", "jiān"], "结束 · 中国时间": ["jié", "shù", " · ", "zhōng", "guó", "shí", "jiān"], "保存设置": ["bǎo", "cún", "shè", "zhì"], "安排晚间学习时间和听力节奏。": ["ān", "pái", "wǎn", "jiān", "xué", "xí", "shí", "jiān", "hé", "tīng", "lì", "jié", "zòu", "。"], "应用内提醒需要打开网页。桌面提醒需单独设置。": ["yìng", "yòng", "nèi", "tí", "xǐng", "xū", "yào", "dǎ", "kāi", "wǎng", "yè", "。", "zhuō", "miàn", "tí", "xǐng", "xū", "dān", "dú", "shè", "zhì", "。"], "原视频 ↗": ["yuán", "shì", "pín", " ↗"], "关闭": ["guān", "bì"], "笔记": ["bǐ", "jì"], "注意活动的顺序和时间表达。": ["zhù", "yì", "huó", "dòng", "de", "shùn", "xù", "hé", "shí", "jiān", "biǎo", "dá", "。"], "从早到晚了解一天的生活。": ["cóng", "zǎo", "dào", "wǎn", "liǎo", "jiě", "yī", "tiān", "de", "shēng", "huó", "。"], "说出他们周末做的三件事。": ["shuō", "chū", "tā", "men", "zhōu", "mò", "zuò", "de", "sān", "jiàn", "shì", "。"], "注意食物喜好和原因。": ["zhù", "yì", "shí", "wù", "xǐ", "hào", "hé", "yuán", "yīn", "。"], "注意咖啡的描述和饮用习惯。": ["zhù", "yì", "kā", "fēi", "de", "miáo", "shù", "hé", "yǐn", "yòng", "xí", "guàn", "。"], "找出点菜时能用的句子。": ["zhǎo", "chū", "diǎn", "cài", "shí", "néng", "yòng", "de", "jù", "zi", "。"], "注意花钱和存钱的看法。": ["zhù", "yì", "huā", "qián", "hé", "cún", "qián", "de", "kàn", "fǎ", "。"], "找出两种购物方式的优点。": ["zhǎo", "chū", "liǎng", "zhǒng", "gòu", "wù", "fāng", "shì", "de", "yōu", "diǎn", "。"], "了解食材和做饭计划。": ["liǎo", "jiě", "shí", "cái", "hé", "zuò", "fàn", "jì", "huà", "。"], "听听他们后悔的事情。": ["tīng", "tīng", "tā", "men", "hòu", "huǐ", "de", "shì", "qíng", "。"], "找一句符合你学习经历的话。": ["zhǎo", "yī", "jù", "fú", "hé", "nǐ", "xué", "xí", "jīng", "lì", "de", "huà", "。"], "注意选择工作的原因。": ["zhù", "yì", "xuǎn", "zé", "gōng", "zuò", "de", "yuán", "yīn", "。"], "比较他们的习惯。": ["bǐ", "jiào", "tā", "men", "de", "xí", "guàn", "。"], "找出对话中的三个习惯。": ["zhǎo", "chū", "duì", "huà", "zhōng", "de", "sān", "gè", "xí", "guàn", "。"], "找出在大连能用的天气表达。": ["zhǎo", "chū", "zài", "dà", "lián", "néng", "yòng", "de", "tiān", "qì", "biǎo", "dá", "。"], "听听什么让他们感到尴尬。": ["tīng", "tīng", "shén", "me", "ràng", "tā", "men", "gǎn", "dào", "gān", "gà", "。"], "听听他们如何描述彼此的关系。": ["tīng", "tīng", "tā", "men", "rú", "hé", "miáo", "shù", "bǐ", "cǐ", "de", "guān", "xì", "。"], "找出生日计划和活动。": ["zhǎo", "chū", "shēng", "rì", "jì", "huà", "hé", "huó", "dòng", "。"], "听懂购物时发生的误会。": ["tīng", "dǒng", "gòu", "wù", "shí", "fā", "shēng", "de", "wù", "huì", "。"], "注意旅行地点和计划。": ["zhù", "yì", "lǚ", "xíng", "dì", "diǎn", "hé", "jì", "huà", "。"], "用对话中的词描述一种动物。": ["yòng", "duì", "huà", "zhōng", "de", "cí", "miáo", "shù", "yī", "zhǒng", "dòng", "wù", "。"], "HSK 3 练习包含简单复习和 HSK 3–4 挑战内容。懒人中文采用自己的难度分级。": ["HSK 3 ", "liàn", "xí", "bāo", "hán", "jiǎn", "dān", "fù", "xí", "hé", " HSK 3–4 ", "tiǎo", "zhàn", "nèi", "róng", "。", "lǎn", "rén", "zhōng", "wén", "cǎi", "yòng", "zì", "jǐ", "de", "nán", "dù", "fēn", "jí", "。"]};
 const chineseCharSyllables={"第": "dì", "天": "tiān", "七": "qī", "已": "yǐ", "听": "tīng", "还": "hái", "剩": "shèng"};
 const chineseLabels={"Listen. Notice. Speak.": ["听一听，想一想，说一说。", "Tīng yi tīng, xiǎng yi xiǎng, shuō yi shuō."], "中文 · HSK 3 · Your evening listening room": ["中文 · HSK 3 · 晚间听力室", "Zhōngwén · HSK 3 · wǎnjiān tīnglì shì"], "Daily life": ["日常生活", "Rìcháng shēnghuó"], "Food and drinks": ["饮食", "Yǐnshí"], "Shopping and money": ["购物与金钱", "Gòuwù yǔ jīnqián"], "Learning and goals": ["学习与目标", "Xuéxí yǔ mùbiāo"], "Habits and wellbeing": ["习惯与健康", "Xíguàn yǔ jiànkāng"], "People and relationships": ["人际关系", "Rénjì guānxi"], "Getting out and exploring": ["出门探索", "Chūmén tànsuǒ"], "What did I do yesterday?": ["我昨天做了什么？", "Wǒ zuótiān zuò le shénme?"], "Talk About Daily Routine": ["聊聊日常生活", "Liáoliao rìcháng shēnghuó"], "My Weekend": ["我的周末", "Wǒ de zhōumò"], "What I like and dislike": ["我喜欢和不喜欢的东西", "Wǒ xǐhuan hé bù xǐhuan de dōngxi"], "Everything about coffee in Chinese": ["用中文聊咖啡", "Yòng Zhōngwén liáo kāfēi"], "Your Chinese Restaurant Survival Guide": ["中餐馆点菜指南", "Zhōngcānguǎn diǎncài zhǐnán"], "Are you stingy?": ["你小气吗？", "Nǐ xiǎoqì ma?"], "Online Shopping vs In-Store?": ["网上购物还是去商店？", "Wǎngshàng gòuwù háishi qù shāngdiàn?"], "Shopping & Cooking Together": ["一起买菜做饭", "Yìqǐ mǎi cài zuò fàn"], "Our silly regrets!": ["那些傻傻的遗憾", "Nàxiē shǎshǎ de yíhàn"], "I Understand Chinese… But I Can’t Speak It": ["我听得懂中文，却说不出来", "Wǒ tīng de dǒng Zhōngwén, què shuō bu chūlái"], "My Ideal Job": ["我理想的工作", "Wǒ lǐxiǎng de gōngzuò"], "Is Napping a Bad Habit?": ["午睡是坏习惯吗？", "Wǔshuì shì huài xíguàn ma?"], "Healthy Habits": ["健康的习惯", "Jiànkāng de xíguàn"], "Talking About the Weather": ["聊聊天气", "Liáoliao tiānqì"], "Awkwardness in China": ["在中国的尴尬经历", "Zài Zhōngguó de gāngà jīnglì"], "Do we hate each other?": ["我们讨厌彼此吗？", "Wǒmen tǎoyàn bǐcǐ ma?"], "Her Birthday": ["她的生日", "Tā de shēngrì"], "The bok choi story": ["小白菜的故事", "Xiǎo báicài de gùshi"], "Traveling to Xi’an": ["去西安旅行", "Qù Xī’ān lǚxíng"], "What animals do you like?": ["你喜欢什么动物？", "Nǐ xǐhuan shénme dòngwù?"], "NOW LISTENING": ["正在听", "Zhèngzài tīng"], "Up next": ["接下来", "Jiē xiàlái"], "Choose a video to bring it into focus.": ["选择下一个视频", "Xuǎnzé xià yí ge shìpín"], "▶ Play": ["▶ 播放", "▶ Bōfàng"], "↖ Listen next": ["↖ 接着听", "↖ Jiēzhe tīng"], "Continue listening": ["继续听", "Jìxù tīng"], "Listen again": ["再听一次", "Zài tīng yí cì"], "Save": ["收藏", "Shōucáng"], "Remove from saved": ["取消收藏", "Qǔxiāo shōucáng"], "Mark watched": ["标记为已看", "Biāojì wéi yǐ kàn"], "★ Watched": ["★ 已看完", "★ Yǐ kàn wán"], "✓ Watched": ["✓ 已看完", "✓ Yǐ kàn wán"], "YOUR PROGRESS": ["观看进度", "Guānkàn jìndù"], "READY WHEN YOU ARE": ["准备好就开始", "Zhǔnbèi hǎo jiù kāishǐ"], "COMPLETED": ["已完成", "Yǐ wánchéng"], "Start your next listen": ["开始听吧", "Kāishǐ tīng ba"], "Nicely done": ["真棒", "Zhēn bàng"], "EVENING LISTENING": ["晚间听力", "Wǎnjiān tīnglì"], "Daily · China time": ["每天 · 中国时间", "Měitiān · Zhōngguó shíjiān"], "About the listening levels": ["听力难度说明", "Tīnglì nándù shuōmíng"], "Low intermediate": ["中级入门", "Zhōngjí rùmén"], "HSK 3–4 · stretch": ["HSK 3–4 · 挑战", "HSK 3–4 · tiǎozhàn"], "Beginner · review": ["初级 · 复习", "Chūjí · fùxí"], "Beginner": ["初级", "Chūjí"], "Lazy Chinese": ["懒人中文", "Lǎnrén Zhōngwén"], "Chinese Podcast For Learning": ["中文学习播客", "Zhōngwén xuéxí bōkè"], "Chinese Daily Podcast": ["每日中文播客", "Měirì Zhōngwén bōkè"], "Andy and Sarah Mandarin": ["安迪和莎拉中文", "Āndí hé Shālā Zhōngwén"], "Slow Mandarin": ["慢速中文", "Mànsù Zhōngwén"], "Chloe Chinese Class": ["克洛伊中文课", "Kèluòyī Zhōngwén kè"], "⚙ Customize playlist": ["⚙ 听力设置", "⚙ Tīnglì shèzhì"], "Your listening ritual": ["你的听力习惯", "Nǐ de tīnglì xíguàn"], "Close settings": ["关闭设置", "Guānbì shèzhì"], "Daily video limit": ["每天的视频数量", "Měitiān de shìpín shùliàng"], "Resume videos where I stopped": ["从上次的位置继续", "Cóng shàng cì de wèizhi jìxù"], "In-app study reminder": ["应用内学习提醒", "Yìngyòng nèi xuéxí tíxǐng"], "Start · China time": ["开始 · 中国时间", "Kāishǐ · Zhōngguó shíjiān"], "End · China time": ["结束 · 中国时间", "Jiéshù · Zhōngguó shíjiān"], "Save preferences": ["保存设置", "Bǎocún shèzhì"], "Set your evening session and listening pace.": ["安排晚间学习时间和听力节奏。", "Ānpái wǎnjiān xuéxí shíjiān hé tīnglì jiézòu."], "In-app reminders require an open tab. Desktop reminders are configured separately.": ["应用内提醒需要打开网页。桌面提醒需单独设置。", "Yìngyòng nèi tíxǐng xūyào dǎkāi wǎngyè. Zhuōmiàn tíxǐng xū dāndú shèzhì."], "Original video ↗": ["原视频 ↗", "Yuán shìpín ↗"], "Close": ["关闭", "Guānbì"], "Notes": ["笔记", "Bǐjì"], "Listen for the order of activities and time expressions.": ["注意活动的顺序和时间表达。", "Zhùyì huódòng de shùnxù hé shíjiān biǎodá."], "Follow a day from morning to night.": ["从早到晚了解一天的生活。", "Cóng zǎo dào wǎn liǎojiě yì tiān de shēnghuó."], "Name three things the speakers do over the weekend.": ["说出他们周末做的三件事。", "Shuō chū tāmen zhōumò zuò de sān jiàn shì."], "Listen for food preferences and the reasons given.": ["注意食物喜好和原因。", "Zhùyì shíwù xǐhào hé yuányīn."], "Listen for ways to describe coffee and drinking habits.": ["注意咖啡的描述和饮用习惯。", "Zhùyì kāfēi de miáoshù hé yǐnyòng xíguàn."], "Pick out phrases you could use when ordering a meal.": ["找出点菜时能用的句子。", "Zhǎo chū diǎncài shí néng yòng de jùzi."], "Listen for opinions about spending and saving.": ["注意花钱和存钱的看法。", "Zhùyì huā qián hé cún qián de kànfǎ."], "Find one advantage of each way of shopping.": ["找出两种购物方式的优点。", "Zhǎo chū liǎng zhǒng gòuwù fāngshì de yōudiǎn."], "Follow the ingredients and the plan for cooking.": ["了解食材和做饭计划。", "Liǎojiě shícái hé zuò fàn jìhuà."], "Listen for what the speakers wish they had done differently.": ["听听他们后悔的事情。", "Tīngting tāmen hòuhuǐ de shìqing."], "Find one sentence that describes your own learning experience.": ["找一句符合你学习经历的话。", "Zhǎo yí jù fúhé nǐ xuéxí jīnglì de huà."], "Listen for the reasons behind each job preference.": ["注意选择工作的原因。", "Zhùyì xuǎnzé gōngzuò de yuányīn."], "Compare the habits discussed by the speakers.": ["比较他们的习惯。", "Bǐjiào tāmen de xíguàn."], "Find three habits mentioned in the conversation.": ["找出对话中的三个习惯。", "Zhǎo chū duìhuà zhōng de sān ge xíguàn."], "Listen for weather descriptions you can use in Dalian.": ["找出在大连能用的天气表达。", "Zhǎo chū zài Dàlián néng yòng de tiānqì biǎodá."], "Listen for what made each situation awkward.": ["听听什么让他们感到尴尬。", "Tīngting shénme ràng tāmen gǎndào gāngà."], "Follow how the speakers describe their relationship.": ["听听他们如何描述彼此的关系。", "Tīngting tāmen rúhé miáoshù bǐcǐ de guānxi."], "Identify the plans and the birthday activities.": ["找出生日计划和活动。", "Zhǎo chū shēngrì jìhuà hé huódòng."], "Follow the misunderstanding during a shopping trip.": ["听懂购物时发生的误会。", "Tīng dǒng gòuwù shí fāshēng de wùhuì."], "Listen for places visited and travel plans.": ["注意旅行地点和计划。", "Zhùyì lǚxíng dìdiǎn hé jìhuà."], "Describe one animal using words from the conversation.": ["用对话中的词描述一种动物。", "Yòng duìhuà zhōng de cí miáoshù yì zhǒng dòngwù."], "HSK 3 practice with easier review and clearly labeled HSK 3–4 stretch episodes. Lazy Chinese uses its own level labels.": ["HSK 3 练习包含简单复习和 HSK 3–4 挑战内容。懒人中文采用自己的难度分级。", "HSK 3 liànxí bāohán jiǎndān fùxí hé HSK 3–4 tiǎozhàn nèiróng. Lǎnrén Zhōngwén cǎiyòng zìjǐ de nándù fēnjí."]};
@@ -152,7 +154,7 @@ function createTaskClient({read,write,onChange}){
     if(!response.ok){if(response.status===410){pending=pending.filter(p=>p.task?.id!==op.task?.id);state.tasks=state.tasks.filter(t=>t.id!==op.task?.id);continue;}if(response.status===409){blocked.add(key);conflict=true;status='A task changed elsewhere. Your edit is kept on this device; review it before retrying.';publish();continue}throw Error(await response.text()||'Tasks could not sync')}
     const remote=await response.json();pending=pending.filter(p=>p.operationId!==op.operationId);merge(remote);
    }
-   const response=await fetch('/api/tasks',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error();merge(await response.json());conflict=blocked.size>0;status=conflict?'Other changes saved · a task has competing edits to review.':'Plan saved';success=!conflict;
+   const response=await fetch('/api/tasks',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error();merge(await response.json());conflict=blocked.size>0;status=conflict?'Other changes saved · a task has competing edits to review.':'Plan saved';success=!conflict;if(success&&!pending.length&&window.phoneAuth?.session)window.planChecked=Date.now();
   }catch(error){status='Saved on this device · waiting to sync'+(error.message&&error.message!=='Failed to fetch'?' · '+error.message:'');}finally{running=false;publish();if(success&&pending.length)queueMicrotask(sync)}
  }
  function save(task){if(!canPlanTask(state.tasks,task)){status='Four tasks is the daily limit. Delete or move a task first.';publish();return false;}const previous=state.tasks.find(t=>t.id===task.id)||state.chineseSessions?.[task.id],revision=previous?.revision||0;task=taskChange(task,previous);const op={op:'upsert',task:{...task,history:undefined,revision:undefined},revision,operationId:crypto.randomUUID()};const old=pending.findLast(p=>p.task?.id===task.id);if(old&&!running&&old.task.date===task.date&&old.task.done===task.done&&old.task.archived===task.archived){op.revision=old.revision;pending=pending.filter(p=>p.operationId!==old.operationId)}state.tasks=state.tasks.filter(t=>t.id!==task.id);state.tasks.push({...task,revision:op.revision+1});pending.push(op);status='Saving plan…';publish();void sync();}
@@ -300,7 +302,7 @@ const sprindiPlaylist = {
   ]
 };
 
-const sections = {
+const sections = { learn:['Learn'], explore:['Explore'], collection:['Library'],
   home: ['Today', '⌂'],
   competitions: ['Competitions', '♜'],
   playlists: ['Playlists', '▦'],
@@ -722,7 +724,7 @@ function recordProgress(video, position, duration, ended = false) {
   const last=recentProgressWrites.get(video.id),now=performance.now();
   if(!ended&&last&&now-last.at<900&&Math.abs(position-last.position)<1&&duration===last.duration)return;
   recentProgressWrites.set(video.id,{at:now,position,duration});
-  const progress = read('progress');
+  write('last-video',{video,at:Date.now()});const progress = read('progress');
   progress[video.id] = { position, duration };
   if(video.chineseSessionId){const daily=read('chinese-progress');daily[video.chineseSessionId+':'+video.id]={position,duration};write('chinese-progress',daily);}
   write('progress', progress);
@@ -1008,7 +1010,7 @@ function aiStudio(group='ai'){
  const legacy=read(isCyber?'cyber-video-archive':isFilm?'film-video-archive':isStack?'stack-video-archive':'ai-archive');for(const video of [...(rss.archive||[]),...(rss.videos||[])])legacy[video.id]=video;write(isCyber?'cyber-video-archive':isFilm?'film-video-archive':isStack?'stack-video-archive':'ai-archive',legacy);
  const finished=[...new Map([...(rss.finished||[]),...Object.values(legacy).filter(v=>watched[v.id]&&!(rss.banned||[]).some(b=>b.id===v.id))].map(v=>[v.id,v])).values()];
  const finishedIds=new Set(finished.map(v=>v.id));
- const head=add(view,'header',undefined,'ai-studio-head');add(head,'p',isCyber?'NEWS / ATTACKS / EXPLAINED':isFilm?'FILM / MOTION / ANIMATION':isStack?'FRAMEWORKS / TOOLS / RELEASES':'TOOLS / AGENTS / EXPERIMENTS','eyebrow');add(head,'h1',isCyber?'Cyberattacks':isFilm?'AI Film & Animation':isStack?'Stack & Dev News':'Your AI radar.');
+ const head=add(view,'header',undefined,'ai-studio-head');add(head,'p',isCyber?'NEWS / ATTACKS / EXPLAINED':isFilm?'FILM / MOTION / ANIMATION':isStack?'FRAMEWORKS / TOOLS / RELEASES':'TOOLS / AGENTS / EXPERIMENTS','eyebrow');add(head,'h1',isCyber?'Cyberattacks':isFilm?'AI Film & Animation':isStack?'Stack & Dev News':'AI news');
  if(isCyber||isFilm)add(head,'p',descriptions[isCyber?'cyber':'film'],'library-subtitle');
  const tools=add(head,'div',undefined,'ai-studio-tools');button(tools,'Channels · '+sources.length,()=>{newsShelves[group]='channels';render()});
  const tabs=add(view,'nav',undefined,'ai-shelves');
@@ -1367,7 +1369,7 @@ function reviewTaskConflict(){
  const dialog=add(document.body,'dialog',undefined,'task-editor');dialog.setAttribute('aria-label','Review task sync conflict');const head=add(dialog,'header');add(head,'h2','Two versions of your plan');button(head,'✕',()=>dialog.close()).setAttribute('aria-label','Close sync review');add(dialog,'p','Another device edited a task while your change was waiting. Your version is still kept on this device. Choose which version to keep.','quiet');
  const changes=add(dialog,'div',undefined,'sync-comparison');const status=add(dialog,'p','','quiet');
  void fetch('/api/tasks',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(remote=>{for(const local of taskClient.state.tasks){const pc=remote.tasks.find(t=>t.id===local.id);if(pc&&(pc.title!==local.title||pc.done!==local.done||pc.date!==local.date||pc.archived!==local.archived||taskPart(pc)!==taskPart(local)||pc.dueDate!==local.dueDate||pc.dueTime!==local.dueTime||pc.minutes!==local.minutes||pc.milestone!==local.milestone)){add(changes,'p','This device: '+local.title+' · '+local.date+' · '+(local.done?'finished':'open')+' · '+taskPart(local)+' · '+(local.dueDate?'Due '+local.dueDate+' '+(local.dueTime||''):'No deadline'));add(changes,'p','PC: '+pc.title+' · '+pc.date+' · '+(pc.done?'finished':'open')+' · '+taskPart(pc)+' · '+(pc.dueDate?'Due '+pc.dueDate+' '+(pc.dueTime||''):'No deadline'),'quiet')}}}).catch(()=>{status.textContent='The PC is unavailable. Both versions are retained.'});
- for(const [label,choice] of [['Keep the PC version','pc'],['Keep this device’s edits','mine']])button(dialog,label,async()=>{try{await taskClient.resolve(choice);dialog.close()}catch(error){status.textContent=error.message}});
+ for(const [label,choice] of [['Keep the cloud version','pc'],['Keep this device’s edits','mine']])button(dialog,label,async()=>{try{await taskClient.resolve(choice);dialog.close()}catch(error){status.textContent=error.message}});
  dialog.addEventListener('close',()=>dialog.remove());dialog.showModal();
 }
 function phonePlan(){window.lifePilot.openStorage();}
@@ -1375,12 +1377,12 @@ function phonePlan(){window.lifePilot.openStorage();}
 function playlistGallery() {
   const header = add(view, 'header', undefined, 'playlist-header');
   add(header,'p','YOUR LIBRARY','eyebrow');
-  add(header,'h1','Your playlists.');
+  add(header,'h1','Playlists');
   add(header,'p','Follow what matters. Learn at your pace.','library-subtitle');
   const toolbar=add(view,'section',undefined,'library-toolbar');const filters=add(toolbar,'div');let libraryType='all';
   const search=add(toolbar,'input');search.type='search';search.placeholder='Find a playlist';search.setAttribute('aria-label','Find a playlist');
   const filterStatus=add(view,'p','','library-empty');filterStatus.setAttribute('role','status');filterStatus.hidden=true;const applyFilter=()=>{const q=search.value.trim().toLowerCase();let count=0;for(const card of view.querySelectorAll('.playlist-card')){const kind=(['discover','ai','agents','stack','film','cyber','papers'].includes(card.dataset.category)?'news':'course');card.hidden=!!q&&!card.textContent.toLowerCase().includes(q)||libraryType!=='all'&&libraryType!==kind;if(!card.hidden)count++;}filterStatus.hidden=count>0;filterStatus.textContent=count?'':'No playlists match. Try another name or choose All playlists.';};
-  for(const [id,label] of [['all','All playlists'],['news','News'],['course','Courses']]){const b=button(filters,label,()=>{libraryType=id;for(const x of filters.children)x.setAttribute('aria-pressed',String(x===b));applyFilter();});b.setAttribute('aria-pressed',String(id==='all'));}search.oninput=applyFilter;
+  for(const [id,label] of [['all','All playlists'],['news','News'],['course','Courses']]){const b=button(filters,label,()=>{phoneFilter=libraryType=id;for(const x of filters.children)x.setAttribute('aria-pressed',String(x===b));applyFilter();});b.setAttribute('aria-pressed',String(id==='all'));}search.oninput=()=>{phoneSearch=search.value;applyFilter()};search.value=phoneSearch;
   const gallery = add(view, 'div', undefined, 'playlist-gallery');
   for (const category of categories) {
     const [name, glyph] = sections[category];
@@ -1408,7 +1410,7 @@ function playlistGallery() {
     const videoCount = count + (count === 1 ? ' video' : ' videos');
     add(copy, 'p', category === 'chinese' && model.chineseWeek ? 'A full month · new videos each day' : category === 'linux' ? '1 lesson' + (count ? ' · ' + videoCount : '') : videoCount, 'playlist-count');
     add(copy, 'p', descriptions[category], 'quiet');
-  }
+  }filters.children[['all','news','course'].indexOf(phoneFilter)].click();
 }
 const syllableCanvas=document.createElement('canvas');
 function localizeChinese(root){
@@ -1448,7 +1450,7 @@ window.addEventListener('resize',()=>{
  cancelAnimationFrame(chineseResizeFrame);chineseResizeFrame=requestAnimationFrame(()=>{for(const root of [currentRoute()==='chinese'?view:null,player.open&&player.classList.contains('chinese-player')?player:null].filter(Boolean)){for(const cell of root.querySelectorAll('.hanzi-character'))delete cell.dataset.sized;localizeChinese(root)}});
 });
 
-function render(){renderContent();renderPersonalVideoShelves();if(currentRoute()==='chinese')localizeChinese(view);}
+function render(){renderContent();phonePaint();renderPersonalVideoShelves();if(currentRoute()==='chinese')localizeChinese(view);}
 let chineseLocalizationFrame=0;
 new MutationObserver(records=>{
  if(currentRoute()!=='chinese'||!records.some(r=>!r.target.parentElement?.closest('.hanzi-phrase')))return;
@@ -1487,7 +1489,7 @@ function renderContent() {
     if (failure) button(view, 'Retry', load);
     return;
   }
-  if(route==='chinese')chineseClampSelection();
+  if(['learn','explore','collection'].includes(route))return phoneHub(route);if(route==='chinese')chineseClampSelection();
   if(route==='chinese'&&chineseFocusMode){
     view.dataset.listeningFocus='true';
     const top=add(view,'header',undefined,'chinese-focus-bar');
@@ -1512,7 +1514,7 @@ function renderContent() {
     return;
   }
   if (route === 'saved') {
-    pageHeader('Saved', 'Your watchlist on this browser.');
+    pageHeader('Saved', 'Videos you saved for later.');
     videoCards(view, savedVideos(), 'Save a video to watch it later.');
     return;
   }
@@ -1624,7 +1626,7 @@ function renderContent() {
     }
     return;
   }
-  pageHeader(route === 'chinese' ? 'A little Chinese, every day.' : sections[route][0], route === 'chinese' ? '中文 · HSK 3 · Your evening listening room' : descriptions[route]);
+  pageHeader(route === 'chinese' ? 'Chinese listening' : sections[route][0], route === 'chinese' ? '中文 · HSK 3 · Your evening listening room' : descriptions[route]);
   if (route === 'chinese' && model.chineseWeek) {
     renderChineseMonth(view);
     const levels = add(view, 'details', undefined, 'listening-levels');
@@ -1687,7 +1689,7 @@ player.addEventListener('close', () => {
   if (['saved','ai','stack','film','cyber','home'].includes(currentRoute())) render();
 });
 window.addEventListener('hashchange', () => {
-  const update = () => { render(); window.scrollTo(0, 0); view.focus({ preventScroll: true }); };
+  const update = () => { if(currentRoute()==='home'&&phoneRoute!=='home')uxMode='day';render(); phoneRestore(); view.focus({ preventScroll: true }); };
   if(chineseSwap){chineseSwap.skipTransition();chineseSwap=null;}
   update();
 });
@@ -1702,7 +1704,177 @@ $('#notes-text').addEventListener('input', () => {
     $('#notes-status').textContent = 'Could not save. Copy your notes before closing.';
   }
 });
-taskClient=createTaskClient({read,write,onChange:()=>{const status=view.querySelector('.planner-sync');if(status)status.textContent=taskClient.status;if(['home','chinese'].includes(currentRoute())&&!view.querySelector('form:focus-within,.is-dragging')&&!player.open)render();}});
+// Loaded inside the phone edition's planner module.
+let phoneSearch='',phoneFilter='all',phoneRoute='',phoneScroll={},phoneLast={},phoneLastGood=0;
+const phoneTabs={home:'Today',learn:'Learn',explore:'Explore',collection:'Library'};
+const phoneGroup=r=>phoneTabs[r]?r:['systems','chinese'].includes(r)?'learn':r==='saved'?'collection':'explore';
+const phoneDock=add(document.body,'div',undefined,'phone-dock');
+phoneDock.setAttribute('role','navigation');phoneDock.setAttribute('aria-label','Main tabs');
+for(const [key,icon] of [['home','home'],['learn','systems'],['add',''],['explore','discover'],['collection','saved']]){
+ if(key==='add'){const b=button(phoneDock,'+',()=>uxAddTaskPanel());b.setAttribute('aria-label','Add task');continue}
+ const a=link(phoneDock,key);a.dataset.tab=key;const glyph=sidebarIcon(a,icon);if(key==='explore')glyph.querySelector('path').setAttribute('d','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M16 7l-2 7-6 3 2-7z');add(a,'span',phoneTabs[key]);
+ a.onclick=e=>{
+  e.preventDefault();
+  const route=currentRoute(),target=phoneGroup(route)===key?key:phoneLast[key]||key;
+  if(target===route){if(key==='home'){uxMode='day';choosePlanDate(localDay())}window.scrollTo(0,0)}else location.hash=target;
+ }
+}
+history.scrollRestoration='manual';
+window.addEventListener('scroll',()=>{if(phoneRoute&&phoneRoute===currentRoute())phoneScroll[phoneRoute]=scrollY},{passive:true});
+function phoneRestore(){const y=phoneScroll[currentRoute()]||0;window.scrollTo(0,y)}
+function phoneLesson(month){
+ const tasks=courseTasks(taskClient.state);
+ const prior=tasks.filter(t=>t.chineseDay&&t.chineseMonth<month&&!t.done).sort((a,b)=>a.chineseMonth.localeCompare(b.chineseMonth)||a.chineseDay-b.chineseDay)[0];
+ return prior?.chineseDay||chineseDayLimit(tasks,month)||1
+}
+function phoneStatus(){
+ const badge=document.querySelector('.database-sync-status');if(!badge||!taskClient)return;
+ const s=window.phoneSync||{},plan=taskClient.status,auth=window.phoneAuth;
+ let label='Connect devices';
+ if(auth?.session){
+  if(s.conflicts||taskClient.conflict)label='Review edits';
+  else if(!navigator.onLine||/waiting|restart|failed/i.test(plan)||s.online===false)label='Sync paused';
+  else if(taskClient.pending||s.pending||!s.online||!window.planChecked||!s.signed||!/Plan saved/.test(plan))label='Sync pending';
+  else{label='Synced';phoneLastGood=window.planChecked}
+ }
+ badge.textContent=label;
+ badge.dataset.state=label==='Synced'?'ok':label==='Connect devices'?'local':'attention'
+}
+window.refreshPhoneStatus=phoneStatus;
+window.retryPhonePlan=()=>taskClient.sync();
+window.addEventListener('offline',phoneStatus);
+window.addEventListener('online',()=>void taskClient.sync());
+window.phoneDetails=d=>{
+ const info=add(d,'p',undefined,'phone-details');
+ function update(){
+ const s=window.phoneSync||{};
+ info.textContent=window.phoneAuth.session?
+ 'Planner · '+(taskClient.conflict?'Review edits':taskClient.pending+' waiting')+'\nNotes, saves & progress · '+(s.conflicts?s.conflicts+' conflicts':(s.pending||0)+' waiting')+'\n'+(phoneLastGood?'Last verified this session · '+new Date(phoneLastGood).toLocaleTimeString():'Waiting for both checks'):'Your changes stay on this phone until you sign in.';
+ }
+ update();const timer=setInterval(update,1200);d.addEventListener('close',()=>clearInterval(timer),{once:true});
+ if(taskClient.conflict)button(d,'Review planner edits',()=>{d.close();reviewTaskConflict()});
+};
+function phoneDraft(form,schedule){
+ const key='phone-draft-'+plannerDate,fields=[...form.querySelectorAll('input,select')],title=fields[0];
+ const options=form.querySelector('.ux-capture-options'),more=add(form,'details',undefined,'phone-options');
+ add(more,'summary','Category & day section');more.append(options);
+ const clear=()=>localStorage.removeItem(key);
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify({values:fields.map(f=>f.type==='checkbox'?f.checked:f.value),sticker:schedule.read().sticker}))}catch{youtubeToast('Draft storage unavailable')}};
+ try{const draft=JSON.parse(localStorage.getItem(key));if(draft){
+ fields.forEach((f,i)=>{if(draft.values[i]!=null){if(f.type==='checkbox')f.checked=draft.values[i];else f.value=draft.values[i]}});
+ schedule.setSticker(draft.sticker);form.querySelector('input[type=time]')?.dispatchEvent(new Event('input'));
+ }}catch{}
+ form.addEventListener('input',save);form.addEventListener('change',save);
+ const discard=button(form,'Discard draft',()=>{clear();form.closest('dialog').close()});discard.className='draft-discard';
+ const show=()=>discard.hidden=!title.value;show();title.addEventListener('input',show);
+ return clear;
+}
+function phoneHub(route){
+ const title=add(view,'header',undefined,'edition-title');add(title,'h1',phoneTabs[route]);
+ const line=(name,meta,run)=>{
+ const el=typeof run==='string'?link(view,run):button(view,'',run);el.className='edition-line';
+ const copy=add(el,'span');add(copy,'strong',name);if(meta)add(copy,'small',meta);add(el,'span','›');return el};
+ const label=s=>add(view,'h2',s,'edition-label');
+ if(route==='learn'){
+ const month=localDay().slice(0,7),day=phoneLesson(month);
+ const lesson=model.chineseWeek?.days.find(d=>d.day===day);
+ label('Continue studying');
+ line('Chinese · Day '+day,lesson?.title||'HSK 3 listening',()=>{chineseMonth=month;chineseDay=day;chineseClampSelection();chineseFocusMode=false;location.hash='chinese'});
+ const last=read('last-video').video;if(last?.id&&!read('watched')[last.id])line(last.title,'Resume video',()=>openVideo(last));
+ line('Stories','Read with pinyin and word help',()=>openStudio('stories'));label('Courses');line('Engineering workshop','12 cases · practice and review',()=>openStudio('course'));line('Deep Concepts','Software engineering','systems');line('Chinese · HSK 3','Listening calendar','chinese');
+ line('All playlists','Browse courses and news','playlists');
+ }else if(route==='explore'){
+ line('Briefings','Brain science, AI, software, animation and security',()=>openStudio('news'));label('Daily editions');
+ for(const id of ['ai','stack','film','cyber']){
+ const videos=editionVideos(id),el=line(sections[id][0],videos[0]?.title||'Open playlist',id);
+ if(/^[\w-]{11}$/.test(videos[0]?.id)){const img=new Image();img.alt='';img.src='https://i.ytimg.com/vi/'+videos[0].id+'/mqdefault.jpg';img.onerror=()=>img.remove();el.prepend(img)}
+ }
+ line('All playlists','Search by name','playlists');
+ if(model.papers?.papers?.length){label('Research papers');for(const paper of model.papers.papers.slice(0,6))line(paper.title,'Abstract & notes',()=>phonePaper(paper))}
+ }else{
+ const all=[...savedVideos(),...categories.flatMap(editionVideos),...(model.chineseWeek?.days||[]).flatMap(d=>d.videos||[]),...taskClient.state.tasks.map(t=>t.video).filter(Boolean)];
+ const byId=new Map(all.map(v=>[v.id,v]));
+ label('Your collection');line('Saved videos',savedVideos().length+' saved','saved');
+ line('Saved tasks','Reuse a plan',()=>savedTaskLibrary());
+ line('Planner history','Review previous days',()=>{historyEnd=localDay();plannerHistory()});
+ const notes=[...['notes','paper-notes','research-notes'].flatMap(bucket=>Object.entries(read(bucket)).filter(([,n])=>typeof n==='string'&&n.trim()).map(([id,n])=>[byId.get(id)?.title||model.papers?.papers?.find(p=>p.id===id)?.title||'Note',n]))];
+ label('Notes · '+notes.length);
+ if(!notes.length)add(view,'p','Notes from videos and papers appear here.','edition-empty');
+ for(const [name,n] of notes){const d=add(view,'details',undefined,'edition-note');add(d,'summary',name);add(d,'p',n)}
+ label('Watched');const flags=read('watched'),watched=Object.keys(flags).filter(id=>flags[id]&&byId.has(id));
+ if(!watched.length)add(view,'p','Finished videos from your current library appear here.','edition-empty');
+ for(const id of watched.reverse())line(byId.get(id).title,'Watch again',()=>openVideo(byId.get(id)));
+ }
+}
+function phonePaint(){
+ const route=currentRoute(),group=phoneGroup(route);phoneRoute=route;phoneLast[group]=route;
+ for(const a of phoneDock.querySelectorAll('a')){if(a.dataset.tab===group)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ const head=document.querySelector('.sidebar-head'),badge=document.querySelector('.database-sync-status');
+ if(head&&!head.contains(badge)){head.querySelector('.sidebar-toggle').before(badge);const profile=button(head,'',uxSettings);profile.className='phone-settings';profile.setAttribute('aria-label','Settings');sidebarIcon(profile,'panel').querySelector('path').setAttribute('d','M3 7h6m4 0h8M3 17h10m4 0h4M9 4v6h4V4ZM13 14v6h4v-6Z');
+ head.querySelector('.sidebar-mark').innerHTML='<svg aria-hidden="true" viewBox="0 0 42 26"><path fill="currentColor" d="M0 23 12 3h6L6 23zm10 0L22 3h6L16 23zm10 0L32 3h8L28 23Z"/></svg>'}
+ phoneStatus();
+ if(!model)return;
+ if(!phoneTabs[route]){const back=link(view,group,'‹  '+phoneTabs[group],'edition-back');view.prepend(back)}
+ const bar=view.querySelector('.ux-daybar');
+ if(bar){
+ const tasks=scheduledTasks(uxItems(),plannerDate),done=tasks.filter(taskComplete).length;
+ const hero=add(bar,'div',undefined,'edition-hero');
+ const weekday=plannerDateLabel(plannerDate,{weekday:'long'}),month=plannerDateLabel(plannerDate,{month:'short'});
+ const heading=view.querySelector('.ux-header h1');heading.textContent=weekday;
+ heading.dataset.long=weekday.length>7?'yes':'no';
+ const date=bar.querySelector('.ux-readable-date');date.querySelector('strong').textContent=plannerDate.slice(8)+' '+month;
+ const dates=bar.querySelector('.ux-dates');hero.append(dates);
+ const track=add(hero,'div',undefined,'track');
+ const ordered=DAY_PARTS.flatMap(part=>orderedTasks(tasks.filter(t=>taskPart(t)===part.id)));
+ const count=add(track,'span',tasks.length?done+' of '+tasks.length+' done':'Nothing planned');
+ const stops=add(track,'div',undefined,'stops');
+ for(const [index,t] of ordered.entries()){
+ const stop=button(stops,taskComplete(t)?'✓':String(index+1).padStart(2,'0'),()=>{
+ uxFilter='all';uxTaskSearch='';uxCollapsedParts.delete(plannerDate+':'+taskPart(t));uxRefresh();
+ const row=[...view.querySelectorAll('.ux-task-row')].find(node=>node.dataset.taskId===t.id);
+ if(!row)return;const details=row.closest('details');if(details)details.open=true;
+ row.scrollIntoView({block:'center'});row.querySelector('.ux-task-title')?.focus({preventScroll:true})
+ });
+ stop.setAttribute('aria-label','Go to '+t.title);if(taskComplete(t))stop.classList.add('finished');
+ }
+  const now=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());
+ const rows=[...view.querySelectorAll('.ux-task-group .ux-task-row')];
+ const active=plannerDate===localDay()&&tasks.find(t=>!taskComplete(t)&&t.startTime&&t.startTime<=now&&uxEndTime(t)>now);
+ const next=rows.find(row=>row.dataset.taskId===active?.id)||rows.find(row=>{
+ const t=tasks.find(item=>item.id===row.dataset.taskId);
+ return t&&(!t.startTime||t.startTime>=now);
+ })||rows[0];
+ if(next){
+ const selected=ordered.findIndex(t=>t.id===next.dataset.taskId);stops.children[selected]?.classList.add('current');
+ const tag=add(next.querySelector('.ux-task-copy'),'span',active?.id===next.dataset.taskId?'Now':plannerDate===localDay()?'Up next':'Planned','phone-now');
+ tag.parentNode.prepend(tag);next.classList.add('first-stop');
+ }
+ const foot=view.querySelector('.planner-sync');
+ if(foot&&foot.textContent==='Plan saved')foot.textContent=window.phoneAuth.session?'Planner saved':'Saved on this phone';
+ }
+}
+new MutationObserver(()=>{
+ const notice=document.getElementById('deadline-task-alert'),heading=notice?.querySelector('h2');
+ if(!heading||heading.querySelector('button'))return;
+ document.querySelector('.app-sidebar').after(notice);
+ const text=heading.textContent;heading.replaceChildren();
+ const toggle=button(heading,'◷   '+text,()=>toggle.setAttribute('aria-expanded',String(notice.classList.toggle('expanded'))));
+ toggle.setAttribute('aria-expanded','false')
+}).observe(document.body,{childList:true});
+function phonePaper(paper){
+ const d=plannerDialog('Paper',paper.title);
+ d.classList.add('phone-paper');
+ if(/^https:\/\/arxiv\.org\/abs\/[a-z0-9./-]+$/i.test(paper.id)){
+ const a=add(d,'a','Read on arXiv ↗');a.href=paper.id;a.target='_blank';a.rel='noopener noreferrer';
+ }
+ add(d,'p',paper.summary);
+ const label=add(d,'label','My notes'),notes=add(label,'textarea');
+ notes.value=read('paper-notes')[paper.id]||'';
+ notes.oninput=()=>write('paper-notes',{...read('paper-notes'),[paper.id]:notes.value});
+ d.showModal()
+}
+
+taskClient=createTaskClient({read,write,onChange:()=>{phoneStatus();const status=view.querySelector('.planner-sync');if(status)status.textContent=taskClient.status;if(['home','chinese','learn'].includes(currentRoute())&&!view.querySelector('form:focus-within,.is-dragging,details[open]')&&!player.open)render();}});
 render();
 load();
 void taskClient.sync().then(()=>{checkTaskReminders();void refreshYouTubeVideoMetadata();});
@@ -1786,6 +1958,7 @@ function today(){
  const more=add(tools,'details',undefined,'ux-workspace-menu');add(more,'summary','•••').setAttribute('aria-label','More');const menu=add(more,'div');
  for(const [id,name] of [['day','My day'],['ideas','Ideas'],['routines','Routines'],['reminders','Reminders']])button(menu,name,()=>{more.open=false;uxMode=id;uxRefresh();});
  button(menu,'History',()=>{more.open=false;historyEnd=plannerDate>localDay()?localDay():plannerDate;plannerHistory();});button(menu,'Settings',()=>{more.open=false;uxSettings();});button(menu,'Focus timer',()=>{more.open=false;uxOpenFocus();});
+ if(!window.LifePilotPhone){const links=add(view,'div',undefined,'ux-filters');for(const [key,title] of [['news','Briefings'],['course','Engineering workshop'],['stories','Stories']])button(links,title,()=>openStudio(key));}
  const layout=add(view,'div',undefined,'ux-layout'),main=add(layout,'section',undefined,'ux-main');main.dataset.workspace=uxMode;
  if(uxMode==='day')uxDay(main,dayTasks,done);else if(uxMode==='ideas')uxIdeas(main,all);else if(uxMode==='routines')uxRoutines(main,all);else uxReminders(main,all);
  const foot=add(view,'footer',undefined,'ux-footer');add(foot,'span','China time · Asia/Shanghai');const status=add(foot,'span',taskClient.status,'planner-sync');status.setAttribute('role','status');if(taskClient.conflict)button(foot,'Review competing edits',reviewTaskConflict);
@@ -1808,13 +1981,13 @@ function uxDay(parent,tasks,done){
 
  const draw=()=>{listHost.replaceChildren();const filtered=tasks.filter(t=>(uxFilter==='all'||uxFilter==='personal'&&!t.group||t.group===uxFilter)&&[t.title,t.notes||''].join(' ').toLowerCase().includes(uxTaskSearch.toLowerCase())),open=filtered.filter(t=>!taskComplete(t));
  if(uxTaskSearch||uxFilter!=='all'){const count=add(listHost,'div',undefined,'ux-result-count');add(count,'span',filtered.length+(filtered.length===1?' matching task':' matching tasks'));button(count,'Clear filters',()=>{uxFilter='all';uxTaskSearch='';uxRefresh();});}
- if(!open.length)uxEmpty(listHost,uxTaskSearch?'No matching tasks.':filtered.length?'All done. Take a breath.':'Make room for what matters.',uxTaskSearch?'Try another word or choose All tasks.':filtered.length?'Your completed tasks are saved below.':'Add a task above or choose a learning session with Add.');
+ if(!open.length)uxEmpty(listHost,uxTaskSearch?'No matching tasks.':filtered.length?'All done. Take a breath.':'Make room for what matters.',uxTaskSearch?'Try another word or choose All tasks.':filtered.length?'Your completed tasks are saved below.':'Tap + to add your first task.');
  for(const part of DAY_PARTS){const items=orderedTasks(open.filter(t=>taskPart(t)===part.id));if(!items.length)continue;const section=add(listHost,'section',undefined,'ux-task-group');section.dataset.part=part.id;const head=add(section,'header');const key=plannerDate+':'+part.id,collapsed=uxCollapsedParts.has(key);const heading=add(head,'h2');const fold=button(heading,part.name,()=>{if(uxCollapsedParts.has(key))uxCollapsedParts.delete(key);else uxCollapsedParts.add(key);const hidden=uxCollapsedParts.has(key);list.hidden=hidden;fold.setAttribute('aria-expanded',String(!hidden));});fold.setAttribute('aria-expanded',String(!collapsed));fold.setAttribute('aria-controls','tasks-'+part.id);add(head,'span',items.length+(items.length===1?' task':' tasks'));const list=add(section,'div');list.id='tasks-'+part.id;list.hidden=collapsed;for(const t of items)uxTaskRow(list,t);}
  const finished=filtered.filter(taskComplete);if(finished.length){const details=add(listHost,'details',undefined,'ux-completed');add(details,'summary','Completed · '+finished.length);for(const t of finished)uxTaskRow(details,t);}
  const old=taskClient.state.tasks.filter(t=>t.archived&&!t.template&&t.date===plannerDate);if(old.length){const removed=add(listHost,'details',undefined,'ux-completed');add(removed,'summary','Removed · '+old.length);for(const t of old){const row=add(removed,'div',undefined,'ux-restore');add(row,'span',t.title);button(row,'Restore',()=>saveTask({...t,archived:false}));}}
  };draw();const hint=add(parent,'p','Drag the grip to reorder within a section. Use its arrow keys for the same control.','ux-order-hint');hint.id='ux-order-hint';
 }
-async function uxDeleteTask(task){
+async function uxDeleteTask(task){if(!confirm('Delete “'+task.title+'” permanently? This cannot be undone.'))return;
  try{const r=await fetch('/api/tasks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'delete',id:task.id,revision:task.revision})});if(!r.ok)throw Error(await r.text());await taskClient.sync();uxRefresh();youtubeToast('Task deleted permanently.');}catch(e){youtubeToast(e.message||'Could not delete this task.');}
 }
 async function uxReorder(id,targetId){
@@ -1832,10 +2005,10 @@ function uxTaskRow(parent,t){
  const row=add(parent,'article',undefined,'ux-task-row');row.dataset.taskId=t.id;uxPaintTask(row,t);row.classList.toggle('is-done',taskComplete(t));
  if(!t.done){const grip=button(row,'⠿',()=>{});grip.className='ux-drag-handle';grip.draggable=true;grip.setAttribute('aria-label','Reorder '+t.title);grip.setAttribute('aria-describedby','ux-order-hint');grip.title='Drag to reorder · arrow keys move up or down';grip.ondragstart=e=>{uxDragTask=t.id;e.dataTransfer.setData('text/plain',t.id);e.dataTransfer.effectAllowed='move';row.classList.add('is-dragging');};grip.ondragend=()=>{uxDragTask=null;row.classList.remove('is-dragging');document.querySelectorAll('.is-drop-target').forEach(el=>el.classList.remove('is-drop-target'));};grip.onkeydown=e=>{if(!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const group=orderedTasks(scheduledTasks(taskClient.state.tasks,t.date).filter(x=>!x.done&&taskPart(x)===taskPart(t))),target=group[group.findIndex(x=>x.id===t.id)+(e.key==='ArrowUp'?-1:1)];if(target)void uxReorder(t.id,target.id);};row.ondragover=e=>{if(uxDragTask&&taskReorder(taskClient.state.tasks,uxDragTask,t.id)){e.preventDefault();row.classList.add('is-drop-target');}};row.ondragleave=()=>row.classList.remove('is-drop-target');row.ondrop=e=>{e.preventDefault();row.classList.remove('is-drop-target');if(uxDragTask)void uxReorder(uxDragTask,t.id);};}
  const check=button(row,taskComplete(t)?'✓':'',()=>uxToggleTask(t));check.className='ux-check';check.setAttribute('aria-label',(taskComplete(t)?'Reopen ':'Complete ')+t.title);check.setAttribute('aria-pressed',String(taskComplete(t)));if(t.chineseDay&&!t.done&&!chineseSessionUnlocked(t)){check.disabled=true;check.title='Complete the previous Chinese day first.';}
- const copy=add(row,'div',undefined,'ux-task-copy');button(copy,t.title,()=>uxTaskEditor(t)).className='ux-task-title';const meta=add(copy,'div',undefined,'ux-task-meta');if(!t.startTime)button(meta,'Set time',()=>uxScheduleEditor(t)).className='ux-time-chip';if(t.group)add(meta,'span',t.group==='systems'?'Engineering':sections[t.group]?.[0]||t.group,'ux-area');if(t.remindAt)add(meta,'span','◷ '+uxClock(t.remindAt));if(t.startTime){const timing=button(meta,t.startTime+'–'+uxEndTime(t),()=>uxScheduleEditor(t));timing.className='ux-time-chip';}const sticker=uxStickerInfo(t);const style=button(meta,sticker.icon+' '+(t.stickerLabel||sticker.name),()=>uxStickerPopup(style,t.sticker||'',id=>{uxStickerMotion={id:t.id,at:performance.now()};saveTask({...t,sticker:id});}));style.className='ux-sticker-chip';style.setAttribute('aria-label','Choose sticker for '+t.title);style.setAttribute('aria-haspopup','dialog');const due=deadlineState(t);if(due)add(meta,'span',due.label,'deadline-badge');if(t.chineseDay&&!chineseSessionUnlocked(t))add(copy,'p','Complete the previous listening day first.','ux-task-note');else if(t.notes){const notes=add(copy,'details',undefined,'ux-task-notes');add(notes,'summary','Notes');add(notes,'p',t.notes);}
- const actions=add(row,'div',undefined,'ux-row-actions');button(actions,'Delete',()=>uxDeleteTask(t)).className='ux-delete-button';if(t.chineseDay)button(actions,chineseSessionUnlocked(t)?'Listen':'Continue Chinese',()=>openChineseTask(t));if(t.video)button(actions,'Watch',()=>openVideo({...t.video,group:t.group}));if(!taskComplete(t))button(actions,'Focus',()=>uxStartTimer([{title:t.title,minutes:Math.max(1,t.minutes)}],t.id));const menu=add(actions,'details');menu.ontoggle=()=>{if(menu.open)for(const other of view.querySelectorAll('.ux-row-actions details[open]'))if(other!==menu)other.open=false;};menu.onclick=e=>{if(e.target.closest('button'))menu.open=false;};add(menu,'summary','•••').setAttribute('aria-label','Options for '+t.title);const list=add(menu,'div');button(list,'Edit task',()=>uxTaskEditor(t));button(list,'Move up',()=>{const group=orderedTasks(scheduledTasks(taskClient.state.tasks,t.date).filter(x=>!x.done&&taskPart(x)===taskPart(t))),prev=group[group.findIndex(x=>x.id===t.id)-1];if(prev)void uxReorder(t.id,prev.id);});button(list,'Move down',()=>{const group=orderedTasks(scheduledTasks(taskClient.state.tasks,t.date).filter(x=>!x.done&&taskPart(x)===taskPart(t))),next=group[group.findIndex(x=>x.id===t.id)+1];if(next)void uxReorder(t.id,next.id);});button(list,'Sticker & schedule',()=>uxScheduleEditor(t));button(list,'Set reminder',()=>uxTaskReminder(t));button(list,'Move to tomorrow',()=>saveTask({...t,date:nextDay(t.date)}));if(!t.chineseDay)button(list,'Save as reusable',()=>editTask(reusableTask(t)));button(list,'Delete permanently',()=>uxDeleteTask(t));
+ const copy=add(row,'div',undefined,'ux-task-copy');button(copy,t.title,()=>uxTaskEditor(t)).className='ux-task-title';const meta=add(copy,'div',undefined,'ux-task-meta');if(!t.startTime)button(meta,'Set time',()=>uxScheduleEditor(t)).className='ux-time-chip';if(t.group)add(meta,'span',t.group==='systems'?'Engineering':sections[t.group]?.[0]||t.group,'ux-area');if(t.remindAt)add(meta,'span','◷ '+uxClock(t.remindAt));if(t.startTime){const timing=button(meta,t.startTime+'–'+uxEndTime(t),()=>uxScheduleEditor(t));timing.className='ux-time-chip';}const sticker=uxStickerInfo(t);const style=button(meta,sticker.icon+' '+(t.stickerLabel||sticker.name),()=>uxStickerPopup(style,t.sticker||'',id=>{uxStickerMotion={id:t.id,at:performance.now()};saveTask({...t,sticker:id});}));style.className='ux-sticker-chip';style.setAttribute('aria-label','Choose sticker for '+t.title);style.setAttribute('aria-haspopup','dialog');const due=deadlineState(t);if(due)add(meta,'span',due.label,'deadline-badge');if(t.chineseDay&&!chineseSessionUnlocked(t))add(copy,'p','Day '+t.chineseDay+' is scheduled. Continue from day '+phoneLesson(t.chineseMonth)+' to unlock it.','ux-task-note');else if(t.notes){const notes=add(copy,'details',undefined,'ux-task-notes');add(notes,'summary','Notes');add(notes,'p',t.notes);}
+ const actions=add(row,'div',undefined,'ux-row-actions');button(actions,'Delete',()=>uxDeleteTask(t)).className='ux-delete-button';if(t.chineseDay)button(actions,chineseSessionUnlocked(t)?'Listen':'Start day '+phoneLesson(t.chineseMonth),()=>openChineseTask(t));if(t.video)button(actions,'Watch',()=>openVideo({...t.video,group:t.group}));if(!taskComplete(t))button(actions,'Focus',()=>uxStartTimer([{title:t.title,minutes:Math.max(1,t.minutes)}],t.id));const menu=add(actions,'details');menu.ontoggle=()=>{if(menu.open)for(const other of view.querySelectorAll('.ux-row-actions details[open]'))if(other!==menu)other.open=false;};menu.onclick=e=>{if(e.target.closest('button'))menu.open=false;};add(menu,'summary','•••').setAttribute('aria-label','Options for '+t.title);const list=add(menu,'div');button(list,'Edit task',()=>uxTaskEditor(t));button(list,'Move up',()=>{const group=orderedTasks(scheduledTasks(taskClient.state.tasks,t.date).filter(x=>!x.done&&taskPart(x)===taskPart(t))),prev=group[group.findIndex(x=>x.id===t.id)-1];if(prev)void uxReorder(t.id,prev.id);});button(list,'Move down',()=>{const group=orderedTasks(scheduledTasks(taskClient.state.tasks,t.date).filter(x=>!x.done&&taskPart(x)===taskPart(t))),next=group[group.findIndex(x=>x.id===t.id)+1];if(next)void uxReorder(t.id,next.id);});button(list,'Sticker & schedule',()=>uxScheduleEditor(t));button(list,'Set reminder',()=>uxTaskReminder(t));button(list,'Move to tomorrow',()=>saveTask({...t,date:nextDay(t.date)}));if(!t.chineseDay)button(list,'Save as reusable',()=>editTask(reusableTask(t)));button(list,'Delete permanently',()=>uxDeleteTask(t));
 }
-function uxTaskEditor(initial){
+function uxTaskEditor(initial,fromCapture=false){
  if(initial.video||['training','meal','water'].includes(initial.kind))return editTask(initial);
  const t=structuredClone(initial),dialog=plannerDialog('Task details','Task details'),form=add(dialog,'form',undefined,'ux-form');
  dialog.classList.add('ux-side-panel');const title=studioInput(form,'Task',t.title,{required:true}),notes=studioInput(form,'Notes',t.notes||'',{area:true,max:6000});
@@ -1844,7 +2017,7 @@ function uxTaskEditor(initial){
  const part=add(pair,'select');part.setAttribute('aria-label','Day section');for(const p of DAY_PARTS){const o=add(part,'option',p.name);o.value=p.id;}part.value=taskPart(t);
  const schedule=uxScheduleFields(form,t,minutes);group.onchange=()=>schedule.setSticker(group.value);
  const reminder=studioInput(form,'Reminder · optional',t.remindAt||'',{type:'datetime-local'});const options=add(form,'details');add(options,'summary','Deadline · optional');const dueDate=studioInput(options,'Due date',t.dueDate||'',{type:'date'}),dueTime=studioInput(options,'Due time',t.dueTime||'',{type:'time'});const error=add(form,'p','','ux-error');error.setAttribute('role','status');const submit=add(form,'button','Save task','ux-primary');submit.type='submit';
- form.onsubmit=e=>{e.preventDefault();if(!title.value.trim())return;if(reminder.value&&dueDate.value&&Date.parse(reminder.value+':00+08:00')>deadlineState({dueDate:dueDate.value,dueTime:dueTime.value}).at){error.textContent='Set the reminder at or before the deadline.';options.open=true;return;}uxStickerMotion={id:t.id,at:performance.now()};const saved=saveTask({...t,...schedule.read(),title:title.value.trim(),notes:notes.value,date:date.value,minutes:Number(minutes.value),group:t.video?t.group:uxGroupForType(group.value),part:part.value,remindAt:reminder.value,dueDate:dueDate.value,dueTime:dueDate.value?dueTime.value:''});if(saved)dialog.close();};dialog.showModal();title.focus();
+ form.onsubmit=e=>{e.preventDefault();if(!title.value.trim())return;if(reminder.value&&dueDate.value&&Date.parse(reminder.value+':00+08:00')>deadlineState({dueDate:dueDate.value,dueTime:dueTime.value}).at){error.textContent='Set the reminder at or before the deadline.';options.open=true;return;}uxStickerMotion={id:t.id,at:performance.now()};const saved=saveTask({...t,...schedule.read(),title:title.value.trim(),notes:notes.value,date:date.value,minutes:Number(minutes.value),group:t.video?t.group:uxGroupForType(group.value),part:part.value,remindAt:reminder.value,dueDate:dueDate.value,dueTime:dueDate.value?dueTime.value:''});if(saved){if(fromCapture)localStorage.removeItem('phone-draft-'+plannerDate);dialog.close()}};dialog.showModal();title.focus();
 }
 function uxTaskReminder(t){const d=plannerDialog('Task reminder','When should we remind you?'),form=add(d,'form',undefined,'ux-form');add(form,'p',t.title);const time=studioInput(form,'Reminder · China time',t.remindAt||uxDateTime(new Date(Date.now()+3600000)),{type:'datetime-local',required:true});const status=add(form,'p','','ux-error');const save=add(form,'button','Save reminder','ux-primary');save.type='submit';form.onsubmit=e=>{e.preventDefault();if(t.dueDate&&Date.parse(time.value+':00+08:00')>deadlineState(t).at){status.textContent='Set the reminder at or before the deadline.';return;}saveTask({...t,remindAt:time.value});d.close();};if(t.remindAt)button(form,'Remove reminder',()=>{saveTask({...t,remindAt:''});d.close();});d.showModal();}
 function uxIdeas(parent,all){
@@ -1872,7 +2045,7 @@ function uxReminder(initial={}){
  const t=structuredClone(initial),d=plannerDialog('Reminder editor',t.id?'Edit reminder':'What should we remind you about?'),form=add(d,'form',undefined,'ux-form');d.classList.add('ux-side-panel');const title=studioInput(form,'Reminder',t.title||'',{required:true,placeholder:'Anything you want to remember'});const at=studioInput(form,'When · China time',t.remindAt||uxDateTime(new Date(Date.now()+3600000)),{type:'datetime-local',required:true});const presets=add(form,'div',undefined,'ux-filters');for(const [label,minutes] of [['In 10 min',10],['In 1 hour',60],['Tomorrow',1440]])button(presets,label,()=>{at.value=uxDateTime(new Date(Date.now()+minutes*60000));});
  const repeat=add(form,'label',undefined,'ux-repeat-toggle'),check=add(repeat,'input');check.type='checkbox';check.checked=!!t.repeatDays?.length;add(repeat,'span','Repeat on selected weekdays');const days=add(form,'div',undefined,'ux-weekdays');const selected=new Set(t.repeatDays||[]);for(const [label,n] of uxDays){const b=button(days,label,()=>{selected.has(n)?selected.delete(n):selected.add(n);b.setAttribute('aria-pressed',String(selected.has(n)));});b.setAttribute('aria-pressed',String(selected.has(n)));}days.hidden=!check.checked;check.onchange=()=>{days.hidden=!check.checked;};const error=add(form,'p','','ux-error');const save=add(form,'button','Save reminder','ux-primary');save.type='submit';form.onsubmit=e=>{e.preventDefault();if(!title.value.trim())return;if(check.checked&&!selected.size){error.textContent='Choose at least one weekday.';return;}saveTask({...newPlannedTask(),...t,title:title.value.trim(),date:at.value.slice(0,10),minutes:0,reminderOnly:true,remindAt:at.value,repeatDays:check.checked?[...selected]:undefined});d.close();};d.showModal();title.focus();
 }
-function uxSettings(){const d=plannerDialog('Planner settings','Your workspace');const body=add(d,'div',undefined,'ux-form');button(body,'Saved task library',()=>{d.close();savedTaskLibrary();});button(body,'Reminder settings & test',()=>{d.close();deadlineReminderSettings();});button(body,'Connect phone',()=>{d.close();phonePlan();});button(body,'Removed ideas, routines & reminders',()=>{d.close();const archive=plannerDialog('Removed items','Restore something you removed.');for(const t of taskClient.state.tasks.filter(t=>t.archived&&(t.idea||t.routineSteps||t.reminderOnly))){const row=add(archive,'div',undefined,'ux-restore');add(row,'span',t.title);button(row,'Restore',()=>{saveTask({...t,archived:false});archive.close();});}archive.showModal();});d.showModal();}
+function uxSettings(){const d=plannerDialog('Planner settings','Your workspace');const body=add(d,'div',undefined,'ux-form');button(body,'Saved task library',()=>{d.close();savedTaskLibrary();});button(body,'Reminder settings & test',()=>{d.close();deadlineReminderSettings();});button(body,'Account & sync',()=>{d.close();phonePlan();});button(body,'Removed ideas, routines & reminders',()=>{d.close();const archive=plannerDialog('Removed items','Restore something you removed.');for(const t of taskClient.state.tasks.filter(t=>t.archived&&(t.idea||t.routineSteps||t.reminderOnly))){const row=add(archive,'div',undefined,'ux-restore');add(row,'span',t.title);button(row,'Restore',()=>{saveTask({...t,archived:false});archive.close();});}archive.showModal();});d.showModal();}
 function uxStartTimer(steps,taskId){
  if(uxTimer?.steps?.length){const d=plannerDialog('Replace timer','A session is already in progress.');add(d,'p','Starting this session will replace your current timer.');button(d,'Keep current session',()=>d.close());uxPrimary(d,'Start new session',()=>{d.close();uxBeginTimer(steps,taskId);});d.showModal();return;}uxBeginTimer(steps,taskId);
 }
@@ -1929,16 +2102,16 @@ function uxLearningPicker(group,dayNumber=uxChinesePlanDay){
 
 function uxAddTaskPanel(){
  const dialog=plannerDialog('Add task','Add to your day');dialog.id='ux-add-task-panel';dialog.classList.add('ux-side-panel','ux-planner');const parent=add(dialog,'div',undefined,'ux-add-panel-body');add(parent,'p',plannerDateLabel(plannerDate),'ux-panel-date');
- const quick=add(parent,'form',undefined,'ux-capture');const input=add(quick,'input');input.placeholder='Add a task and press Enter…';input.setAttribute('aria-label','New task');input.maxLength=240;input.required=true;
+ const quick=add(parent,'form',undefined,'ux-capture');const input=add(quick,'input');input.placeholder='What needs doing?';input.setAttribute('aria-label','New task');input.maxLength=240;input.required=true;
  const submit=add(quick,'button','Add task','ux-primary');submit.type='submit';
  const options=add(quick,'div',undefined,'ux-capture-options');const area=add(options,'select');area.setAttribute('aria-label','Task type');uxTaskTypeOptions(area,uxCapture.taskType||uxStickerForGroup(uxCapture.group)||'personal');
  const part=add(options,'select');part.setAttribute('aria-label','Task day section');for(const p of DAY_PARTS){const o=add(part,'option',p.name);o.value=p.id;}part.value=uxCapture.part||currentPart()||'morning';
- const durationWrap=add(options,'label');const minutes=add(durationWrap,'input');minutes.type='number';minutes.min=1;minutes.max=720;minutes.value=uxCapture.minutes||25;minutes.setAttribute('aria-label','Task minutes');add(durationWrap,'span','min');button(options,'More options',()=>{dialog.close();uxTaskEditor({...newPlannedTask(part.value),...schedule.read(),title:input.value,date:plannerDate,minutes:Number(minutes.value),group:uxGroupForType(area.value)});});
+ const durationWrap=add(options,'label');const minutes=add(durationWrap,'input');minutes.type='number';minutes.min=1;minutes.max=720;minutes.value=uxCapture.minutes||25;minutes.setAttribute('aria-label','Task minutes');add(durationWrap,'span','min');button(options,'More options',()=>{dialog.close();uxTaskEditor({...newPlannedTask(part.value),...schedule.read(),title:input.value,date:plannerDate,minutes:Number(minutes.value),group:uxGroupForType(area.value)},true);});
  const schedule=uxScheduleFields(quick,{sticker:area.value},minutes);area.onchange=()=>schedule.setSticker(area.value);const stickerButton=button(options,'☺ Stickers',()=>uxStickerPopup(stickerButton,schedule.read().sticker,id=>schedule.setSticker(id)));stickerButton.setAttribute('aria-label','Open task stickers');stickerButton.setAttribute('aria-haspopup','dialog');
  quick.onchange=()=>{uxCapture={taskType:area.value,group:uxGroupForType(area.value),part:part.value,minutes:Number(minutes.value)||25};write('capture-preferences',uxCapture);};
- quick.onsubmit=e=>{e.preventDefault();if(!quick.reportValidity()||!input.value.trim())return;const title=input.value.trim();if(saveTask({...newPlannedTask(part.value),...schedule.read(),title,date:plannerDate,minutes:Number(minutes.value),group:uxGroupForType(area.value)}))dialog.close();};
- uxLearningShortcuts(parent);
- const extra=add(parent,'div',undefined,'ux-panel-extras');button(extra,'Other videos',()=>{dialog.close();chooseVideos({date:plannerDate});});button(extra,'Saved tasks',()=>{dialog.close();savedTaskLibrary({date:plannerDate});});button(extra,'Training, meals & more',()=>{dialog.close();chooseTaskType(plannerPart,'',plannerDate);});
+ quick.onsubmit=e=>{e.preventDefault();if(!quick.reportValidity()||!input.value.trim())return;const title=input.value.trim();if(saveTask({...newPlannedTask(part.value),...schedule.read(),title,date:plannerDate,minutes:Number(minutes.value),group:uxGroupForType(area.value)})){clearDraft();dialog.close()}else draftError.textContent='Could not add this task. Check the four-task daily limit.';};
+ const draftError=add(parent,'p','','draft-error');draftError.setAttribute('role','status');const clearDraft=phoneDraft(quick,schedule);const other=add(parent,'details',undefined,'phone-extra');add(other,'summary','Learning, saved tasks & more');uxLearningShortcuts(other);
+ const extra=add(other,'div',undefined,'ux-panel-extras');button(extra,'Other videos',()=>{dialog.close();chooseVideos({date:plannerDate});});button(extra,'Saved tasks',()=>{dialog.close();savedTaskLibrary({date:plannerDate});});button(extra,'Training, meals & more',()=>{dialog.close();chooseTaskType(plannerPart,'',plannerDate);});
  dialog.showModal();input.focus();
 }
 function uxOpenFocus(){const existing=document.getElementById('ux-focus-dialog');if(existing){if(!existing.open)existing.showModal();return;}const dialog=plannerDialog('Focus session','Your focus session');dialog.id='ux-focus-dialog';dialog.classList.add('ux-focus-dialog','ux-planner');const host=add(dialog,'section',undefined,'ux-focus');uxFocusPanel(host);dialog.showModal();}
