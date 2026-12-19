@@ -1,0 +1,64 @@
+.phone-dock{display:none}
+@media(max-width:780px){
+body{display:block!important;padding:0 0 calc(80px + env(safe-area-inset-bottom))!important;background:#101719}
+body .app-sidebar .sidebar-head{height:56px;padding:0 15px!important}
+body .sidebar-brand-copy small,.ux-planner .ux-workspace-kicker,.ux-planner .ux-widget-button,.ux-planner .ux-inline-capture,.ux-planner .ux-order-hint,.ux-planner .ux-drag-handle,.ux-planner .ux-row-actions .ux-delete-button{display:none!important}
+body .app-sidebar .sidebar-toggle{width:44px;height:44px}
+body .database-sync-status,body:has(#deadline-task-alert) .database-sync-status{position:absolute!important;top:6px!important;bottom:auto!important;right:66px!important;max-width:46vw;min-height:44px;background:none;box-shadow:none;border:none;padding:0 5px;font-size:12px;color:#acdcc6;z-index:100}
+.database-sync-status:before{content:'↻';font-size:16px;margin-right:5px;vertical-align:middle}
+.phone-dock{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);background:#131d20;border-top:1px solid #2b383b;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:80}
+.phone-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:500 11px/1.2 Inter,system-ui;color:#9baeb2;text-decoration:none;height:52px;border-radius:14px}
+.phone-dock a[aria-current]{color:#bdebd4;background:#223a34}
+.phone-dock svg{width:22px;height:22px}
+body:has(input:focus,textarea:focus,.app-sidebar.is-open) .phone-dock{display:none}
+body main#view{padding:22px 16px 16px!important;min-height:0!important;width:100%;margin:0!important}
+#view h1{font-size:30px!important;line-height:1.15;letter-spacing:-1px}
+#view .ux-header{display:flex!important;align-items:center;justify-content:space-between;gap:6px;margin:0 0 16px;padding:0;flex-wrap:nowrap}
+#view .ux-header-tools{width:auto;display:flex;gap:7px;margin:0;flex-wrap:nowrap}
+#view .ux-header-tools>.ux-primary,#view .ux-workspace-menu summary{height:44px;min-width:44px;border-radius:13px}
+#view .ux-daybar{margin:0 0 10px}
+#view .ux-dates{display:flex;width:100%;justify-content:space-between;align-items:center;background:#1a2629;border-radius:15px;padding:3px}
+#view .ux-dates button{width:44px;height:44px;background:none;border:none;font-size:23px}
+#view .ux-task-options{margin:0}
+#view .ux-task-options>summary{font-size:13px;padding:13px 0;color:#9fb5b1}
+#view .ux-task-group{margin-top:6px}
+#view .ux-task-row{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px 9px;padding:16px 13px;border:1px solid #304143;border-radius:18px;background:#192427}
+#view .ux-check{width:29px;height:29px;min-width:29px;min-height:29px;padding:0;grid-column:1;grid-row:1}
+#view .ux-task-copy{grid-column:2;grid-row:1;min-width:0}
+#view .ux-task-title{font-size:17px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+#view .ux-task-meta{gap:6px;margin-top:9px}
+#view .ux-task-meta:has(.ux-sticker-chip) .ux-area{display:none}
+#view .ux-task-meta button{font-size:12px;min-height:34px;border-radius:9px}
+#view .ux-task-note{font-size:13px;line-height:1.5;margin-top:8px}
+#view .ux-row-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px;align-items:center;border-top:1px solid #304143;padding-top:12px;margin:0}
+#view .ux-row-actions>button,#view .ux-row-actions summary{min-height:44px;padding:0 12px;border-radius:12px;font-size:13px}
+#view .ux-row-actions details{margin-left:auto}
+#view .ux-footer{margin:18px 0 0;padding:12px 0;font-size:12px;display:flex;justify-content:space-between;gap:6px}
+#deadline-task-alert{position:relative;inset:auto;z-index:1;width:auto;margin:12px 16px 0;padding:12px 14px;border-radius:15px;box-shadow:none;background:#242535}
+#deadline-task-alert .eyebrow,#deadline-task-alert p{display:none}
+#deadline-task-alert h2{font-size:15px;letter-spacing:0;line-height:1.35;margin:0}
+#deadline-task-alert h2:before{content:'Reminder · ';color:#cfbaf8}
+#deadline-task-alert>div{display:flex;justify-content:space-between;margin:8px 0 0;gap:4px}
+#deadline-task-alert button{padding:0 9px;min-height:40px;font-size:12px}
+dialog[open]{max-width:100vw;max-height:96dvh;overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:780px){
+body .app-sidebar{padding:env(safe-area-inset-top) 0 0!important;height:auto!important}
+body .app-sidebar .sidebar-head{gap:4px;padding:0 14px!important}
+body .sidebar-head .brand{margin-right:auto}
+body .sidebar-head .database-sync-status,body:has(#deadline-task-alert) .sidebar-head .database-sync-status{position:static!important;margin:0 4px 0 auto;max-width:42vw;line-height:1.2}
+body .app-sidebar.is-open nav{max-height:calc(100dvh - 90px - env(safe-area-inset-top));overflow:auto}
+#view .ux-row-actions summary{display:grid;place-items:center}
+#view .ux-footer .planner-sync{margin:0}
+}
+@media(max-width:780px){
+/* Desktop-only services have no endpoint in the phone client. */
+.app-sidebar a:is([href="#library"],[href="#competitions"],[href="#search"]){display:none!important}
+#view .ux-row-actions details[open]{flex:1 0 100%;width:100%}
+#view .ux-row-actions details[open] summary{margin-left:auto;width:44px}
+#view .ux-row-actions details[open]>div{position:static!important;width:100%;max-width:none;max-height:none;transform:none;box-shadow:none;background:#111b1d;border-radius:12px;padding:4px}
+#view .ux-row-actions details[open]>div button{min-height:44px}
+#view .ux-row-actions details[open]>div button:last-child{color:#ffb5ad}
+#view .ux-workspace-menu[open]>div{max-height:55dvh;overflow:auto}
+}
+@media(max-width:780px){body .app-sidebar.is-open{z-index:500!important}#view .ux-task-row:has(details[open]){z-index:2!important}}

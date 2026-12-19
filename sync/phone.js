@@ -28,3 +28,31 @@ controller=await startDatabaseApp({storage,config,phone:true,nativeFetch,beforeA
  };
 }});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+// Keep navigation within thumb reach on small phones.
+const dock=document.createElement('div');
+dock.className='phone-dock';
+dock.setAttribute('role','navigation');
+dock.setAttribute('aria-label','Quick links');
+for(const [route,title] of [['home','My day'],['playlists','Playlists'],['chinese','Chinese'],['saved','Saved']]){
+ const link=document.createElement('a');
+ link.href='#'+route;
+ const icon=document.querySelector('.sidebar-link[href="#'+route+'"] svg');
+ if(icon)link.append(icon.cloneNode(true));
+ link.append(title);
+ dock.append(link);
+}
+document.body.append(dock);
+document.querySelector(".sidebar-toggle")?.before(document.querySelector(".database-sync-status"));
+function refreshPhoneLayout(){
+ for(const a of dock.children){
+  if(a.hash===(location.hash||'#home'))a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ }
+ const reminder=document.getElementById('deadline-task-alert');
+ const header=document.querySelector('.app-sidebar');
+ if(reminder&&header&&header.nextElementSibling!==reminder)header.after(reminder);
+}
+refreshPhoneLayout();
+window.addEventListener('hashchange',()=>window.scrollTo(0,0));
+new MutationObserver(refreshPhoneLayout).observe(document.body,{childList:true,subtree:true});
