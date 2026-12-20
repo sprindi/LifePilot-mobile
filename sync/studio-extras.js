@@ -60,10 +60,30 @@ export function extras({model,read,write,plannerDialog,add,button,phone}){
  const art=(p,i)=>{
  const a=add(p,'div',undefined,'lp-art');a.innerHTML='<svg aria-hidden="true" viewBox="0 0 128 90"><rect width="128" height="90" fill="'+(i?'#184e4a':'#872f32')+'"/><circle cx="94" cy="24" r="16" fill="#ffdf82"/><path d="M0 73L25 55L43 68L57 49L93 69L128 52V90H0" fill="#091e3a"/>'+(i?'<path d="M8 0Q100 22 85 88M60 16L42 37" stroke="#ffe1a1" fill="none" stroke-width="3"/><path d="M42 36Q5 28 14 72Q50 63 42 36" fill="#ef9d41"/>':'<path d="M29 39h52v40H29z" fill="#efa854"/><path d="M55 79V39Q24 7 28 26T55 39Q77 8 80 26T55 39M23 43h64" stroke="#f9efdb" stroke-width="6" fill="none"/>')+'</svg>'
  };
- if(phone){
+ {
    d.classList.add('folio');
    const head=d.querySelector('header'), title=head.querySelector('h2');
+   const themeKey='lifepilot:stories:night';
+   const mode=button(head,'Night',()=>{
+     setNight(!d.classList.contains('night'));
+     try{localStorage.setItem(themeKey,String(d.classList.contains('night')))}catch{}
+   });
+   mode.className='reading-mode';
+   head.insertBefore(mode,head.querySelector('button'));
+   function setNight(on){
+     d.classList.toggle('night',on);
+     mode.textContent=on?'Day':'Night';
+     mode.setAttribute('aria-label',on?'Switch to day mode':'Switch to night mode');
+   }
+   let pref;
+   try{pref=localStorage.getItem(themeKey)}catch{}
+   setNight(pref==null?matchMedia('(prefers-color-scheme: dark)').matches:pref==='true');
    let large=false, sound=false;
+   d.addEventListener('keydown',e=>{
+     if(e.target.closest('select,input,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;
+     const label={ArrowLeft:'Previous page',ArrowRight:'Next page'}[e.key];
+     if(label){e.preventDefault();body.querySelector('[aria-label="'+label+'"]')?.click()}
+   });
    function library(){
      body.replaceChildren();body.className='volumes';title.textContent='Stories';
      add(body,'div','中文短篇   /   SHORT FICTION','imprint');
@@ -177,31 +197,6 @@ export function extras({model,read,write,plannerDialog,add,button,phone}){
    }
    library();return;
  }
- function shelf(){body.replaceChildren();data.stories.forEach((s,i)=>{
- if(!s.lines.length){external(body,s.title+' · Publisher preview',s.source);return}
- const state=get('story:'+s.id),b=button(body,'',()=>page(s,state.at||0));b.className='lp-cover';art(b,i);
- const span=add(b,'span');add(span,'strong',s.title);add(span,'small',s.english);add(span,'small',state.finished?'Finished · Revisit':state.at?'Resume · '+(state.at+1)+' / '+s.lines.length:s.lines.length+' paragraphs')
- });add(body,'p','Tap a word for pinyin and possible meanings. Automated readings and CC-CEDICT glosses can vary by context.')}
- function page(s,n){
- const key='story:'+s.id,state=get(key);state.at=n;save(key,state);body.replaceChildren();
- const top=add(body,'div',undefined,'lp-switch');button(top,'‹ Shelf',shelf);
- const choices=add(top,'select');choices.setAttribute('aria-label','Chapter');for(const c of s.chapters){const o=add(choices,'option',c.title);o.value=c.paragraph;if(c.paragraph<=n)o.selected=true}choices.onchange=()=>page(s,Number(choices.value));
- const mark=button(top,state.mark===n?'★ Saved':'☆ Mark',()=>{state.mark=state.mark===n?null:n;save(key,state);mark.textContent=state.mark===n?'★ Saved':'☆ Mark'});
- if(state.mark!=null&&state.mark!==n)button(top,'Go to '+(state.mark+1),()=>page(s,state.mark));
- const article=add(body,'article',undefined,'lp-text');article.lang='zh-Hans';
- const gloss=add(body,'output','Tap a word to see its reading.','lp-gloss');gloss.setAttribute('aria-live','polite');
- for(const [word,py] of s.lines[n]){
- if(!py){article.append(word);continue}
- const w=button(article,word,()=>{gloss.textContent=word+'  '+py+'  ·  '+data.lex[word]});w.dataset.py=py;
- }
- const nav=add(body,'div',undefined,'lp-switch');button(nav,'‹ Back',()=>page(s,n-1)).disabled=n===0;
- add(nav,'span',(n+1)+' / '+s.lines.length);
- button(nav,'Pinyin',()=>article.classList.toggle('reading'));
- button(nav,n+1===s.lines.length?'Finish':'Next ›',()=>{if(n+1<s.lines.length)page(s,n+1);else{state.finished=true;state.at=0;save(key,state);shelf()}});
- const practice=add(body,'details');add(practice,'summary','Recall one phrase');const pick=s.lines[n].find(([w,py])=>py&&w.length>1);if(pick){add(practice,'p','Say '+pick[0]+' aloud. What did it mean here?');button(practice,'Reveal',()=>{gloss.textContent=pick[1]+' · '+data.lex[pick[0]]})}
- d.scrollTop=0
- }
- shelf()
  }
  return {news,course,stories}
 }

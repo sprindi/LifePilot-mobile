@@ -64,3 +64,27 @@ dialog.lp-extra.folio[open]{--ink:#302d25;--seal:#953c28;--rule:#d8ceb8;--song:"
 .folio .reading .token:before{display:block;content:attr(data-py);font:14px/1.5 Barlow,sans-serif;text-align:center;color:#953c28;padding:0 2px}
 .folio .leaf details{font:17px/1.6 Barlow,sans-serif;text-align:center}
 .folio .leaf summary{padding:14px}
+.folio[open] header .reading-mode{margin-left:auto;font-size:15px!important}
+.folio[open] header h2{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+dialog.folio[open][data-device=pc]{width:min(940px,96vw);height:90dvh;padding:10px clamp(16px,4vw,56px) 18px;margin:auto}
+.folio[data-device=pc] .leaf .lp-text{max-width:27em;margin-inline:auto;font-size:25px;line-height:1.95;padding:26px 10px}
+.folio[data-device=pc] .leaf .lp-text.large{font-size:31px}
+.folio[data-device=pc] .binding select{max-width:340px}
+.folio[data-device=pc] .binding:last-child{justify-content:center;gap:clamp(8px,4vw,52px)}
+.folio[data-device=pc] .token:hover{box-shadow:inset 0 -2px var(--seal)}
+@media(min-width:800px){
+ .folio[data-device=pc] .volumes{display:grid;grid-template-columns:1fr 1fr;column-gap:38px;align-content:center}
+ .folio[data-device=pc] .volumes :is(.imprint,details){grid-column:1/-1}
+ .folio[data-device=pc] .jacket{width:44%;padding:38px 0 24px}
+ .folio[data-device=pc] .volumes details{margin:12px 0}
+}
+dialog.lp-extra.folio.night[open]{color-scheme:dark;--ink:#eee6d5;--seal:#ffb58f;--rule:#464643;background:linear-gradient(90deg,#121513,#1c201f 3%,#1c201f 98%,#151917);color:var(--ink)}
+.folio.night[open] :is(.lp-cover small,summary,.reading .token:before,.volumes a,.word-note output,.binding span){color:#ded1b8!important}
+.folio.night[open] :is(select,option){background:#1c201f!important}
+.folio.night[open] button:not(:disabled):is(:hover,:focus-visible),.folio.night[open] button[aria-pressed=true],.folio.night[open] .leaf .lp-text .token[data-active]{background:#503d33!important;color:#ffe3ca!important}
+.folio.night[open] .jacket{box-shadow:2px 2px #786e59,3px 3px #544d40,5px 9px 14px #0006}
+.folio.night[open] button:disabled{color:#a6a49b!important}
+.folio.night[open]::backdrop{background:#080b0cee}
+.folio.night[open] .volumes summary,.folio.night[open] .leaf summary,.folio.night[open] .volumes .lp-cover small{color:#ded1b8!important}
+.folio.night[open] .leaf .reading .token:before{color:#ffb58f!important}
+.folio[data-device=pc] .volumes{align-content:safe center}
