@@ -88,3 +88,17 @@ dialog.lp-extra.folio.night[open]{color-scheme:dark;--ink:#eee6d5;--seal:#ffb58f
 .folio.night[open] .volumes summary,.folio.night[open] .leaf summary,.folio.night[open] .volumes .lp-cover small{color:#ded1b8!important}
 .folio.night[open] .leaf .reading .token:before{color:#ffb58f!important}
 .folio[data-device=pc] .volumes{align-content:safe center}
+body .app-sidebar #life-mode{display:block;min-height:44px;padding:0 10px;border:1px solid #495954;border-radius:8px;background:#20312e;color:#f4efe6;font-size:15px;white-space:nowrap;cursor:pointer;margin:0 0 8px}
+body .app-sidebar .sidebar-head #life-mode{margin:0;padding:0 3px;min-width:52px;font-size:14px;border:none;background:transparent;color:white;flex:none}
+body.sidebar-compact .app-sidebar>#life-mode{font-size:12px;padding:0 2px}
+html.life-night{color-scheme:dark;--lp-paper:#10151e;--lp-ink:#f3e9d7;--lp-rule:#384455;--lp-muted:#bac5d7;--lp-signal:#ffac86;--rail:#a8c5ff;--sky:#273951;--safety:#f6d281}
+html.life-night body,html.life-night body :is(#view,.app-sidebar,.phone-dock,dialog:not(.folio),#deadline-task-alert){background:#10151e!important;color:#f3e9d7!important;--ink:#f3e9d7;--accent:#f6d281;--line:#394252;--panel:#1d2633;--muted:#bfc7d2}
+html.life-night body .app-sidebar,html.life-night body .phone-dock{background:#192436!important}
+html.life-night body .app-sidebar #life-mode{color:#ffdc93;background:#273854;border-color:#566782}
+html.life-night body :is(#view,dialog:not(.folio),.phone-dock,#deadline-task-alert) :is(h1,h2,h3,h4,p,small,summary,label,span,strong,output,li){color:#eee6d9!important}
+html.life-night body :is(#view,dialog:not(.folio),.phone-dock,#deadline-task-alert) :is(button,a,select,textarea,input){background-color:#233149!important;color:#cbdfff!important;border-color:#41536a!important}
+html.life-night body :is(#view,dialog:not(.folio),.phone-dock) :is(button:hover,button[aria-pressed=true],a[aria-current=page],.active){background-color:#3b4e68!important;color:#ffe1a1!important}
+html.life-night body :is(#view,dialog:not(.folio)) :is(.edition-line,.edition-title,.ux-dates,.ux-header,.track,.ux-task,.ux-compose,.ux-panel,.lp-gloss,.lp-line,article,details,section,fieldset){background:#161f2c!important;border-color:#39485e!important;color:#eee6d9!important}
+html.life-night body #view.ux-planner .ux-task-options>summary,html.life-night body #view.ux-planner .ux-filters button:not([aria-pressed=true]){color:#cbdfff!important}
+html.life-night body #view.ux-planner :is(.ux-header-tools,.ux-compose,form) button{background:#324866!important;color:#fff1dc!important}
+html.life-night body #view.ux-planner .ux-task-group h2>button{color:#cbdfff!important}

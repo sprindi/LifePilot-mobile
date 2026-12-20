@@ -1,3 +1,35 @@
+const themeKey='lifepilot:stories:night';
+let night=false;
+try{night=localStorage.getItem(themeKey)==='true'}catch{}
+const themeButton=document.createElement('button');
+themeButton.type='button';
+themeButton.id='life-mode';
+function applyMode(value){
+  night=value;
+  document.documentElement.classList.toggle('life-night',night);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',night?'#10151e':document.querySelector('.phone-dock')?'#153bb2':'#111319');
+  themeButton.textContent=night?'☀ Day':'☾ Night';
+  themeButton.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');
+  for(const reader of document.querySelectorAll('dialog.folio')){
+    reader.classList.toggle('night',night);
+    const mode=reader.querySelector('.reading-mode');
+    if(mode){mode.textContent=night?'Day':'Night';mode.setAttribute('aria-label',themeButton.getAttribute('aria-label'))}
+  }
+}
+themeButton.onclick=()=>{
+  applyMode(!night);
+  try{localStorage.setItem(themeKey,String(night))}catch{}
+};
+applyMode(night);
+function placeMode(){
+  const head=document.querySelector('.sidebar-head');
+  if(!head)return;
+  if(document.querySelector('.phone-dock')){
+    if(themeButton.parentNode!==head)head.querySelector('.brand').after(themeButton);
+  }else if(themeButton.previousElementSibling!==head)head.after(themeButton);
+}
+const rail=document.querySelector('body>aside');
+if(rail){new MutationObserver(placeMode).observe(rail,{childList:true,subtree:true});placeMode()}
 // The PC and phone use the same progress records, separately laid out.
 export function extras({model,read,write,plannerDialog,add,button,phone}){
  const panel=(title)=>{const d=plannerDialog(title,title);d.classList.add('lp-extra');d.dataset.device=phone?'phone':'pc';d.showModal();return d};
@@ -63,21 +95,10 @@ export function extras({model,read,write,plannerDialog,add,button,phone}){
  {
    d.classList.add('folio');
    const head=d.querySelector('header'), title=head.querySelector('h2');
-   const themeKey='lifepilot:stories:night';
-   const mode=button(head,'Night',()=>{
-     setNight(!d.classList.contains('night'));
-     try{localStorage.setItem(themeKey,String(d.classList.contains('night')))}catch{}
-   });
+   const mode=button(head,'Night',()=>themeButton.click());
    mode.className='reading-mode';
    head.insertBefore(mode,head.querySelector('button'));
-   function setNight(on){
-     d.classList.toggle('night',on);
-     mode.textContent=on?'Day':'Night';
-     mode.setAttribute('aria-label',on?'Switch to day mode':'Switch to night mode');
-   }
-   let pref;
-   try{pref=localStorage.getItem(themeKey)}catch{}
-   setNight(pref==null?matchMedia('(prefers-color-scheme: dark)').matches:pref==='true');
+   applyMode(night);
    let large=false, sound=false;
    d.addEventListener('keydown',e=>{
      if(e.target.closest('select,input,textarea')||e.altKey||e.ctrlKey||e.metaKey)return;
