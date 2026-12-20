@@ -60,6 +60,123 @@ export function extras({model,read,write,plannerDialog,add,button,phone}){
  const art=(p,i)=>{
  const a=add(p,'div',undefined,'lp-art');a.innerHTML='<svg aria-hidden="true" viewBox="0 0 128 90"><rect width="128" height="90" fill="'+(i?'#184e4a':'#872f32')+'"/><circle cx="94" cy="24" r="16" fill="#ffdf82"/><path d="M0 73L25 55L43 68L57 49L93 69L128 52V90H0" fill="#091e3a"/>'+(i?'<path d="M8 0Q100 22 85 88M60 16L42 37" stroke="#ffe1a1" fill="none" stroke-width="3"/><path d="M42 36Q5 28 14 72Q50 63 42 36" fill="#ef9d41"/>':'<path d="M29 39h52v40H29z" fill="#efa854"/><path d="M55 79V39Q24 7 28 26T55 39Q77 8 80 26T55 39M23 43h64" stroke="#f9efdb" stroke-width="6" fill="none"/>')+'</svg>'
  };
+ if(phone){
+   d.classList.add('folio');
+   const head=d.querySelector('header'), title=head.querySelector('h2');
+   let large=false, sound=false;
+   function library(){
+     body.replaceChildren();body.className='volumes';title.textContent='Stories';
+     add(body,'div','中文短篇   /   SHORT FICTION','imprint');
+     for(const [i,s] of data.stories.entries()){
+       if(!s.lines.length)continue;
+       const state=get('story:'+s.id);
+       const cover=button(body,'',()=>readBook(s,state.at||0));
+       cover.className='lp-cover';
+       const jacket=add(cover,'span',undefined,'jacket');
+       art(jacket,i);
+       add(jacket,'span','卷 '+(i?'二':'一'));
+       const info=add(cover,'span');
+       add(info,'strong',s.title).lang='zh-Hans';add(info,'small',s.english);
+       add(info,'span',state.at?'Continue →':state.finished?'Read again →':'Open book →','open-book');
+     }
+     const previews=add(body,'details');add(previews,'summary','Publisher previews');
+     for(const s of data.stories)if(!s.lines.length)external(previews,s.title,s.source);
+     d.scrollTop=0;
+   }
+   function readBook(s,at){
+     const key='story:'+s.id, pages=[];
+     let count=0;
+     s.lines.forEach((line,i)=>{
+       const size=line.reduce((a,[w])=>a+w.length,0);
+       if(!i||s.chapters.some(c=>c.paragraph===i)||count+size>196){
+         pages.push(i);count=0;
+       }
+       count+=size+10;
+     });
+     title.textContent=s.title;
+     function turn(n){
+       const index=pages.findLastIndex(x=>x<=n),start=pages[index],end=pages[index+1]??s.lines.length;
+       const state={...get(key),at:n};save(key,state);
+       body.replaceChildren();body.className='leaf';
+       const tools=add(body,'div',undefined,'binding');
+       button(tools,'‹ Shelf',library);
+       const contents=add(tools,'select');contents.setAttribute('aria-label','Contents and bookmark');
+       const chapter=s.chapters.filter(c=>c.paragraph<=start).at(-1);
+       for(const c of s.chapters){
+         const o=add(contents,'option',c.title);o.value=c.paragraph;o.selected=c===chapter;
+       }
+       if(state.mark!=null)add(contents,'option','Return to bookmark').value=state.mark;
+       contents.onchange=()=>turn(+contents.value);
+       const marked=state.mark>=start&&state.mark<end&&state.mark!=null;
+       const mark=button(tools,marked?'◆':'◇',()=>{
+         save(key,{...get(key),mark:marked?null:start});turn(n);
+       });
+       mark.setAttribute('aria-label',marked?'Remove bookmark':'Bookmark page');mark.setAttribute('aria-pressed',marked);
+       const paper=add(body,'article',undefined,'lp-text');paper.lang='zh-Hans';
+       paper.tabIndex=0;paper.setAttribute('aria-label',s.title+' · '+(index+1));
+       if(start===chapter?.paragraph){
+         const heading=add(paper,'div',chapter.title,'chapter-name');
+         heading.lang='zh-Hans';
+       }
+       const gloss=add(body,'div',undefined,'word-note');gloss.hidden=true;
+       const output=add(gloss,'output');output.setAttribute('aria-live','polite');
+       let active;
+       function dismiss(){gloss.hidden=true;active?.removeAttribute('data-active')}
+       button(gloss,'×',dismiss).setAttribute('aria-label','Close definition');
+       for(const line of s.lines.slice(start,end)){
+         const para=add(paper,'p');
+         for(const [word,py] of line){
+           if(!py){para.append(word);continue}
+           const w=add(para,'span',word,'token');
+           w.setAttribute('role','button');w.tabIndex=0;
+           w.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();w.click()}};
+           w.onclick=()=>{
+             if(w===active&&!gloss.hidden){dismiss();return}
+             dismiss();active=w;w.dataset.active='';
+             output.textContent=[word,py,data.lex[word]].filter(Boolean).join('  ·  ');
+             gloss.hidden=false;w.scrollIntoView({block:'nearest'});
+           };
+           w.dataset.py=py;
+         }
+       }
+       const pick=s.lines.slice(start,end).flat().find(([word,py])=>py&&word.length>1);
+       if(pick){
+         const recall=add(paper,'details');
+         add(recall,'summary','Recall one phrase');
+         add(recall,'div',pick[0]+' · Can you say it and explain it?');
+         button(recall,'Reveal',()=>{dismiss();output.textContent=pick[1]+' · '+data.lex[pick[0]];gloss.hidden=false});
+       }
+       const nav=add(body,'div',undefined,'binding');
+       const prev=button(nav,'‹',()=>turn(pages[index-1]));prev.disabled=!index;prev.setAttribute('aria-label','Previous page');
+       const size=button(nav,'Aa',()=>{large=!large;format()});size.setAttribute('aria-label','Larger text');
+       add(nav,'span',(index+1)+' / '+pages.length).setAttribute('aria-live','polite');
+       const py=button(nav,'Pinyin',()=>{sound=!sound;format()});
+       function format(){
+         paper.classList.toggle('reading',sound);paper.classList.toggle('large',large);
+         size.setAttribute('aria-pressed',large);py.setAttribute('aria-pressed',sound);
+       }
+       format();
+       function next(){
+         if(end<s.lines.length)turn(end);
+         else{save(key,{...get(key),finished:true,at:0});library()}
+       }
+       const forward=button(nav,end===s.lines.length?'Finish':'›',next);
+       if(end<s.lines.length)forward.setAttribute('aria-label','Next page');
+       let origin;
+       paper.ontouchstart=e=>{origin=e.touches.length===1?e.touches[0]:null};
+       paper.ontouchend=e=>{
+         if(!origin||e.touches.length)return;
+         const t=e.changedTouches[0],dx=t.clientX-origin.clientX;
+         if(Math.abs(dx)<64||Math.abs(dx)<2*Math.abs(t.clientY-origin.clientY))return;
+         if(dx<0&&end<s.lines.length)next();
+         if(dx>0&&index)turn(pages[index-1]);
+       };
+       d.scrollTop=0;paper.focus({preventScroll:true});
+     }
+     turn(at);
+   }
+   library();return;
+ }
  function shelf(){body.replaceChildren();data.stories.forEach((s,i)=>{
  if(!s.lines.length){external(body,s.title+' · Publisher preview',s.source);return}
  const state=get('story:'+s.id),b=button(body,'',()=>page(s,state.at||0));b.className='lp-cover';art(b,i);

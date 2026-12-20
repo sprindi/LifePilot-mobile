@@ -32,3 +32,35 @@
 .lp-extra :is(.lp-switch button,.lp-cover,.lp-line){touch-action:manipulation}
 .lp-extra .lp-gloss{color:#112f6e;background:#e0e8f7}
 .lp-extra[data-device=pc] .lp-cover{width:48%;vertical-align:top;display:inline-flex;margin-right:2%}
+dialog.lp-extra.folio[open]{--ink:#302d25;--seal:#953c28;--rule:#d8ceb8;--song:"Songti SC","STSong","Noto Serif CJK SC",serif;display:flex;flex-direction:column;background:linear-gradient(90deg,#ded3bb,#faf5e8 3%,#faf5e8 98%,#efe6d3);color:var(--ink);padding:env(safe-area-inset-top) 21px env(safe-area-inset-bottom);overflow:hidden}
+.folio[open] header,.folio .binding{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none;border-bottom:1px solid var(--rule);padding:3px 0;margin:0}
+.folio[open] header h2{font:600 20px var(--song)!important;color:var(--ink)!important;margin:0}
+.folio[open] :is(button,select){background:transparent!important;color:var(--seal)!important;box-shadow:none;border:0;border-radius:0;min-height:44px;min-width:44px;padding:0 6px;font:500 16px Barlow,sans-serif!important}
+.folio[open] button:not(:disabled):is(:hover,:focus-visible),.folio[open] button[aria-pressed=true]{background:#eadbc1!important;color:#742617!important}
+.folio .volumes,.folio .leaf{flex:1;min-height:0;overflow:auto;padding:0;margin:0}
+.folio .imprint,.folio .open-book{font:700 13px Barlow,sans-serif;letter-spacing:.09em;margin:28px 0 8px;color:var(--seal)}
+.folio[open] button.lp-cover{width:100%;padding:24px 0;gap:20px;text-align:left;border-bottom:1px solid var(--rule)}
+.folio .jacket{width:39%;flex:none;position:relative;background:#872f32;color:#fff2ce;box-shadow:2px 2px #eee4ce,3px 3px #b5aa90,4px 7px 10px #37250826;padding:25px 0 16px;text-align:center;font:16px var(--song)}
+.folio .lp-cover+.lp-cover .jacket{background:#184e4a}
+.folio .jacket:after{content:'';position:absolute;inset:0 auto 0 4px;width:6px;border-inline:1px solid #fff5cc50;background:#0002}
+.folio .jacket .lp-art{width:100%;margin-bottom:12px}
+.folio .lp-cover strong{font:600 23px var(--song);color:var(--ink)}
+.folio[open] .lp-cover small,.folio[open] summary{font:500 16px/1.45 Barlow,sans-serif;color:#60594c!important}
+.folio .open-book{display:block;letter-spacing:0;font-size:16px}
+.folio .leaf{display:flex;flex-direction:column}
+.folio .binding select{flex:1;width:0;text-align:center;color:var(--ink)!important}
+.folio .binding:last-child{border-top:1px solid var(--rule);border-bottom:none;padding:6px 0}
+.folio .binding:last-child button:is(:first-child,[aria-label="Next page"]){font-size:32px!important}
+.folio .leaf .lp-text{flex:1;min-height:0;overflow:auto;margin:0;padding:18px 3px;width:100%;font:21px/1.78 var(--song);line-break:strict;overscroll-behavior:contain}
+.folio .leaf .lp-text.large{font-size:28px}
+.folio .chapter-name{text-align:center;color:var(--seal);font-size:.86em;margin:8px 0 24px}
+.folio .chapter-name:after{content:"";display:block;width:34px;border-bottom:3px double currentColor;margin:10px auto}
+.folio[open] .leaf .lp-text p{font:inherit!important;color:var(--ink)!important;margin:0 0 .7em;text-indent:2em;letter-spacing:.02em}
+.folio[open] .leaf .lp-text .token{font:inherit!important;display:inline;color:inherit!important;min-width:0;min-height:0;padding:0;text-indent:0;vertical-align:baseline;letter-spacing:inherit}
+.folio[open] .leaf .lp-text.reading .token{display:inline-block}
+.folio[open] .leaf .lp-text .token[data-active]{background:#efd39c!important}
+.folio .word-note:not([hidden]){display:flex;justify-content:space-between;align-items:start;border-top:1px solid var(--rule);padding:12px 0;font:18px/1.5 Barlow,sans-serif;max-height:24dvh;overflow:auto}
+.folio .token{cursor:pointer;touch-action:manipulation}
+.folio .reading .token:before{display:block;content:attr(data-py);font:14px/1.5 Barlow,sans-serif;text-align:center;color:#953c28;padding:0 2px}
+.folio .leaf details{font:17px/1.6 Barlow,sans-serif;text-align:center}
+.folio .leaf summary{padding:14px}
