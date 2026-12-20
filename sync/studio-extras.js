@@ -7,7 +7,7 @@ themeButton.id='life-mode';
 function applyMode(value){
   night=value;
   document.documentElement.classList.toggle('life-night',night);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content',night?'#10151e':document.querySelector('.phone-dock')?'#153bb2':'#111319');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',night?'#15191e':document.querySelector('.phone-dock')?'#153bb2':'#111319');
   themeButton.textContent=night?'☀ Day':'☾ Night';
   themeButton.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');
   for(const reader of document.querySelectorAll('dialog.folio')){

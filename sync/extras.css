@@ -91,14 +91,42 @@ dialog.lp-extra.folio.night[open]{color-scheme:dark;--ink:#eee6d5;--seal:#ffb58f
 body .app-sidebar #life-mode{display:block;min-height:44px;padding:0 10px;border:1px solid #495954;border-radius:8px;background:#20312e;color:#f4efe6;font-size:15px;white-space:nowrap;cursor:pointer;margin:0 0 8px}
 body .app-sidebar .sidebar-head #life-mode{margin:0;padding:0 3px;min-width:52px;font-size:14px;border:none;background:transparent;color:white;flex:none}
 body.sidebar-compact .app-sidebar>#life-mode{font-size:12px;padding:0 2px}
-html.life-night{color-scheme:dark;--lp-paper:#10151e;--lp-ink:#f3e9d7;--lp-rule:#384455;--lp-muted:#bac5d7;--lp-signal:#ffac86;--rail:#a8c5ff;--sky:#273951;--safety:#f6d281}
-html.life-night body,html.life-night body :is(#view,.app-sidebar,.phone-dock,dialog:not(.folio),#deadline-task-alert){background:#10151e!important;color:#f3e9d7!important;--ink:#f3e9d7;--accent:#f6d281;--line:#394252;--panel:#1d2633;--muted:#bfc7d2}
-html.life-night body .app-sidebar,html.life-night body .phone-dock{background:#192436!important}
-html.life-night body .app-sidebar #life-mode{color:#ffdc93;background:#273854;border-color:#566782}
-html.life-night body :is(#view,dialog:not(.folio),.phone-dock,#deadline-task-alert) :is(h1,h2,h3,h4,p,small,summary,label,span,strong,output,li){color:#eee6d9!important}
-html.life-night body :is(#view,dialog:not(.folio),.phone-dock,#deadline-task-alert) :is(button,a,select,textarea,input){background-color:#233149!important;color:#cbdfff!important;border-color:#41536a!important}
-html.life-night body :is(#view,dialog:not(.folio),.phone-dock) :is(button:hover,button[aria-pressed=true],a[aria-current=page],.active){background-color:#3b4e68!important;color:#ffe1a1!important}
-html.life-night body :is(#view,dialog:not(.folio)) :is(.edition-line,.edition-title,.ux-dates,.ux-header,.track,.ux-task,.ux-compose,.ux-panel,.lp-gloss,.lp-line,article,details,section,fieldset){background:#161f2c!important;border-color:#39485e!important;color:#eee6d9!important}
-html.life-night body #view.ux-planner .ux-task-options>summary,html.life-night body #view.ux-planner .ux-filters button:not([aria-pressed=true]){color:#cbdfff!important}
-html.life-night body #view.ux-planner :is(.ux-header-tools,.ux-compose,form) button{background:#324866!important;color:#fff1dc!important}
-html.life-night body #view.ux-planner .ux-task-group h2>button{color:#cbdfff!important}
+html.life-night{
+ color-scheme:dark;--lp-paper:#0e1115;--lp-ink:#ecebe5;--lp-rule:#30373e;--lp-muted:#acb5bf;
+ --lp-signal:#ff987f;--rail:#99ceca;--sky:#223735;--safety:#efbd73;
+ --night-raised:#191e24;--night-deep:#0e1115;--night-action:#efbd73
+}
+html.life-night body,html.life-night body :is(#view,.app-sidebar,.phone-dock,dialog:not(.folio),#deadline-task-alert){
+ background:var(--night-deep)!important;color:var(--lp-ink)!important;
+ --ink:var(--lp-ink);--accent:var(--rail);--line:var(--lp-rule);--panel:var(--night-raised);--muted:var(--lp-muted)
+}
+html.life-night body .app-sidebar,html.life-night body .phone-dock{background:#15191e!important;border-color:var(--lp-rule)!important}
+html.life-night body .app-sidebar #life-mode{color:var(--safety);background:transparent;border-color:#494030}
+html.life-night body .app-sidebar nav a:is(.active,[aria-current]){background:#253632!important;color:#ccece2!important}
+html.life-night body .phone-dock a{color:var(--lp-muted)!important;background:none!important}
+html.life-night body .phone-dock a[aria-current]{color:var(--safety)!important}
+html.life-night body .phone-dock button,html.life-night body #view.ux-planner :is(.ux-primary,.ux-row-actions>button:first-of-type+button),html.life-night body dialog:not(.folio) :is(.ux-primary,button[type=submit]),html.life-night body #ux-add-task-panel .ux-capture>button.ux-primary{
+ background:var(--night-action)!important;border-color:transparent!important;color:#211b13!important;box-shadow:none!important
+}
+html.life-night body #view :is(.ux-header,.ux-task-options,.ux-task-group,.ux-dates,.edition-line,.ux-task-row,.ux-daybar,.track,.ux-workspace-menu summary,.ux-row-actions summary,.ux-task-title,.ux-task-group h2 button,.ux-dates button,.ux-task-meta button.ux-time-chip,.ux-filters>button:not([aria-pressed=true])){
+ background:transparent!important;box-shadow:none!important;border-color:var(--lp-rule)!important;color:var(--lp-ink)!important
+}
+html.life-night body #view .ux-inline-capture,html.life-night body #view .ux-task-row,html.life-night body #view .ux-task-meta .ux-sticker-chip,html.life-night body #view .ux-filters button[aria-pressed=true]{background:var(--night-raised)!important;color:var(--lp-ink)!important;border-color:var(--lp-rule)!important}
+html.life-night body:has(.phone-dock) #view .ux-task-row{background:none!important}
+html.life-night body #view.ux-planner :is(.ux-task-meta button.ux-time-chip,.ux-task-options>summary,.ux-filters>button:not([aria-pressed=true]),.ux-readable-date strong){color:var(--rail)!important}
+html.life-night body #view :is(.ux-task-group>header,.edition-label){
+ background:#1b2527!important;color:#b1ded4!important;border:0!important;border-left:3px solid #668f89!important;padding-inline:12px
+}
+html.life-night body #view.ux-planner .ux-task-group>header :is(h2>button,span),html.life-night body #view.ux-planner .ux-task-group h2>button:before{color:#b1ded4!important}
+html.life-night body #view .phone-now{background:none!important;color:var(--safety)!important;padding:0;letter-spacing:.08em}
+html.life-night body #view .ux-check{background:#12171b!important;border-color:#829d9c!important}
+html.life-night body #view :is(.is-done .ux-check,.stops .finished){background:#315e58!important;color:white!important}
+html.life-night body #view .edition-line :is(strong,span),html.life-night body #view :is(.ux-task-title,.ux-header h1,.edition-title h1){color:var(--lp-ink)!important}
+html.life-night body #view :is(.edition-line small,.ux-footer,.edition-empty,.ux-task-note,.ux-order-hint){color:var(--lp-muted)!important}
+html.life-night body #view .edition-line:is(:hover,:focus-visible),html.life-night body #view .ux-task-title:hover{color:var(--safety)!important;background:#202b30!important}
+html.life-night body :is(#view,dialog:not(.folio)) :is(input:not([type=checkbox],[type=radio]),textarea,select){background:#101418!important;color:var(--lp-ink)!important;border-color:#465059!important}
+html.life-night body :is(input,textarea)::placeholder{color:#a3adb6!important;opacity:1}
+html.life-night body dialog:not(.folio) :is(h1,h2,h3,p,label,summary,small,span,strong,li,output,.lp-line){color:var(--lp-ink)!important}
+html.life-night body dialog:not(.folio) :is(button,.lp-line,.lp-switch,article,details,fieldset,section){background:var(--night-raised)!important;color:var(--lp-ink)!important;border-color:var(--lp-rule)!important}
+html.life-night body dialog:not(.folio) :is(a,button[aria-pressed=true]){color:var(--rail)!important;background:#223735!important}
+html.life-night body :focus-visible{outline:2px solid var(--safety)!important;outline-offset:2px}
