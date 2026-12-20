@@ -7,7 +7,7 @@ themeButton.id='life-mode';
 function applyMode(value){
   night=value;
   document.documentElement.classList.toggle('life-night',night);
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content',night?'#15191e':document.querySelector('.phone-dock')?'#153bb2':'#111319');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',night?'#1b1922':'#f0ede8');
   themeButton.textContent=night?'☀ Day':'☾ Night';
   themeButton.setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');
   for(const reader of document.querySelectorAll('dialog.folio')){
@@ -24,6 +24,16 @@ applyMode(night);
 function placeMode(){
   const head=document.querySelector('.sidebar-head');
   if(!head)return;
+  const mark=head.querySelector('.sidebar-mark');
+  if(mark&&!mark.querySelector('.swift')){
+    mark.innerHTML=`<svg class="swift" aria-hidden="true" viewBox="0 0 48 44">
+      <circle class="sun" cx="34" cy="10" r="8"/>
+      <path class="moon" d="M39 3a9 9 0 1 0 4 13A10 10 0 0 1 39 3Z"/>
+      <path fill="currentColor" d="M1 11Q11 11 23 20L46 13 29 25Q21 38 5 41L17 28Z"/>
+      <path class="wing" d="M2 3Q17 6 23 20L17 28Z"/>
+      <path fill="var(--side)" d="m5 10 18 10-1 2Z M17 28l12-3-15 6Z"/>
+    </svg>`;
+  }
   if(document.querySelector('.phone-dock')){
     if(themeButton.parentNode!==head)head.querySelector('.brand').after(themeButton);
   }else if(themeButton.previousElementSibling!==head)head.after(themeButton);

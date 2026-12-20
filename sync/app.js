@@ -1958,9 +1958,22 @@ function today(){
  const more=add(tools,'details',undefined,'ux-workspace-menu');add(more,'summary','•••').setAttribute('aria-label','More');const menu=add(more,'div');
  for(const [id,name] of [['day','My day'],['ideas','Ideas'],['routines','Routines'],['reminders','Reminders']])button(menu,name,()=>{more.open=false;uxMode=id;uxRefresh();});
  button(menu,'History',()=>{more.open=false;historyEnd=plannerDate>localDay()?localDay():plannerDate;plannerHistory();});button(menu,'Settings',()=>{more.open=false;uxSettings();});button(menu,'Focus timer',()=>{more.open=false;uxOpenFocus();});
- if(!window.LifePilotPhone){const links=add(view,'div',undefined,'ux-filters');for(const [key,title] of [['news','Briefings'],['course','Engineering workshop'],['stories','Stories']])button(links,title,()=>openStudio(key));}
  const layout=add(view,'div',undefined,'ux-layout'),main=add(layout,'section',undefined,'ux-main');main.dataset.workspace=uxMode;
  if(uxMode==='day')uxDay(main,dayTasks,done);else if(uxMode==='ideas')uxIdeas(main,all);else if(uxMode==='routines')uxRoutines(main,all);else uxReminders(main,all);
+ if(!window.LifePilotPhone){
+   const rail=add(layout,'div',undefined,'day-companion');
+   if(uxMode==='day'){
+     add(rail,'h2','Daily progress');
+     const meter=add(rail,'div',undefined,'day-meter');
+     meter.style.setProperty('--amount',dayTasks.length?done/dayTasks.length*360+'deg':'0deg');
+     add(meter,'strong',done+' / '+dayTasks.length);
+     add(rail,'p',!dayTasks.length?'No tasks scheduled':done===dayTasks.length?'All tasks complete':(dayTasks.length-done)+' remaining');
+   }
+   add(rail,'h2','Reading & practice');
+   for(const [key,title] of [['stories','Stories'],['news','Briefings'],['course','Engineering workshop']]){
+     const item=button(rail,title,()=>openStudio(key));add(item,'span','↗').setAttribute('aria-hidden','true');
+   }
+ }
  const foot=add(view,'footer',undefined,'ux-footer');add(foot,'span','China time · Asia/Shanghai');const status=add(foot,'span',taskClient.status,'planner-sync');status.setAttribute('role','status');if(taskClient.conflict)button(foot,'Review competing edits',reviewTaskConflict);
 }
 function uxDay(parent,tasks,done){
